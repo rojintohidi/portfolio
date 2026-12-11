@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../assets/v4/v4.css">
 <link rel="stylesheet" href="../assets/v4/scenes.css">
 <style>
-  .lib-bar { position: sticky; top: 84px; z-index: 30; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 14px; margin-bottom: 28px; border-radius: 18px; background: rgba(21,21,19,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); }
+  .lib-bar { position: sticky; top: 84px; z-index: 30; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 14px; margin-bottom: 28px; border-radius: 18px; background: color-mix(in srgb, var(--ink-2) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); }
   .lib { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
   @media (max-width: 1100px) { .lib { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 680px) { .lib { grid-template-columns: 1fr; } }
@@ -157,7 +157,7 @@
   .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
   @media (max-width: 860px) { .why { grid-template-columns: 1fr; } }
 </style>
-<script>try{if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

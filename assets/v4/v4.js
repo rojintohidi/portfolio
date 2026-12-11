@@ -42,7 +42,8 @@
   }
 
   /* ---------- language ---------- */
-  const i18n = $$("[data-fa]");
+  // only pages with a language toggle are translated; elsewhere data-fa belongs to demos
+  const i18n = $("[data-lang-toggle]") ? $$("[data-fa]") : [];
   i18n.forEach((el) => { el.dataset.en = el.innerHTML; });
   function setLang(lang) {
     root.lang = lang; root.dir = lang === "fa" ? "rtl" : "ltr";
@@ -66,6 +67,29 @@
   $$(".split").forEach(split);
   if (store.get("lang") === "fa" && i18n.length) setLang("fa");
   else $$("[data-lang-toggle]").forEach((b) => { b.textContent = "فا"; });
+
+  // pages without translations stay English and left-to-right
+  if (!i18n.length) { root.lang = "en"; root.dir = "ltr"; }
+
+  /* ---------- light / dark theme ---------- */
+  const mqLight = matchMedia("(prefers-color-scheme: light)");
+  const metaTheme = $('meta[name="theme-color"]');
+  function setTheme(t, animate) {
+    if (animate && !reduce()) { root.classList.add("theme-anim"); setTimeout(() => root.classList.remove("theme-anim"), 500); }
+    root.dataset.theme = t;
+    if (metaTheme) metaTheme.content = t === "light" ? "#f3f0e9" : "#0d0d0c";
+    $$(".theme-btn").forEach((b) => b.setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode"));
+  }
+  const hdrWrap = $(".hdr .wrap");
+  if (hdrWrap) {
+    const tb = document.createElement("button");
+    tb.type = "button"; tb.className = "hdr-btn theme-btn";
+    tb.innerHTML = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+    hdrWrap.insertBefore(tb, $("[data-lang-toggle]", hdrWrap) || $(".menu-btn", hdrWrap));
+    tb.addEventListener("click", () => { const t = root.dataset.theme === "light" ? "dark" : "light"; store.set("theme", t); setTheme(t, true); });
+  }
+  setTheme(store.get("theme") || (mqLight.matches ? "light" : "dark"));
+  mqLight.addEventListener("change", (e) => { if (!store.get("theme")) setTheme(e.matches ? "light" : "dark", true); });
 
   /* ---------- mobile menu ---------- */
   const menuBtn = $(".menu-btn"), nav = $(".nav");

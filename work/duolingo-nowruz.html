@@ -142,7 +142,7 @@
   .tone li { font-size: 15px; } .tone li q { display: block; font-family: var(--serif); font-size: 21px; font-style: italic; color: var(--paper); margin-bottom: 4px; quotes: "“" "”"; }
   .tone li span { color: var(--mute); font-size: 13px; }
 </style>
-<script>try{if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

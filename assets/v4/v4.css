@@ -98,7 +98,7 @@ html[dir="rtl"] .progress { transform-origin: 100% 50%; }
 /* ---------- cursor ---------- */
 .cur, .cur-ring { position: fixed; top: 0; left: 0; z-index: 120; pointer-events: none; border-radius: 50%; }
 .cur { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--sig); }
-.cur-ring { width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 1px solid rgba(242,239,232,.45); display: grid; place-items: center;
+.cur-ring { width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 1px solid color-mix(in srgb, var(--paper) 45%, transparent); display: grid; place-items: center;
   transition: width .35s var(--out), height .35s var(--out), margin .35s var(--out), background .35s, border-color .35s; }
 .cur-ring b { font: 600 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); opacity: 0; transition: opacity .2s; }
 .cur-ring.big { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--sig); border-color: var(--sig); }
@@ -384,3 +384,34 @@ input[type="range"].rng::-moz-range-thumb { width: 18px; height: 18px; border-ra
 /* small-screen safety: long tags wrap, chapter columns never grow past the viewport */
 @media (max-width: 600px) { .tag { white-space: normal; line-height: 1.3; } }
 .ch > * { min-width: 0; }
+
+/* ---------- Persian / RTL fixes ---------- */
+/* the Latin name is built from per-letter spans in a flex row: keep it left-to-right in Persian mode */
+.hero-name .d1, .hero-name .d1 .word { direction: ltr; }
+html[dir="rtl"] .hero-name .d1 { justify-content: flex-end; }
+/* Persian letters join; tracking and uppercase break them apart. Mono has no Persian glyphs. */
+html[lang="fa"] body :not(.d1):not(.lt):not(.word) { letter-spacing: normal; }
+html[lang="fa"] :is(.kicker, .tag, .hero-foot dt, .hero-foot .k, .tl .when, .skills h5, .card-row .no, .lab .cap-t span, .mono) { font-family: var(--fa); text-transform: none; }
+
+/* ---------- light theme ---------- */
+html[data-theme="light"] {
+  --ink: #f3f0e9; --ink-2: #ebe7de; --ink-3: #e0dbd0;
+  --line: rgba(13, 13, 12, .12); --line-2: rgba(13, 13, 12, .24);
+  --paper: #121211; --paper-2: #2d2b27; --mute: #686358; --mute-2: #8a8478;
+  --sig: #b46a00; /* deeper saffron: 4.5:1 on the light background */
+  color-scheme: light;
+}
+html[data-theme="light"] .grain { opacity: .05; }
+html[data-theme="light"] .tag.real { color: #0f7169; }
+html[data-theme="light"] .spec .s { color: #0f7169; }
+html[data-theme="light"] .panel.light { background: #fff; color: #0d0d0c; --ink: #0d0d0c; --line: rgba(13,13,12,.12); }
+html[data-theme="light"] .card-media, html[data-theme="light"] .lab > a { box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 18px 40px -24px rgba(40,30,10,.35); }
+
+/* theme toggle */
+.theme-btn { display: inline-grid; place-items: center; width: 38px; height: 34px; padding: 0; }
+.theme-btn svg { width: 17px; height: 17px; transition: transform .6s var(--spring); }
+.theme-btn .moon { display: none; }
+html[data-theme="light"] .theme-btn .sun { display: none; }
+html[data-theme="light"] .theme-btn .moon { display: block; }
+.theme-btn:active svg { transform: rotate(-40deg) scale(.85); }
+html.theme-anim, html.theme-anim * { transition: background-color .45s var(--out), color .45s var(--out), border-color .45s var(--out) !important; }

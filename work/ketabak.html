@@ -137,7 +137,7 @@
   .mascot-sheet { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--gap); align-items: center; }
   @media (max-width: 860px) { .mascot-sheet { grid-template-columns: 1fr; } }
 </style>
-<script>try{if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

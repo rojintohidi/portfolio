@@ -95,7 +95,7 @@
   .check li::before { content: "✓"; flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--c-g); color: #062014; display: grid; place-items: center; font: 700 13px/1 var(--sans); }
   .check b { display: block; font-weight: 600; } .check span { color: var(--mute); font-size: 14px; }
 </style>
-<script>try{if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

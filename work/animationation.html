@@ -69,8 +69,10 @@
   .ig .mini { width: 26px; height: 26px; border-radius: 50%; background: currentColor; }
   .sheet { display: flex; gap: 6px; }
   .sheet span { flex: 1; aspect-ratio: 3/4; border-radius: 6px; background: rgba(242,239,232,.08); border: 1px dashed rgba(242,239,232,.25); display: grid; place-items: end start; padding: 6px; font: 500 9px var(--mono); color: var(--mute); }
+  /* the logo stage keeps the brand colours in both themes */
+  .logo-stage { --sig: #e9a93a; --ink: #0d0d0c; --ink-2: #151513; --paper: #f2efe8; --paper-2: #e6e1d6; --line: rgba(242,239,232,.12); }
 </style>
-<script>try{if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
