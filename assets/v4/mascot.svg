@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none" stroke="#E9A93A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" role="img"><title>Rojin Tohidi line mascot v01 (traced from Nano Banana output)</title>
+  <path class="hair" d="M250 800 A50 50 0 0 1 205 712 A58 58 0 0 1 158 607 A64 64 0 0 1 138 482 A62 62 0 0 1 158 365 A82 82 0 0 1 268 248 A82 82 0 0 1 415 186 A55 55 0 0 1 515 150 A105 105 0 0 1 705 186 A64 64 0 0 1 800 268 A56 56 0 0 1 848 365 A62 62 0 0 1 870 482 A64 64 0 0 1 860 607 A60 60 0 0 1 805 712 A50 50 0 0 1 768 800"/>
+  <path class="fringe" d="M352 398 C400 388 445 345 446 295 C452 330 490 345 522 332 A34 34 0 0 0 590 375 A30 30 0 0 0 642 405 C660 408 676 405 685 400"/>
+  <path class="face" d="M352 398 V520 C352 610 425 672 510 672 C595 672 665 610 665 520 V440"/>
+  <path class="ear" d="M330 482 C308 495 304 540 330 556"/>
+  <path class="ear" d="M690 482 C712 495 716 540 690 556"/>
+  <circle class="lens s" cx="430" cy="490" r="62"/>
+  <circle class="lens s" cx="585" cy="490" r="62"/>
+  <path class="bridge" d="M492 488 Q507 480 523 488"/>
+  <path class="nose" d="M488 546 Q506 560 524 546"/>
+  <path class="mouth" d="M460 596 Q506 626 552 596"/>
+  <path class="neck" d="M432 668 V715 M578 668 V715"/>
+  <path class="collar" d="M404 742 C440 790 560 795 590 760"/>
+  <path class="shoulder" d="M255 912 C262 810 330 740 432 715"/>
+  <path class="shoulder" d="M578 715 C690 738 760 806 766 912"/>
+  <ellipse class="pupil" cx="430" cy="490" rx="9" ry="15" fill="#E9A93A" stroke="none"/>
+  <ellipse class="pupil" cx="584" cy="490" rx="9" ry="15" fill="#E9A93A" stroke="none"/>
+</svg>

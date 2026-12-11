@@ -1,0 +1,138 @@
+/* Live mini-scenes: the animated covers of the v4 projects.
+   Used on the home cards and at the top of each case study. Pure CSS/SVG. */
+
+.scene { overflow: hidden; }
+
+/* ---------- AnimatioNation: onion-skinned bouncing ball ---------- */
+.sc-anim { background: var(--sig); color: var(--ink); }
+.sc-anim .stage { position: absolute; inset: 18% 14% 26%; }
+.sc-anim .ground { position: absolute; inset: auto 0 0; height: 3px; border-radius: 3px; background: var(--ink); }
+.sc-anim .bx { position: absolute; left: 0; bottom: 3px; width: 100%; height: 100%; animation: an-x 2.4s linear infinite alternate; animation-delay: var(--lag, 0s); opacity: var(--o, 1); }
+.sc-anim .by { position: absolute; left: 0; bottom: 0; width: 12%; aspect-ratio: 1; animation: an-y .8s infinite; animation-delay: var(--lag, 0s); }
+.sc-anim .ball { width: 100%; height: 100%; border-radius: 50%; background: var(--ink); transform-origin: 50% 100%; animation: an-sq .8s infinite; animation-delay: var(--lag, 0s); }
+.sc-anim .ghost .ball { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); }
+.sc-anim.on-twos .bx, .sc-anim.on-twos .by, .sc-anim.on-twos .ball { animation-timing-function: steps(1); }
+@keyframes an-x { from { transform: translateX(0); } to { transform: translateX(88%); } }
+@keyframes an-y {
+  0%   { transform: translateY(-480%); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  50%  { transform: translateY(0);     animation-timing-function: cubic-bezier(0, .55, .45, 1); }
+  100% { transform: translateY(-480%); }
+}
+@keyframes an-sq {
+  0%, 40% { transform: scale(1, 1); }
+  47% { transform: scale(.84, 1.22); }
+  50% { transform: scale(1.32, .7); }
+  56% { transform: scale(.9, 1.12); }
+  64%, 100% { transform: scale(1, 1); }
+}
+.sc-anim .wm { position: absolute; inset: auto 7% 8%; display: flex; justify-content: space-between; align-items: baseline; font: 700 clamp(22px, 3.2vw, 46px)/1 var(--display); letter-spacing: -.045em; }
+.sc-anim .wm i { font-style: normal; font-weight: 300; }
+.sc-anim .wm small { font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ---------- Ketabak: kids' reading app ---------- */
+.sc-ketab { background: radial-gradient(120% 90% at 80% 10%, #ffd36b 0, #ff8c6b 45%, #f2556b 100%); }
+.sc-ketab .phone { position: absolute; left: 50%; top: 12%; width: 44%; max-width: 230px; transform: translateX(-50%) rotate(-6deg); animation: kt-float 6s ease-in-out infinite; }
+@keyframes kt-float { 50% { transform: translateX(-50%) rotate(-3deg) translateY(-10px); } }
+.sc-ketab .bub { position: absolute; padding: 8px 12px; border-radius: 14px; background: #fff; color: #22223b; font: 700 13px/1.2 var(--fa); box-shadow: 0 10px 30px rgba(0,0,0,.15); animation: kt-pop 4s var(--spring) infinite; }
+.sc-ketab .bub.b1 { left: 8%; top: 22%; }
+.sc-ketab .bub.b2 { right: 8%; top: 54%; animation-delay: 1.3s; background: #22223b; color: #ffd36b; }
+@keyframes kt-pop { 0%, 8% { transform: scale(0); } 18%, 80% { transform: scale(1); } 92%, 100% { transform: scale(0); } }
+
+/* Ketabak mascot (shared by the scene and the case study) */
+.ketabak-m .blink { transform-box: fill-box; transform-origin: 50% 50%; animation: m-blink 4s infinite; }
+@keyframes m-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.ketabak-m .flap { transform-box: fill-box; animation: m-flap 1.6s ease-in-out infinite; }
+.ketabak-m .flap.l { transform-origin: 100% 100%; }
+.ketabak-m .flap.r { transform-origin: 0% 100%; animation-delay: .1s; }
+@keyframes m-flap { 50% { transform: rotate(var(--fr, -6deg)); } }
+.ketabak-m .flap.r { --fr: 6deg; }
+.ketabak-m .bob { animation: m-bob 1.6s ease-in-out infinite; }
+@keyframes m-bob { 50% { transform: translateY(-4px); } }
+
+/* ---------- Jonbesh: micro-interaction tiles ---------- */
+.sc-jon { background: #101012; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; padding: 12%; }
+.sc-jon .t { display: grid; place-items: center; border-radius: 18px; background: #1b1b1f; border: 1px solid rgba(255,255,255,.07); }
+.sc-jon .sw { width: 64px; height: 36px; border-radius: 40px; background: #3a3a40; position: relative; animation: j-bg 2.4s infinite; }
+.sc-jon .sw::after { content: ""; position: absolute; top: 4px; left: 4px; width: 28px; height: 28px; border-radius: 50%; background: #fff; animation: j-knob 2.4s var(--spring) infinite; }
+@keyframes j-bg { 0%, 40% { background: #3a3a40; } 50%, 90% { background: var(--sig); } }
+@keyframes j-knob { 0%, 40% { transform: none; width: 28px; } 45% { width: 36px; } 50%, 90% { transform: translateX(28px); width: 28px; } }
+.sc-jon .heart { width: 44px; height: 44px; color: var(--ver); animation: j-heart 2.4s var(--spring) infinite; }
+@keyframes j-heart { 0%, 30% { transform: scale(1); color: #555; } 36% { transform: scale(.7); } 46% { transform: scale(1.25); color: var(--ver); } 56%, 100% { transform: scale(1); color: var(--ver); } }
+.sc-jon .load { width: 46px; height: 46px; }
+.sc-jon .load circle { fill: none; stroke: var(--tq); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 100; animation: j-spin 1.2s linear infinite; transform-origin: 50% 50%; }
+@keyframes j-spin { 0% { stroke-dashoffset: 90; transform: rotate(0); } 50% { stroke-dashoffset: 30; } 100% { stroke-dashoffset: 90; transform: rotate(360deg); } }
+.sc-jon .eq { display: flex; gap: 5px; align-items: flex-end; height: 40px; }
+.sc-jon .eq i { width: 7px; border-radius: 4px; background: var(--lapis); animation: j-eq 1s ease-in-out infinite; }
+.sc-jon .eq i:nth-child(2) { animation-delay: -.2s; } .sc-jon .eq i:nth-child(3) { animation-delay: -.4s; } .sc-jon .eq i:nth-child(4) { animation-delay: -.6s; } .sc-jon .eq i:nth-child(5) { animation-delay: -.8s; }
+@keyframes j-eq { 0%, 100% { height: 20%; } 50% { height: 100%; } }
+
+/* ---------- Snapp Calm Ride: route on a map ---------- */
+.sc-snapp { background: #0b2a1c; }
+.sc-snapp svg.map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sc-snapp .route { fill: none; stroke: #00d47a; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: sn-route 4s var(--inout) infinite; }
+@keyframes sn-route { 0% { stroke-dashoffset: 1; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+.sc-snapp .pulse { transform-box: fill-box; transform-origin: 50% 50%; animation: sn-pulse 2s ease-out infinite; }
+@keyframes sn-pulse { from { transform: scale(.4); opacity: .9; } to { transform: scale(2.4); opacity: 0; } }
+.sc-snapp .cardx { position: absolute; inset: auto 7% 8% 7%; padding: 16px 18px; border-radius: 20px; background: #fff; color: #0b2a1c; display: flex; align-items: center; gap: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.sc-snapp .cardx b { display: block; font: 800 clamp(17px, 2vw, 24px)/1.1 var(--fa); }
+.sc-snapp .cardx span { font: 500 12px/1.3 var(--sans); color: #4b6357; }
+.sc-snapp .cardx .ic { flex: none; width: 46px; height: 46px; border-radius: 14px; background: #00d47a; display: grid; place-items: center; }
+
+/* ---------- Duolingo × Nowruz: goldfish and words ---------- */
+.sc-nowruz { background: #58cc02; color: #fff; }
+.sc-nowruz .sun { position: absolute; width: 70%; aspect-ratio: 1; left: 15%; top: 10%; border-radius: 50%; background: radial-gradient(circle, #89e219 0 40%, transparent 41%), repeating-conic-gradient(from 0deg, rgba(255,255,255,.12) 0 6deg, transparent 6deg 18deg); animation: spin 40s linear infinite; }
+.sc-nowruz .fish { position: absolute; left: 50%; top: 44%; width: 32%; transform: translate(-50%, -50%); animation: nz-swim 3.2s ease-in-out infinite; }
+@keyframes nz-swim { 0%, 100% { transform: translate(-58%, -50%) rotate(-4deg); } 50% { transform: translate(-42%, -56%) rotate(5deg); } }
+.sc-nowruz .fish .tail { transform-box: fill-box; transform-origin: 0% 50%; animation: nz-tail .5s ease-in-out infinite alternate; }
+@keyframes nz-tail { to { transform: scaleY(.7) skewY(8deg); } }
+.sc-nowruz .chip { position: absolute; padding: 9px 14px; border-radius: 14px; background: #fff; color: #3c3c3c; font: 800 14px/1 var(--fa); box-shadow: 0 5px 0 #d7d7d7; white-space: nowrap; animation: nz-chip 5s var(--spring) infinite; }
+.sc-nowruz .chip small { font: 700 11px/1 var(--sans); color: #58a700; margin-inline-start: 6px; }
+.sc-nowruz .chip:nth-of-type(1) { left: 8%; top: 18%; }
+.sc-nowruz .chip:nth-of-type(2) { right: 8%; top: 28%; animation-delay: .6s; }
+.sc-nowruz .chip:nth-of-type(3) { left: 12%; bottom: 20%; animation-delay: 1.2s; }
+.sc-nowruz .chip:nth-of-type(4) { right: 12%; bottom: 14%; animation-delay: 1.8s; }
+@keyframes nz-chip { 0% { transform: scale(0) rotate(-10deg); } 10%, 85% { transform: scale(1) rotate(0); } 95%, 100% { transform: scale(0); } }
+.sc-nowruz .count { position: absolute; inset: 16px 16px auto auto; font: 800 13px/1 var(--sans); background: #fff; color: #58a700; padding: 8px 12px; border-radius: 12px; }
+
+@media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } .sc-snapp .route { stroke-dashoffset: 0; } }
+
+/* ---------- v2: scenes built on the generated key images ---------- */
+.sc-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kb img { animation: kb 16s ease-in-out infinite alternate; transform-origin: 60% 50%; }
+@keyframes kb { to { transform: scale(1.07) translate(-1.5%, 1%); } }
+.img-wm { position: absolute; inset: auto auto 18px 18px; padding: 10px 16px; border-radius: 14px; background: var(--ink); color: var(--sig); font: 700 clamp(18px, 2vw, 26px)/1 var(--display); letter-spacing: -.04em; }
+.img-wm i { font-style: normal; font-weight: 300; color: var(--paper); }
+
+.sc-ketab { background: radial-gradient(120% 90% at 80% 10%, #ffd36b 0, #ff8c6b 45%, #f2556b 100%); }
+.sc-ketab .scr { background: #fff6e9 !important; }
+.sc-ketab .owl { position: absolute; left: 50%; top: 52%; width: 270%; max-width: none; transform: translate(-52%, -46%); }
+.sc-ketab .scr-t { position: absolute; inset: 14% 10% auto; text-align: center; font: 800 14px/1.4 var(--fa); color: #22223b; }
+
+.sc-snapp .cardx { z-index: 2; }
+.sc-snapp::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(11,42,28,.55)); }
+
+.sc-nowruz { background: #5fd10c; }
+.sc-nowruz .kv { position: absolute; inset: 0 0 0 auto; width: 44%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.sc-nowruz .count { inset: 22px auto auto 22px; }
+.sc-nowruz .chip { font-size: clamp(16px, 2vw, 26px); padding: .55em .85em; }
+.sc-nowruz .chip:nth-of-type(1) { left: 8%; top: 30%; right: auto; bottom: auto; }
+.sc-nowruz .chip:nth-of-type(2) { left: 30%; top: 22%; right: auto; bottom: auto; }
+.sc-nowruz .chip:nth-of-type(3) { left: 14%; top: auto; bottom: 18%; right: auto; }
+.sc-nowruz .chip:nth-of-type(4) { left: 36%; top: auto; bottom: 28%; right: auto; }
+@media (max-width: 860px) { .sc-nowruz .kv { width: 50%; } .sc-nowruz .chip:nth-of-type(2), .sc-nowruz .chip:nth-of-type(4) { left: 24%; } }
+.sc-nowruz { background: linear-gradient(100deg, #58c40a 0%, #74d61e 60%); }
+.sc-nowruz .kv { -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); width: 50%; }
+.sc-nowruz .nz-h { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); max-width: 46%; color: #fff; font: 800 clamp(15px, 1.4vw, 20px)/1.2 var(--sans); text-shadow: 0 2px 0 rgba(0,0,0,.08); }
+.sc-nowruz .nz-h b { display: block; margin-bottom: 8px; font: 900 clamp(30px, 4.4vw, 68px)/1.05 var(--fa); }
+.sc-nowruz .count { inset: auto auto 22px 6%; }
+.sc-nowruz .chip:nth-of-type(1) { left: 6%; top: 14%; }
+.sc-nowruz .chip:nth-of-type(2) { left: 32%; top: 12%; }
+.sc-nowruz .chip:nth-of-type(3) { left: 30%; bottom: 10%; }
+.sc-nowruz .chip:nth-of-type(4) { left: 46%; bottom: 30%; z-index: 2; }
+.card-media .chips { inset: 16px 16px auto auto; justify-content: flex-end; }
+/* the headline and counter are spans too, so the chips are the 3rd to 6th spans */
+.sc-nowruz .chip { left: auto; right: auto; top: auto; bottom: auto; }
+.sc-nowruz .chip:nth-of-type(3) { left: 6%; top: 12%; }
+.sc-nowruz .chip:nth-of-type(4) { left: 30%; top: 16%; animation-delay: .6s; }
+.sc-nowruz .chip:nth-of-type(5) { left: 34%; bottom: 12%; animation-delay: 1.2s; }
+.sc-nowruz .chip:nth-of-type(6) { left: 48%; bottom: 34%; z-index: 2; animation-delay: 1.8s; }

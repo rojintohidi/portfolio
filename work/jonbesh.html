@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonbesh: 12 micro-interactions · Rojin Tohidi</title>
+<meta name="description" content="Jonbesh (جنبش, “movement”): a library of twelve coded UI micro-interactions with timing specs, each working in left-to-right and right-to-left.">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v4/v4.css">
+<link rel="stylesheet" href="../assets/v4/scenes.css">
+<style>
+  .lib-bar { position: sticky; top: 84px; z-index: 30; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 14px; margin-bottom: 28px; border-radius: 18px; background: rgba(21,21,19,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); }
+  .lib { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+  @media (max-width: 1100px) { .lib { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 680px) { .lib { grid-template-columns: 1fr; } }
+  .mi { display: flex; flex-direction: column; border-radius: var(--r-lg); background: var(--ink-2); border: 1px solid var(--line); overflow: hidden; }
+  .mi-stage { position: relative; height: 230px; display: grid; place-items: center; background: radial-gradient(120% 100% at 50% 0%, #1c1c20, #111113); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .mi-body { padding: 18px 20px 20px; display: grid; gap: 10px; }
+  .mi-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .mi-h h3 { margin: 0; font: 600 19px/1.2 var(--display); letter-spacing: -.01em; }
+  .mi-h .fa { color: var(--mute); font-size: 14px; }
+  .mi-body p { margin: 0; color: var(--mute); font-size: 14px; }
+  .spec-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .spec-row span { padding: 5px 9px; border-radius: 8px; background: var(--ink); border: 1px solid var(--line); font: 500 11px/1 var(--mono); color: var(--paper-2); }
+  .spec-row span b { color: var(--sig); font-weight: 500; }
+  .demo-ui { font-family: var(--sans); color: #f2efe8; }
+  .demo-ui[dir="rtl"] { font-family: var(--fa); }
+
+  /* 01 toggle */
+  .tg { width: 72px; height: 40px; border-radius: 40px; background: #3a3a40; position: relative; transition: background .3s; }
+  .tg::after { content: ""; position: absolute; top: 4px; inset-inline-start: 4px; width: 32px; height: 32px; border-radius: 32px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); transition: inset-inline-start .45s var(--spring), width .2s; }
+  .tg:active::after { width: 40px; }
+  .tg[aria-checked="true"] { background: var(--sig); }
+  .tg[aria-checked="true"]::after { inset-inline-start: 36px; }
+  .tg[aria-checked="true"]:active::after { inset-inline-start: 28px; }
+
+  /* 02 like */
+  .like { position: relative; width: 80px; height: 80px; display: grid; place-items: center; border-radius: 50%; }
+  .like svg { width: 44px; height: 44px; color: #66666e; transition: color .2s; }
+  .like.on svg { color: var(--ver); animation: pop .5s var(--spring); }
+  @keyframes pop { 0% { transform: scale(1); } 30% { transform: scale(.7); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+  .like .ring { position: absolute; inset: 10px; border-radius: 50%; border: 3px solid var(--ver); opacity: 0; }
+  .like.on .ring { animation: ring .5s var(--out); }
+  @keyframes ring { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.4); opacity: 0; border-width: 0; } }
+  .like .p { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; opacity: 0; }
+  .like.on .p { animation: burst .6s var(--out) forwards; }
+  @keyframes burst { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-46px) scale(.3); } }
+  .count { font: 600 15px/1 var(--mono); margin-top: 6px; text-align: center; height: 18px; overflow: hidden; }
+  .count span { display: block; transition: transform .4s var(--out); }
+
+  /* 03 submit */
+  .sub { position: relative; height: 52px; min-width: 180px; padding: 0 26px; border-radius: 52px; background: var(--paper); color: var(--ink); font: 600 15px/1 var(--sans); overflow: hidden; transition: min-width .45s var(--inout), padding .45s var(--inout), background .3s; }
+  .demo-ui[dir="rtl"] .sub { font-family: var(--fa); }
+  .sub .lbl { transition: opacity .2s; }
+  .sub svg { position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px; opacity: 0; }
+  .sub.load { min-width: 52px; padding: 0; } .sub.load .lbl { opacity: 0; }
+  .sub.load .spin { opacity: 1; animation: rot .8s linear infinite; }
+  .sub.ok { min-width: 52px; padding: 0; background: #3ddc84; } .sub.ok .lbl { opacity: 0; }
+  .sub.ok .chk { opacity: 1; } .sub.ok .chk path { stroke-dashoffset: 0; }
+  .sub .chk path { stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset .4s var(--out) .15s; }
+  @keyframes rot { to { transform: rotate(360deg); } }
+
+  /* 04 pull to refresh */
+  .ptr { position: relative; width: 210px; height: 190px; border-radius: 18px; background: #18181b; overflow: hidden; touch-action: none; user-select: none; }
+  .ptr .lst { position: absolute; inset: 0; padding: 10px; display: grid; gap: 8px; align-content: start; background: #18181b; will-change: transform; }
+  .ptr .lst i { display: block; height: 32px; border-radius: 10px; background: #26262b; }
+  .ptr .ind { position: absolute; left: 50%; top: 10px; width: 28px; height: 28px; margin-left: -14px; }
+  .ptr .ind circle { fill: none; stroke: var(--sig); stroke-width: 3; stroke-linecap: round; transform-origin: 50% 50%; }
+  .ptr.busy .ind { animation: rot .7s linear infinite; }
+
+  /* 05 tab bar */
+  .tabs { position: relative; display: flex; padding: 6px; border-radius: 20px; background: #1b1b1f; border: 1px solid rgba(255,255,255,.07); }
+  .tabs button { position: relative; z-index: 1; width: 64px; height: 54px; display: grid; place-items: center; color: #8a8a94; transition: color .3s; }
+  .tabs button[aria-selected="true"] { color: var(--ink); }
+  .tabs button svg { width: 22px; height: 22px; transition: transform .45s var(--spring); }
+  .tabs button[aria-selected="true"] svg { transform: translateY(-2px) scale(1.12); }
+  .tabs .pill { position: absolute; top: 6px; bottom: 6px; width: 64px; border-radius: 14px; background: var(--sig); transition: transform .5s var(--spring); }
+
+  /* 06 segmented */
+  .segc { position: relative; display: flex; padding: 4px; border-radius: 14px; background: #1b1b1f; }
+  .segc button { position: relative; z-index: 1; padding: 10px 16px; font: 600 13px/1 inherit; color: #9a9aa4; transition: color .3s; }
+  .segc button[aria-pressed="true"] { color: #fff; }
+  .segc .hl { position: absolute; top: 4px; bottom: 4px; border-radius: 10px; background: #34343b; box-shadow: 0 2px 8px rgba(0,0,0,.35); transition: left .45s var(--out), width .45s var(--out); }
+
+  /* 07 slider */
+  .sld { position: relative; width: 220px; height: 60px; display: flex; align-items: center; touch-action: none; }
+  .sld .trk { position: relative; width: 100%; height: 8px; border-radius: 8px; background: #2c2c32; }
+  .sld .fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 8px; background: var(--sig); }
+  .sld .th { position: absolute; top: 50%; width: 26px; height: 26px; margin-top: -13px; margin-inline-start: -13px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.4); transition: transform .25s var(--spring); }
+  .sld.drag .th { transform: scale(1.25); }
+  .sld .bub { position: absolute; bottom: 30px; margin-inline-start: -22px; width: 44px; padding: 6px 0; border-radius: 10px; background: var(--sig); color: var(--ink); font: 700 13px/1 var(--mono); text-align: center; opacity: 0; transform: translateY(8px) scale(.6); transition: opacity .2s, transform .35s var(--spring); }
+  .demo-ui[dir="rtl"] .sld .bub { font-family: var(--fa); }
+  .sld.drag .bub { opacity: 1; transform: none; }
+
+  /* 08 checkbox */
+  .cks { display: grid; gap: 12px; }
+  .ck { display: flex; align-items: center; gap: 12px; font: 500 15px/1 inherit; cursor: pointer; }
+  .ck .bx { width: 26px; height: 26px; border-radius: 8px; border: 2px solid #55555e; display: grid; place-items: center; transition: background .25s, border-color .25s, transform .3s var(--spring); }
+  .ck .bx path { stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .35s var(--out) .05s; }
+  .ck input { position: absolute; opacity: 0; pointer-events: none; }
+  .ck input:checked + .bx { background: var(--tq); border-color: var(--tq); transform: scale(1.08); }
+  .ck input:checked + .bx path { stroke-dashoffset: 0; }
+  .ck input:focus-visible + .bx { outline: 2px solid var(--sig); outline-offset: 2px; }
+  .ck .tx { position: relative; transition: color .3s; }
+  .ck .tx::after { content: ""; position: absolute; inset-inline-start: 0; top: 50%; height: 2px; width: 100%; background: #77777f; transform: scaleX(0); transform-origin: var(--o, left); transition: transform .35s var(--out); }
+  .demo-ui[dir="rtl"] .ck .tx::after { --o: right; }
+  .ck input:checked ~ .tx { color: #77777f; } .ck input:checked ~ .tx::after { transform: scaleX(1); }
+
+  /* 09 skeleton */
+  .skc { width: 230px; padding: 14px; border-radius: 16px; background: #18181b; display: flex; gap: 12px; }
+  .skc .av { width: 46px; height: 46px; border-radius: 50%; flex: none; }
+  .skc .ln { display: grid; gap: 8px; flex: 1; align-content: center; }
+  .skc .ln i { display: block; height: 10px; border-radius: 6px; }
+  .skc.sk .av, .skc.sk .ln i { background: linear-gradient(90deg, #232328 0, #34343b 40%, #232328 80%) 0 0 / 300% 100%; animation: shim 1.3s linear infinite; }
+  .demo-ui[dir="rtl"] .skc.sk .av, .demo-ui[dir="rtl"] .skc.sk .ln i { animation-direction: reverse; }
+  @keyframes shim { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+  .skc .real { display: none; }
+  .skc.done .ph { display: none; }
+  .skc.done .real { display: contents; }
+  .skc.done .real > * { animation: fadeUp .5s var(--out) both; }
+  .skc.done .real > *:nth-child(2) { animation-delay: .06s; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } }
+  .skc .real .av { background: var(--lapis); display: grid; place-items: center; font: 700 18px/1 var(--display); }
+  .skc .real b { display: block; font: 600 14px/1.3 inherit; } .skc .real small { color: #8a8a94; font-size: 12px; }
+
+  /* 10 toast */
+  .toasts { position: absolute; inset: auto 16px 16px; display: grid; gap: 0; justify-items: center; }
+  .toast { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 250px; padding: 11px 14px; border-radius: 14px; background: #f2efe8; color: #0d0d0c; font: 600 13px/1.2 inherit; box-shadow: 0 10px 30px rgba(0,0,0,.45); transform-origin: 50% 100%; animation: tIn .5s var(--spring) both; grid-area: 1/1; transition: transform .45s var(--out), opacity .3s; }
+  .toast i { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; flex: none; }
+  .toast.out { animation: tOut .3s var(--inout) forwards; }
+  @keyframes tIn { from { transform: translateY(120%) scale(.9); opacity: 0; } }
+  @keyframes tOut { to { transform: translateY(40%) scale(.9); opacity: 0; } }
+
+  /* 11 OTP */
+  .otp { display: flex; gap: 8px; direction: ltr; }
+  .otp input { width: 40px; height: 50px; border-radius: 12px; border: 2px solid #33333a; background: #18181b; color: #fff; text-align: center; font: 700 20px/1 var(--mono); transition: border-color .2s, transform .25s var(--spring); }
+  .otp input:focus { outline: none; border-color: var(--sig); transform: translateY(-3px); }
+  .otp.err input { border-color: var(--ver); } .otp.err { animation: shake .42s; }
+  .otp.ok input { border-color: #3ddc84; }
+  @keyframes shake { 15%, 55% { transform: translateX(-9px); } 35%, 75% { transform: translateX(9px); } }
+  .otp-h { margin-top: 12px; font: 500 12px/1.4 var(--mono); color: #8a8a94; text-align: center; min-height: 17px; }
+
+  /* 12 copy */
+  .cpy { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; border-radius: 14px; background: #18181b; border: 1px solid #2a2a30; font: 500 13px/1 var(--mono); }
+  .cpy button { position: relative; width: 38px; height: 38px; border-radius: 10px; background: #26262b; display: grid; place-items: center; }
+  .cpy button svg { position: absolute; width: 18px; height: 18px; transition: transform .35s var(--spring), opacity .2s; }
+  .cpy .i2 { opacity: 0; transform: scale(.3) rotate(-45deg); color: #3ddc84; }
+  .cpy.done .i1 { opacity: 0; transform: scale(.3) rotate(45deg); }
+  .cpy.done .i2 { opacity: 1; transform: none; }
+  .cpy .tip { position: absolute; bottom: calc(100% + 10px); inset-inline-end: 0; padding: 7px 10px; border-radius: 8px; background: #f2efe8; color: #0d0d0c; font: 600 12px/1 var(--sans); opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .35s var(--spring); pointer-events: none; }
+  .demo-ui[dir="rtl"] .cpy .tip { font-family: var(--fa); }
+  .cpy.done .tip { opacity: 1; transform: none; }
+
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+  @media (max-width: 860px) { .why { grid-template-columns: 1fr; } }
+</style>
+<script>try{if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"><path d="M250 800 A50 50 0 0 1 205 712 A58 58 0 0 1 158 607 A64 64 0 0 1 138 482 A62 62 0 0 1 158 365 A82 82 0 0 1 268 248 A82 82 0 0 1 415 186 A55 55 0 0 1 515 150 A105 105 0 0 1 705 186 A64 64 0 0 1 800 268 A56 56 0 0 1 848 365 A62 62 0 0 1 870 482 A64 64 0 0 1 860 607 A60 60 0 0 1 805 712 A50 50 0 0 1 768 800"/><path d="M352 398 V520 C352 610 425 672 510 672 C595 672 665 610 665 520 V440"/><circle cx="430" cy="490" r="62"/><circle cx="585" cy="490" r="62"/><path d="M255 912 C262 810 330 740 432 715 M578 715 C690 738 760 806 766 912"/></svg>
+      <span>Rojin Tohidi</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span>Work</span></a><a href="../index.html#lab"><span>Lab</span></a><a href="../index.html#about"><span>About</span></a><a href="../index.html#contact"><span>Contact</span></a></nav>
+    <button class="hdr-btn menu-btn" type="button" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cs-hero wrap" style="min-height:76svh">
+    <div class="tags"><span class="tag">Interaction design</span><span class="tag">Live code</span><span class="tag">LTR + RTL</span></div>
+    <h1 class="d2 split">Jonbesh: <em>twelve</em> small moves</h1>
+    <p class="lead rv">Jonbesh (جنبش, “movement”) is my library of UI micro-interactions. Each one is real code you can touch, with the timing spec a developer needs. Every one works in both English and Persian, because right-to-left is not just a mirrored layout.</p>
+    <dl class="cs-meta rv">
+      <div><dt>Type</dt><dd>Personal library</dd></div>
+      <div><dt>Built with</dt><dd>HTML, CSS, vanilla JS</dd></div>
+      <div><dt>Weight</dt><dd>0 dependencies</dd></div>
+      <div><dt>Accessibility</dt><dd>Keyboard, ARIA, reduced motion</dd></div>
+    </dl>
+  </section>
+
+  <div class="wrap">
+    <section class="ch" style="grid-template-columns:1fr;padding-top:60px">
+      <div class="ch-body">
+        <div class="lib-bar">
+          <span class="kicker">12 interactions</span>
+          <div class="seg" role="group" aria-label="Text direction"><button type="button" data-dir="ltr" aria-pressed="true">LTR · English</button><button type="button" data-dir="rtl" aria-pressed="false">RTL · فارسی</button></div>
+          <div class="seg" role="group" aria-label="Speed"><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="0.25" aria-pressed="false">¼× slow-mo</button></div>
+        </div>
+
+        <div class="lib">
+          <!-- 01 -->
+          <article class="mi rv"><div class="mi-stage"><div class="demo-ui" dir="ltr"><button class="tg" role="switch" aria-checked="false" aria-label="Notifications" data-cursor="Tap"></button></div></div>
+            <div class="mi-body"><div class="mi-h"><h3>01 · Toggle</h3><span class="fa">کلید</span></div><p>The knob stretches while pressed, then springs across. Uses logical properties, so it slides the right way in RTL.</p>
+              <div class="spec-row"><span><b>450ms</b></span><span>spring(.34, 1.56, .64, 1)</span><span>inset-inline-start</span></div></div></article>
+          <!-- 02 -->
+          <article class="mi rv" style="--d:.05s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><button class="like" aria-pressed="false" aria-label="Like" data-cursor="Tap"><span class="ring"></span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></button><div class="count" aria-live="polite"><span data-n>128</span></div></div></div>
+            <div class="mi-body"><div class="mi-h"><h3>02 · Like burst</h3><span class="fa">پسندیدن</span></div><p>Anticipation (shrink), overshoot (grow), then a ring and 8 particles. The counter rolls, it doesn’t jump.</p>
+              <div class="spec-row"><span><b>500ms</b></span><span>scale 1 → .7 → 1.25 → 1</span><span>8 particles · 45°</span></div></div></article>
+          <!-- 03 -->
+          <article class="mi rv" style="--d:.1s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><button class="sub" data-cursor="Tap"><span class="lbl" data-en="Send message" data-fa="ارسال پیام">Send message</span><svg class="spin" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="none" stroke="#0d0d0c" stroke-width="3" stroke-dasharray="44 20" stroke-linecap="round"/></svg><svg class="chk" viewBox="0 0 28 28"><path d="M7 14.5l4.5 4.5L21 9.5" fill="none" stroke="#0d0d0c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+            <div class="mi-body"><div class="mi-h"><h3>03 · Submit states</h3><span class="fa">دکمهٔ ارسال</span></div><p>Idle → loading → success in one shape. The button never jumps, and the check is drawn, not faded in.</p>
+              <div class="spec-row"><span><b>450ms</b> morph</span><span><b>400ms</b> draw</span><span>aria-busy</span></div></div></article>
+          <!-- 04 -->
+          <article class="mi rv"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="ptr" data-cursor="Drag ↓"><svg class="ind" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" stroke-dasharray="63" stroke-dashoffset="63"/></svg><div class="lst"><i></i><i></i><i></i><i></i></div></div></div></div>
+            <div class="mi-body"><div class="mi-h"><h3>04 · Pull to refresh</h3><span class="fa">کشیدن برای تازه‌سازی</span></div><p>Drag the list down. Resistance grows as you pull (rubber-banding) and the ring fills to show when releasing will refresh.</p>
+              <div class="spec-row"><span>resistance <b>0.45</b></span><span>trigger <b>70px</b></span><span>pointer events</span></div></div></article>
+          <!-- 05 -->
+          <article class="mi rv" style="--d:.05s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="tabs" role="tablist" aria-label="Demo tabs"><span class="pill"></span>
+              <button role="tab" aria-selected="true" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></button>
+              <button role="tab" aria-selected="false" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+              <button role="tab" aria-selected="false" aria-label="Saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+              <button role="tab" aria-selected="false" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></div></div></div>
+            <div class="mi-body"><div class="mi-h"><h3>05 · Tab bar</h3><span class="fa">نوار زبانه</span></div><p>One pill travels between tabs instead of each tab fading. In RTL, the first tab is on the right and the pill starts there.</p>
+              <div class="spec-row"><span><b>500ms</b></span><span>spring</span><span>role=tablist · arrow keys</span></div></div></article>
+          <!-- 06 -->
+          <article class="mi rv" style="--d:.1s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="segc" role="group" aria-label="Period"><span class="hl"></span><button aria-pressed="true" data-en="Day" data-fa="روز">Day</button><button aria-pressed="false" data-en="Week" data-fa="هفته">Week</button><button aria-pressed="false" data-en="Month" data-fa="ماه">Month</button><button aria-pressed="false" data-en="Year" data-fa="سال">Year</button></div></div></div>
+            <div class="mi-body"><div class="mi-h"><h3>06 · Segmented control</h3><span class="fa">انتخاب‌گر</span></div><p>The highlight measures the real width of each label, so it works with Persian words of different lengths.</p>
+              <div class="spec-row"><span><b>450ms</b></span><span>expo-out</span><span>measures offsetLeft</span></div></div></article>
+          <!-- 07 -->
+          <article class="mi rv"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="sld" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-label="Volume" data-cursor="Drag"><div class="trk"><span class="fill"></span></div><span class="th"></span><span class="bub">40</span></div></div></div>
+            <div class="mi-body"><div class="mi-h"><h3>07 · Slider + bubble</h3><span class="fa">لغزنده</span></div><p>Drag or use arrow keys. In RTL the track fills from the right, the arrow keys flip and the numbers become Persian digits.</p>
+              <div class="spec-row"><span>bubble <b>350ms</b></span><span>thumb ×1.25</span><span>role=slider</span></div></div></article>
+          <!-- 08 -->
+          <article class="mi rv" style="--d:.05s"><div class="mi-stage"><div class="demo-ui cks" dir="ltr">
+              <label class="ck"><input type="checkbox"><span class="bx"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx" data-en="Sketch the storyboard" data-fa="کشیدن استوری‌بورد">Sketch the storyboard</span></label>
+              <label class="ck"><input type="checkbox" checked><span class="bx"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx" data-en="Time it on twos" data-fa="زمان‌بندی روی دوها">Time it on twos</span></label>
+              <label class="ck"><input type="checkbox"><span class="bx"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx" data-en="Export the loop" data-fa="خروجی گرفتن">Export the loop</span></label></div></div>
+            <div class="mi-body"><div class="mi-h"><h3>08 · Checklist</h3><span class="fa">فهرست کارها</span></div><p>The tick is drawn as a stroke and the strike-through grows in the reading direction: left-to-right, or right-to-left.</p>
+              <div class="spec-row"><span><b>350ms</b> draw</span><span>stroke-dashoffset</span><span>native input</span></div></div></article>
+          <!-- 09 -->
+          <article class="mi rv" style="--d:.1s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="skc sk" data-cursor="Tap"><div class="ph" style="display:contents"><span class="av"></span><span class="ln"><i style="width:70%"></i><i style="width:45%"></i></span></div><div class="real"><span class="av">R</span><span class="ln"><b data-en="Rojin Tohidi" data-fa="روژین توحیدی">Rojin Tohidi</b><small data-en="posted a new loop" data-fa="یک حلقهٔ تازه گذاشت">posted a new loop</small></span></div></div></div></div>
+            <div class="mi-body"><div class="mi-h"><h3>09 · Skeleton → content</h3><span class="fa">اسکلت بارگذاری</span></div><p>The shimmer runs in the reading direction. Content arrives with a short stagger instead of a hard swap. Tap to reload.</p>
+              <div class="spec-row"><span>shimmer <b>1.3s</b></span><span>stagger <b>60ms</b></span><span>fade-up 6px</span></div></div></article>
+          <!-- 10 -->
+          <article class="mi rv"><div class="mi-stage"><div class="demo-ui" dir="ltr" style="position:absolute;inset:0"><button class="btn ghost" id="toastBtn" style="position:absolute;top:24px;left:50%;transform:translateX(-50%);padding:12px 18px" data-cursor="Tap"><span data-en="Save draft" data-fa="ذخیرهٔ پیش‌نویس">Save draft</span></button><div class="toasts" aria-live="polite"></div></div></div>
+            <div class="mi-body"><div class="mi-h"><h3>10 · Toast stack</h3><span class="fa">اعلان</span></div><p>Press it several times. New toasts push older ones back into a stack (scaled and dimmed), and each leaves after 3 seconds.</p>
+              <div class="spec-row"><span>in <b>500ms</b> spring</span><span>out <b>300ms</b></span><span>max 3 visible</span></div></div></article>
+          <!-- 11 -->
+          <article class="mi rv" style="--d:.05s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="otp" role="group" aria-label="One-time code"><input inputmode="numeric" maxlength="1" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"></div><p class="otp-h" data-en="Try 2024 (right) or anything else" data-fa="۲۰۲۴ را امتحان کنید">Try 2024 (right) or anything else</p></div></div>
+            <div class="mi-body"><div class="mi-h"><h3>11 · Code input</h3><span class="fa">کد تأیید</span></div><p>Focus jumps forward as you type and back on delete. A wrong code shakes, like a head saying no. Digits stay LTR even in Persian.</p>
+              <div class="spec-row"><span>shake <b>420ms</b></span><span>±9px · 4 beats</span><span>Persian digits accepted</span></div></div></article>
+          <!-- 12 -->
+          <article class="mi rv" style="--d:.1s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="cpy"><span>npm i jonbesh</span><button aria-label="Copy" data-cursor="Copy"><svg class="i1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><svg class="i2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span class="tip" data-en="Copied!" data-fa="کپی شد!">Copied!</span></div></div></div>
+            <div class="mi-body"><div class="mi-h"><h3>12 · Copy feedback</h3><span class="fa">کپی</span></div><p>The icon rotates into a check and a tooltip confirms. It reverts after 1.6 s, so the button is ready again. (The package name is a joke, for now.)</p>
+              <div class="spec-row"><span><b>350ms</b> swap</span><span>rotate ±45°</span><span>reverts 1.6s</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch">
+      <div class="ch-side"><span class="no">→</span><h2>The rules behind it</h2></div>
+      <div class="ch-body">
+        <p>Three rules I follow whenever I add motion to an interface.</p>
+        <div class="why" style="margin-top:28px">
+          <div class="note rv"><span class="k">1 · Purpose</span><h4>Motion explains a change</h4><p>Every animation answers “what just happened?” If it doesn’t, it’s decoration and gets cut.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k">2 · Direction</span><h4>RTL is not a mirror</h4><p>Progress, sliders and shimmer follow the reading direction. Phone numbers, codes and media controls don’t flip.</p></div>
+          <div class="note rv" style="--d:.12s"><span class="k">3 · Respect</span><h4>Reduced motion is a mode</h4><p>With “reduce motion” on, every state change still happens, just without the travel. Nothing gets lost.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <a class="next wrap" href="snapp-calm-ride.html" data-cursor="Next">
+    <span class="kicker">Next project</span>
+    <span class="d2" style="display:block">Snapp Calm Ride →</span>
+  </a>
+  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html">← All work</a></footer>
+</main>
+
+<script src="../assets/v4/v4.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  let dir = "ltr";
+  const faNum = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const num = (n) => (dir === "rtl" ? faNum(n) : String(n));
+
+  /* direction + slow-mo controls */
+  function setDir(d) {
+    dir = d;
+    $$(".demo-ui").forEach((el) => el.setAttribute("dir", d));
+    $$("[data-en][data-fa]").forEach((el) => { el.textContent = d === "rtl" ? el.dataset.fa : el.dataset.en; });
+    document.dispatchEvent(new Event("jb:dir"));
+  }
+  $$("[data-dir]").forEach((b) => b.addEventListener("click", () => { $$("[data-dir]").forEach((x) => x.setAttribute("aria-pressed", x === b)); setDir(b.dataset.dir); }));
+  $$("[data-speed]").forEach((b) => b.addEventListener("click", () => {
+    $$("[data-speed]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    const k = +b.dataset.speed;
+    document.querySelector(".lib").style.cssText = k === 1 ? "" : "--slow:1";
+    document.documentElement.classList.toggle("slowmo", k !== 1);
+  }));
+  // slow motion: stretch every transition and animation inside the library
+  const sm = document.createElement("style");
+  sm.textContent = "html.slowmo .lib *, html.slowmo .lib *::before, html.slowmo .lib *::after { transition-duration: calc(var(--td, .45s) * 4) !important; animation-duration: 2s !important; }";
+  document.head.appendChild(sm);
+
+  /* 01 toggle */
+  $$(".tg").forEach((t) => t.addEventListener("click", () => t.setAttribute("aria-checked", t.getAttribute("aria-checked") !== "true")));
+
+  /* 02 like */
+  const like = $(".like"), cnt = $("[data-n]");
+  const cols = ["#e0482b", "#e9a93a", "#22a39c", "#4a5ff7"];
+  for (let i = 0; i < 8; i++) { const p = document.createElement("span"); p.className = "p"; p.style.setProperty("--a", i * 45 + "deg"); p.style.background = cols[i % 4]; like.appendChild(p); }
+  let n = 128;
+  like.addEventListener("click", () => {
+    const on = !like.classList.contains("on");
+    like.classList.remove("on"); void like.offsetWidth; like.classList.toggle("on", on);
+    like.setAttribute("aria-pressed", on);
+    const old = cnt; const next = document.createElement("span"); n += on ? 1 : -1; next.textContent = num(n);
+    next.style.transform = `translateY(${on ? 100 : -100}%)`; old.parentNode.appendChild(next);
+    requestAnimationFrame(() => { old.style.transform = `translateY(${on ? -100 : 100}%)`; next.style.transform = "translateY(-100%)"; });
+    setTimeout(() => { old.remove(); next.style.transition = "none"; next.style.transform = "none"; next.setAttribute("data-n", ""); }, 420);
+  });
+  document.addEventListener("jb:dir", () => { $("[data-n]").textContent = num(n); });
+
+  /* 03 submit */
+  const sub = $(".sub");
+  sub.addEventListener("click", () => {
+    if (sub.classList.contains("load")) return;
+    if (sub.classList.contains("ok")) { sub.classList.remove("ok"); return; }
+    sub.classList.add("load"); sub.setAttribute("aria-busy", "true");
+    setTimeout(() => { sub.classList.remove("load"); sub.classList.add("ok"); sub.removeAttribute("aria-busy"); setTimeout(() => sub.classList.remove("ok"), 1800); }, 1400);
+  });
+
+  /* 04 pull to refresh */
+  const ptr = $(".ptr"), lst = $(".lst", ptr), ring = $(".ind circle", ptr);
+  let y0 = null, dy = 0;
+  ptr.addEventListener("pointerdown", (e) => { if (ptr.classList.contains("busy")) return; y0 = e.clientY; ptr.setPointerCapture(e.pointerId); lst.style.transition = "none"; });
+  ptr.addEventListener("pointermove", (e) => {
+    if (y0 === null) return;
+    const raw = Math.max(0, e.clientY - y0); dy = raw * 0.45 * (1 - Math.min(raw, 400) / 900);
+    lst.style.transform = `translateY(${dy}px)`;
+    ring.style.strokeDashoffset = 63 - Math.min(1, dy / 70) * 63;
+    ring.style.transform = `rotate(${dy * 3}deg)`;
+  });
+  const release = () => {
+    if (y0 === null) return; y0 = null;
+    lst.style.transition = "transform .5s cubic-bezier(.16,1,.3,1)";
+    if (dy >= 70) {
+      ptr.classList.add("busy"); lst.style.transform = "translateY(46px)";
+      setTimeout(() => { ptr.classList.remove("busy"); lst.style.transform = ""; ring.style.strokeDashoffset = 63; const it = document.createElement("i"); it.style.background = "#3a3a42"; lst.prepend(it); setTimeout(() => it.style.background = "", 600); if (lst.children.length > 5) lst.lastElementChild.remove(); }, 1200);
+    } else { lst.style.transform = ""; ring.style.strokeDashoffset = 63; }
+    dy = 0;
+  };
+  ptr.addEventListener("pointerup", release); ptr.addEventListener("pointercancel", release);
+
+  /* 05 tab bar */
+  const tabs = $(".tabs"), pill = $(".pill", tabs), tbs = $$("button", tabs);
+  const placePill = () => { const b = tbs.find((x) => x.getAttribute("aria-selected") === "true"); pill.style.left = "0"; pill.style.transform = `translateX(${b.offsetLeft}px)`; };
+  tbs.forEach((b, i) => {
+    b.addEventListener("click", () => { tbs.forEach((x) => { x.setAttribute("aria-selected", x === b); x.tabIndex = x === b ? 0 : -1; }); placePill(); });
+    b.addEventListener("keydown", (e) => {
+      const fw = dir === "rtl" ? "ArrowLeft" : "ArrowRight", bw = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+      if (e.key === fw || e.key === bw) { const j = (i + (e.key === fw ? 1 : -1) + tbs.length) % tbs.length; tbs[j].click(); tbs[j].focus(); }
+    });
+    b.tabIndex = i ? -1 : 0;
+  });
+
+  /* 06 segmented */
+  const segc = $(".segc"), hl = $(".hl", segc), sbs = $$("button", segc);
+  const placeHl = () => { const b = sbs.find((x) => x.getAttribute("aria-pressed") === "true"); hl.style.left = b.offsetLeft + "px"; hl.style.width = b.offsetWidth + "px"; };
+  sbs.forEach((b) => b.addEventListener("click", () => { sbs.forEach((x) => x.setAttribute("aria-pressed", x === b)); placeHl(); }));
+
+  /* 07 slider */
+  const sld = $(".sld"), fill = $(".fill", sld), th = $(".th", sld), bub = $(".bub", sld);
+  let val = 40;
+  const setVal = (v) => { val = Math.max(0, Math.min(100, Math.round(v))); fill.style.width = val + "%"; th.style.insetInlineStart = val + "%"; bub.style.insetInlineStart = val + "%"; bub.textContent = num(val); sld.setAttribute("aria-valuenow", val); };
+  const fromX = (x) => { const r = $(".trk", sld).getBoundingClientRect(); let k = (x - r.left) / r.width; if (dir === "rtl") k = 1 - k; setVal(k * 100); };
+  sld.addEventListener("pointerdown", (e) => { sld.setPointerCapture(e.pointerId); sld.classList.add("drag"); fromX(e.clientX); });
+  sld.addEventListener("pointermove", (e) => { if (sld.classList.contains("drag")) fromX(e.clientX); });
+  sld.addEventListener("pointerup", () => sld.classList.remove("drag"));
+  sld.addEventListener("keydown", (e) => {
+    const inc = dir === "rtl" ? "ArrowLeft" : "ArrowRight", dec = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+    if ([inc, "ArrowUp"].includes(e.key)) { setVal(val + 5); e.preventDefault(); }
+    if ([dec, "ArrowDown"].includes(e.key)) { setVal(val - 5); e.preventDefault(); }
+    sld.classList.add("drag"); clearTimeout(sld._t); sld._t = setTimeout(() => sld.classList.remove("drag"), 700);
+  });
+  setVal(40);
+
+  /* 09 skeleton */
+  const skc = $(".skc");
+  const load = () => { skc.classList.add("sk"); skc.classList.remove("done"); setTimeout(() => { skc.classList.remove("sk"); skc.classList.add("done"); }, 1800); };
+  skc.addEventListener("click", load);
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { load(); o.disconnect(); } }).observe(skc);
+
+  /* 10 toasts */
+  const tw = $(".toasts"); let tn = 0;
+  const msgs = { ltr: ["Draft saved", "Saved again", "Still saved", "Yes, really saved"], rtl: ["پیش‌نویس ذخیره شد", "دوباره ذخیره شد", "هنوز ذخیره است", "واقعاً ذخیره شد"] };
+  const stack = () => { const ts = [...tw.children].filter((t) => !t.classList.contains("out")).reverse(); ts.forEach((t, i) => { t.style.transform = `translateY(${-i * 12}px) scale(${1 - i * .06})`; t.style.opacity = i > 2 ? 0 : 1 - i * .25; t.style.zIndex = 10 - i; }); };
+  $("#toastBtn").addEventListener("click", () => {
+    const t = document.createElement("div"); t.className = "toast"; t.innerHTML = `<i></i>${msgs[dir][tn++ % 4]}`; tw.appendChild(t); stack();
+    setTimeout(() => { t.classList.add("out"); stack(); setTimeout(() => { t.remove(); stack(); }, 320); }, 3000);
+  });
+
+  /* 11 OTP */
+  const otp = $(".otp"), ins = $$("input", otp), hint = $(".otp-h");
+  const norm = (s) => s.replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+  ins.forEach((inp, i) => {
+    inp.addEventListener("input", () => {
+      inp.value = norm(inp.value).replace(/\D/g, "").slice(-1);
+      if (inp.value && i < 3) ins[i + 1].focus();
+      const code = ins.map((x) => x.value).join("");
+      otp.classList.remove("err", "ok");
+      if (code.length === 4) {
+        void otp.offsetWidth;
+        if (code === "2024") { otp.classList.add("ok"); hint.textContent = dir === "rtl" ? "درست است ✓" : "Correct ✓"; }
+        else { otp.classList.add("err"); hint.textContent = dir === "rtl" ? "کد اشتباه است" : "Wrong code"; setTimeout(() => { ins.forEach((x) => x.value = ""); ins[0].focus(); }, 500); }
+      }
+    });
+    inp.addEventListener("keydown", (e) => { if (e.key === "Backspace" && !inp.value && i) ins[i - 1].focus(); });
+  });
+
+  /* 12 copy */
+  const cpy = $(".cpy");
+  $("button", cpy).addEventListener("click", () => { navigator.clipboard && navigator.clipboard.writeText("npm i jonbesh").catch(() => {}); cpy.classList.add("done"); clearTimeout(cpy._t); cpy._t = setTimeout(() => cpy.classList.remove("done"), 1600); });
+
+  const layout = () => { placePill(); placeHl(); setVal(val); };
+  document.addEventListener("jb:dir", () => requestAnimationFrame(layout));
+  addEventListener("resize", layout);
+  document.fonts && document.fonts.ready.then(layout);
+  layout();
+});
+</script>
+</body>
+</html>

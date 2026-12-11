@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnimatioNation identity · Rojin Tohidi</title>
+<meta name="description" content="A motion-first identity for AnimatioNation, the independent 2D animation lab Rojin Tohidi founded: a bouncing-ball mark, motion principles, an easing tool and a social kit.">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v4/v4.css">
+<link rel="stylesheet" href="../assets/v4/scenes.css">
+<style>
+  /* page: AnimatioNation */
+  .logo-stage { position: relative; aspect-ratio: 16/9; border-radius: var(--r-lg); background: var(--sig); color: var(--ink); overflow: hidden; }
+  .logo-stage .gr { position: absolute; left: 12%; right: 12%; bottom: 30%; height: 4px; border-radius: 4px; background: var(--ink); transform-origin: 0 50%; }
+  .logo-stage .ball { position: absolute; left: 12%; bottom: 30%; width: 6.5%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); transform-origin: 50% 100%; }
+  .logo-stage .ghost { position: absolute; width: 6.5%; aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--ink); opacity: 0; }
+  .logo-stage .word { position: absolute; left: 31%; bottom: 31%; display: flex; font: 700 clamp(28px, 6vw, 92px)/1 var(--display); letter-spacing: -.05em; }
+  .logo-stage .word span { display: inline-block; opacity: 0; }
+  .logo-stage .word span.l { font-weight: 300; }
+  .logo-stage .sub { position: absolute; left: 31.4%; bottom: 20%; font: 500 clamp(10px, 1vw, 13px)/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; opacity: 0; }
+  .stage-ui { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+  .fc { font: 500 12px/1 var(--mono); color: var(--mute); font-variant-numeric: tabular-nums; }
+  .fc b { color: var(--sig); font-weight: 500; }
+
+  .mark-con { width: 100%; height: auto; }
+  .mark-con .guide { stroke: rgba(13,13,12,.28); stroke-width: 1; stroke-dasharray: 4 5; }
+  .mark-con .lbl { font: 500 11px var(--mono); fill: rgba(13,13,12,.6); letter-spacing: .04em; }
+
+  .demo { display: flex; flex-direction: column; gap: 14px; }
+  .demo-box { position: relative; height: 200px; border-radius: var(--r); background: var(--ink); border: 1px solid var(--line); overflow: hidden; }
+  .demo-box .floor { position: absolute; left: 10%; right: 10%; bottom: 24px; height: 2px; background: var(--line-2); }
+  .dball { position: absolute; left: calc(50% - 22px); bottom: 26px; width: 44px; height: 44px; border-radius: 50%; background: var(--sig); transform-origin: 50% 100%; }
+  .twos { display: grid; grid-template-rows: 1fr 1fr; }
+  .twos .lane { position: relative; border-bottom: 1px dashed var(--line); }
+  .twos .lane b { position: absolute; left: 12px; top: 10px; font: 500 11px/1 var(--mono); color: var(--mute); text-transform: uppercase; }
+  .twos .dot { position: absolute; top: 50%; left: 8%; width: 26px; height: 26px; margin-top: -8px; border-radius: 50%; background: var(--sig); }
+  .twos .dot.t2 { background: var(--ver); }
+  .tail { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--sig); left: 0; top: 0; }
+
+  .ease-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--gap); }
+  @media (max-width: 960px) { .ease-wrap { grid-template-columns: 1fr; } }
+  .ease-cv { width: 100%; aspect-ratio: 1; border-radius: var(--r); background: var(--ink); border: 1px solid var(--line); touch-action: none; }
+  .ease-side { display: flex; flex-direction: column; gap: 16px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .presets button { padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line-2); font: 500 12px/1 var(--mono); color: var(--paper-2); }
+  .presets button[aria-pressed="true"] { background: var(--sig); border-color: var(--sig); color: var(--ink); }
+  .track { position: relative; height: 64px; border-radius: 14px; background: var(--ink); border: 1px solid var(--line); }
+  .track .pk { position: absolute; top: 50%; left: 16px; width: 32px; height: 32px; margin-top: -16px; border-radius: 50%; background: var(--sig); }
+  .chart { display: flex; justify-content: space-between; align-items: flex-end; height: 34px; padding: 0 16px; }
+  .chart i { width: 2px; background: var(--sig); border-radius: 2px; }
+  .copy { display: flex; gap: 10px; align-items: center; }
+  .copy code { flex: 1; padding: 12px 14px; border-radius: 12px; background: var(--ink); border: 1px solid var(--line); font: 500 13px/1.3 var(--mono); color: var(--sig); overflow-x: auto; white-space: nowrap; }
+  .copy button { padding: 12px 16px; border-radius: 12px; background: var(--paper); color: var(--ink); font: 600 13px/1 var(--sans); }
+
+  .avatars { display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; }
+  .av { display: grid; place-items: center; border-radius: 28%; background: var(--sig); }
+  .av i { display: block; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); transform: translateY(14%) scale(1.25, .8); box-shadow: 0 34% 0 -38% var(--ink); }
+  .ig { aspect-ratio: 4/5; border-radius: 14px; overflow: hidden; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
+  .ig .k { font: 500 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+  .ig h4 { margin: 0; font: 700 clamp(22px, 2.2vw, 32px)/.95 var(--display); letter-spacing: -.04em; }
+  .ig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+  .ig.a { background: var(--sig); color: var(--ink); isolation: isolate; }
+  .ig.b { background: var(--ink); color: var(--paper); border: 1px solid var(--line); }
+  .ig.c { background: var(--ver); color: var(--paper); }
+  .ig .bar { display: flex; justify-content: space-between; align-items: center; font: 600 12px/1 var(--sans); }
+  .ig .mini { width: 26px; height: 26px; border-radius: 50%; background: currentColor; }
+  .sheet { display: flex; gap: 6px; }
+  .sheet span { flex: 1; aspect-ratio: 3/4; border-radius: 6px; background: rgba(242,239,232,.08); border: 1px dashed rgba(242,239,232,.25); display: grid; place-items: end start; padding: 6px; font: 500 9px var(--mono); color: var(--mute); }
+</style>
+<script>try{if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"><path d="M250 800 A50 50 0 0 1 205 712 A58 58 0 0 1 158 607 A64 64 0 0 1 138 482 A62 62 0 0 1 158 365 A82 82 0 0 1 268 248 A82 82 0 0 1 415 186 A55 55 0 0 1 515 150 A105 105 0 0 1 705 186 A64 64 0 0 1 800 268 A56 56 0 0 1 848 365 A62 62 0 0 1 870 482 A64 64 0 0 1 860 607 A60 60 0 0 1 805 712 A50 50 0 0 1 768 800"/><path d="M352 398 V520 C352 610 425 672 510 672 C595 672 665 610 665 520 V440"/><circle cx="430" cy="490" r="62"/><circle cx="585" cy="490" r="62"/><path d="M255 912 C262 810 330 740 432 715 M578 715 C690 738 760 806 766 912"/></svg>
+      <span>Rojin Tohidi</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span>Work</span></a><a href="../index.html#lab"><span>Lab</span></a><a href="../index.html#about"><span>About</span></a><a href="../index.html#contact"><span>Contact</span></a></nav>
+    <button class="hdr-btn menu-btn" type="button" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cs-hero wrap">
+    <div class="tags"><span class="tag">Brand + Motion</span><span class="tag real">My own studio</span><span class="tag concept">Identity proposal · 2026</span></div>
+    <h1 class="d2 split">An identity that <em>bounces</em></h1>
+    <p class="lead rv">AnimatioNation is the independent 2D animation lab I founded in 2026. Its identity is built on the first exercise every animator learns, the bouncing ball, so the logo itself is a lesson in timing.</p>
+    <dl class="cs-meta rv">
+      <div><dt>Role</dt><dd>Founder, creative lead, designer</dd></div>
+      <div><dt>Scope</dt><dd>Mark, motion system, social kit</dd></div>
+      <div><dt>Tools</dt><dd>Illustrator, After Effects, Krita, CSS/SVG</dd></div>
+      <div><dt>Status</dt><dd>Self-initiated proposal</dd></div>
+    </dl>
+  </section>
+
+  <div class="wrap">
+    <figure class="cs-cover mask-img" style="margin:0">
+      <img src="../assets/v4/gen/animationation-key-art_v01.jpg" alt="Hand-drawn key art: a stork in a striped scarf, a running pomegranate, a paper-cut fox and a curly-haired girl with a book, drawn on an animator's light table with timing charts." style="width:100%;display:block">
+    </figure>
+    <p class="panel-cap"><span>Key art: the lab’s first cast on the light table</span><span>Image generated with Nano Banana, art-directed by me</span></p>
+  </div>
+
+  <div class="wrap">
+    <!-- 01 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">01</span><h2>The brief</h2></div>
+      <div class="ch-body">
+        <p>A small lab making original short-form 2D animation needs an identity that works as a 32-pixel avatar, as a two-second sting at the end of every film, and as a system for weekly social posts.</p>
+        <div class="grid3" style="margin-top:32px">
+          <div class="note rv"><span class="k">Constraint</span><h4>It has to move</h4><p>A still logo that gets animated afterwards always feels bolted on. Motion comes first here; the still is one frame of it.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k">Constraint</span><h4>Tiny and loud</h4><p>Most people meet the lab as a profile picture in a feed, so the mark must read at 32 px.</p></div>
+          <div class="note rv" style="--d:.12s"><span class="k">Constraint</span><h4>Made by hand</h4><p>The films are frame-by-frame, so the identity should feel drawn and timed, not like a template.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">02</span><h2>The idea</h2></div>
+      <div class="ch-body">
+        <p>Every animator’s first assignment is a bouncing ball. It holds all the basics at once: timing, spacing, arcs and squash &amp; stretch. So the mark is a ball at the moment it hits the ground, with its last three frames left as onion-skin ghosts.</p>
+        <div class="panel light rv">
+          <svg class="mark-con" viewBox="0 0 900 360" role="img" aria-label="Construction drawing of the mark: three ghost circles on an arc, a squashed ball on a ground line, and the wordmark.">
+            <path class="guide" d="M70 290 Q150 40 260 268" fill="none"/>
+            <line class="guide" x1="40" y1="296" x2="860" y2="296"/>
+            <circle cx="110" cy="148" r="20" fill="none" stroke="#0d0d0c" stroke-width="3" opacity=".25"/>
+            <circle cx="160" cy="104" r="22" fill="none" stroke="#0d0d0c" stroke-width="3" opacity=".45"/>
+            <circle cx="210" cy="150" r="24" fill="none" stroke="#0d0d0c" stroke-width="3" opacity=".7"/>
+            <ellipse cx="258" cy="278" rx="34" ry="17" fill="#0d0d0c"/>
+            <rect x="60" y="294" width="230" height="5" rx="2.5" fill="#0d0d0c"/>
+            <text x="320" y="270" font-family="Bricolage Grotesque" font-size="86" letter-spacing="-4" fill="#0d0d0c"><tspan font-weight="300">Animatio</tspan><tspan font-weight="750">Nation</tspan></text>
+            <text class="lbl" x="60" y="330">ARC · 3 GHOST FRAMES @ 2-FRAME SPACING</text>
+            <text class="lbl" x="226" y="250">SQUASH 1.4 : 0.7</text>
+            <text class="lbl" x="560" y="330">WORDMARK · 300 / 750 WEIGHT CONTRAST</text>
+          </svg>
+        </div>
+        <p class="panel-cap"><span>Construction: the volume stays constant, so 1.4 × 0.7 ≈ 1</span><span>Weight contrast: “Animatio” is the motion, “Nation” the community</span></p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">03</span><h2>The logo in motion</h2></div>
+      <div class="ch-body">
+        <p>Three cuts of the same animation, all timed at 24 frames per second. Press play and watch the frame counter: every key lands on a whole frame, the way it would in After Effects.</p>
+        <div class="panel rv" style="padding:16px">
+          <div class="logo-stage" id="stage" aria-label="Animated AnimatioNation logo" role="img">
+            <div class="gr"></div>
+            <div class="ghost g1"></div><div class="ghost g2"></div><div class="ghost g3"></div>
+            <div class="ball"></div>
+            <div class="word" aria-hidden="true"><span class="l">A</span><span class="l">n</span><span class="l">i</span><span class="l">m</span><span class="l">a</span><span class="l">t</span><span class="l">i</span><span class="l">o</span><span>N</span><span>a</span><span>t</span><span>i</span><span>o</span><span>n</span></div>
+            <div class="sub">Independent 2D animation lab</div>
+          </div>
+          <div class="stage-ui">
+            <div class="seg" role="group" aria-label="Choose a cut"><button type="button" data-cut="intro" aria-pressed="true">Intro · 3 s</button><button type="button" data-cut="sting" aria-pressed="false">Sting · 2 s</button><button type="button" data-cut="loop" aria-pressed="false">Idle loop</button></div>
+            <span class="fc" aria-live="off">frame <b id="fno">000</b> / <span id="ftot">072</span> · 24 fps</span>
+            <button class="btn ghost" type="button" id="replay" data-cursor="Play" style="padding:12px 18px">Replay</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">04</span><h2>Motion principles</h2></div>
+      <div class="ch-body">
+        <p>Four rules, written down so every animator in the lab (and every freelancer we hire) moves the brand the same way. Each one is live: try it.</p>
+        <div class="grid2" style="margin-top:32px">
+          <div class="demo rv">
+            <div class="demo-box" id="sq"><div class="floor"></div><div class="dball"></div></div>
+            <h3 class="h4" style="font-size:20px">1 · Squash, but keep the volume</h3>
+            <label class="mono mute" for="sqr">Squash amount: <b class="sig" id="sqv">0.30</b></label>
+            <input class="rng" id="sqr" type="range" min="0" max="0.6" step="0.01" value="0.3">
+            <p class="mute" style="margin:0;font-size:15px">Width × height always equals 1, so the ball feels like rubber, not like it is shrinking.</p>
+          </div>
+          <div class="demo rv" style="--d:.06s">
+            <div class="demo-box twos" id="twos"><div class="lane"><b>On ones · 24 drawings/s</b><i class="dot t1"></i></div><div class="lane"><b>On twos · 12 drawings/s</b><i class="dot t2"></i></div></div>
+            <h3 class="h4" style="font-size:20px">2 · We animate on twos</h3>
+            <p class="mute" style="margin:0;font-size:15px">The house style holds each drawing for two frames. It is half the drawings and gives the slightly crunchy, handmade feel our films have. UI motion stays on ones.</p>
+          </div>
+          <div class="demo rv">
+            <div class="demo-box" id="ant"><div class="floor"></div><div class="dball"></div></div>
+            <h3 class="h4" style="font-size:20px">3 · Always anticipate</h3>
+            <div class="seg"><button type="button" data-ant="1" aria-pressed="true">With anticipation</button><button type="button" data-ant="0" aria-pressed="false">Without</button></div>
+            <p class="mute" style="margin:0;font-size:15px">A small dip before every jump tells the eye where to look. Without it, the move feels like a glitch.</p>
+          </div>
+          <div class="demo rv" style="--d:.06s">
+            <div class="demo-box" id="follow" data-cursor="Move"></div>
+            <h3 class="h4" style="font-size:20px">4 · Things follow through</h3>
+            <p class="mute" style="margin:0;font-size:15px">Move your pointer (or finger) in the box. Each dot follows the one before it with a little lag: overlapping action, the reason tails and scarves feel alive.</p>
+          </div>
+        </div>
+
+        <h3>Timing tokens</h3>
+        <table class="tok rv">
+          <thead><tr><th>Token</th><th>Frames @ 24</th><th>ms</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td><code>--an-blink</code></td><td>2f</td><td>83</td><td>Hover feedback, eye blinks</td></tr>
+            <tr><td><code>--an-snap</code></td><td>6f</td><td>250</td><td>UI state changes, small pops</td></tr>
+            <tr><td><code>--an-move</code></td><td>12f</td><td>500</td><td>Card and title moves</td></tr>
+            <tr><td><code>--an-drop</code></td><td>24f</td><td>1000</td><td>Logo intro, scene changes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">05</span><h2>The easing tool</h2></div>
+      <div class="ch-body">
+        <p>Animators think in spacing charts; developers think in cubic-bézier curves. This little tool is the bridge: drag the two handles and you get both, the curve as CSS and the 24 frames as an animator’s spacing chart.</p>
+        <div class="ease-wrap rv" style="margin-top:32px">
+          <canvas class="ease-cv" id="cv" width="800" height="800" aria-label="Cubic-bézier editor. Drag the two handles." data-cursor="Drag"></canvas>
+          <div class="ease-side">
+            <div class="presets" role="group" aria-label="Presets">
+              <button type="button" data-p=".55,0,1,.45" aria-pressed="true">an-drop</button>
+              <button type="button" data-p="0,.55,.45,1" aria-pressed="false">an-rise</button>
+              <button type="button" data-p=".34,1.56,.64,1" aria-pressed="false">an-pop</button>
+              <button type="button" data-p=".16,1,.3,1" aria-pressed="false">an-settle</button>
+              <button type="button" data-p="0,0,1,1" aria-pressed="false">linear</button>
+            </div>
+            <div class="track" id="trk"><span class="pk"></span></div>
+            <div>
+              <p class="mono mute" style="margin:0 0 8px">Spacing chart · 24 frames</p>
+              <div class="chart" id="chart" aria-hidden="true"></div>
+            </div>
+            <div class="copy"><code id="css">cubic-bezier(.55, 0, 1, .45)</code><button type="button" id="cp">Copy</button></div>
+            <button class="btn" type="button" id="run" data-cursor="Play" style="align-self:flex-start">Play the curve</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">06</span><h2>Colour &amp; type</h2></div>
+      <div class="ch-body">
+        <p>One loud colour and ink. Saffron is warm and Persian, it reads at every size, and it makes a feed instantly recognisable.</p>
+        <div class="grid4" style="margin-top:32px">
+          <div class="sw rv"><div class="c" style="background:#e9a93a;color:#0d0d0c">Saffron</div><div class="m">#E9A93A · brand</div></div>
+          <div class="sw rv" style="--d:.05s"><div class="c" style="background:#0d0d0c;color:#f2efe8">Ink</div><div class="m">#0D0D0C · lines, type</div></div>
+          <div class="sw rv" style="--d:.1s"><div class="c" style="background:#f2efe8;color:#0d0d0c">Paper</div><div class="m">#F2EFE8 · backgrounds</div></div>
+          <div class="sw rv" style="--d:.15s"><div class="c" style="background:#e0482b;color:#f2efe8">Vermilion</div><div class="m">#E0482B · accent only</div></div>
+        </div>
+        <div class="grid2" style="margin-top:var(--gap)">
+          <div class="panel rv" style="margin:0"><p class="mono mute" style="margin:0">Display · Bricolage Grotesque</p><p style="margin:14px 0 0;font:700 64px/.9 var(--display);letter-spacing:-.05em">Frame 24<br><span style="font-weight:300">on twos</span></p></div>
+          <div class="panel rv" style="margin:0;--d:.06s" dir="rtl"><p class="mono mute" style="margin:0" dir="ltr">Persian · Vazirmatn</p><p lang="fa" style="margin:14px 0 0;font:900 56px/1.1 var(--fa)">قاب به قاب<br><span style="font-weight:300">با دست کشیده</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">07</span><h2>Applications</h2></div>
+      <div class="ch-body">
+        <p>The system in the places people actually meet it: a profile picture, a weekly feed and the end of every film.</p>
+        <h3>Avatar, tested at real sizes</h3>
+        <div class="avatars rv">
+          <div class="av" style="width:128px;height:128px"><i></i></div>
+          <div class="av" style="width:64px;height:64px"><i></i></div>
+          <div class="av" style="width:40px;height:40px"><i></i></div>
+          <div class="av" style="width:32px;height:32px"><i></i></div>
+          <span class="mono mute">128 · 64 · 40 · 32 px</span>
+        </div>
+        <h3>Instagram templates</h3>
+        <div class="grid3">
+          <div class="ig a rv"><img src="../assets/v4/gen/animationation-key-art_v01.jpg" alt="" style="object-position:8% 50%;opacity:.95"><div class="bar"><span class="k">New short</span><span class="mini"></span></div><h4 style="background:var(--sig);padding:8px 10px;border-radius:10px;align-self:flex-start">The stork<br>who ran late</h4></div>
+          <div class="ig b rv" style="--d:.06s"><div class="bar"><span class="k">Behind the frames</span><span class="mini" style="color:var(--sig)"></span></div><div class="sheet"><span>01</span><span>03</span><span>05</span><span>07</span></div><h4>12 drawings,<br><span style="font-weight:300">one second</span></h4></div>
+          <div class="ig c rv" style="--d:.12s"><div class="bar"><span class="k">Character sheet</span><span class="mini"></span></div><img src="../assets/v4/gen/animationation-key-art_v01.jpg" alt="" style="object-position:38% 60%;mix-blend-mode:multiply;opacity:.9"><h4>Meet Anar,<br><span style="font-weight:300">the pomegranate</span></h4></div>
+        </div>
+        <blockquote class="quote rv">Every post is one frame of a longer animation. The feed itself moves.</blockquote>
+      </div>
+    </section>
+  </div>
+
+  <a class="next wrap" href="ketabak.html" data-cursor="Next">
+    <span class="kicker">Next project</span>
+    <span class="d2" style="display:block">Ketabak app →</span>
+  </a>
+  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html">← All work</a></footer>
+</main>
+
+<script src="../assets/v4/v4.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const FPS = 24, F = (n) => (n / FPS) * 1000;
+
+  /* ---------- 03 · logo stage, built with the Web Animations API ---------- */
+  const st = document.getElementById("stage");
+  const ball = st.querySelector(".ball"), gr = st.querySelector(".gr");
+  const ghosts = [...st.querySelectorAll(".ghost")];
+  const letters = [...st.querySelectorAll(".word span")], sub = st.querySelector(".sub");
+  const fno = document.getElementById("fno"), ftot = document.getElementById("ftot");
+  let anims = [], cut = "intro", t0 = 0, total = 72, raf;
+  const kill = () => { anims.forEach((a) => a.cancel()); anims = []; };
+  const A = (el, kf, o) => { const a = el.animate(kf, Object.assign({ fill: "both" }, o)); anims.push(a); return a; };
+
+  function intro() {
+    total = 72; // 3 s at 24 fps
+    A(gr, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: F(12), easing: "cubic-bezier(.16,1,.3,1)" });
+    const IN = "cubic-bezier(.55,0,1,.45)", OUT = "cubic-bezier(0,.55,.45,1)";
+    // three diminishing bounces, x and y in ball widths (%), keyed on whole frames
+    A(ball, [
+      { offset: 0,    transform: "translate(-300%,-520%)", easing: IN },
+      { offset: 10/30, transform: "translate(-150%,0) scale(1.4,.7)", easing: OUT },
+      { offset: 17/30, transform: "translate(-60%,-230%) scale(.9,1.12)", easing: IN },
+      { offset: 23/30, transform: "translate(30%,0) scale(1.3,.75)", easing: OUT },
+      { offset: 27/30, transform: "translate(90%,-80%) scale(.95,1.05)", easing: IN },
+      { offset: 1,    transform: "translate(150%,0) scale(1.4,.7)" }
+    ], { duration: F(30), delay: F(6) });
+    A(ball, [{ transform: "translate(150%,0) scale(1.4,.7)" }, { transform: "translate(150%,0) scale(.92,1.1)" }, { transform: "translate(150%,0) scale(1.4,.7)" }], { duration: F(6), delay: F(36), easing: "steps(3, end)" });
+    // the last arc stays behind as onion skin, one ghost every 2 frames
+    ghostsAt(F(38));
+    letters.forEach((l, i) => A(l, [{ opacity: 0, transform: "translateY(40%)" }, { opacity: 1, transform: "none" }], { duration: F(6), delay: F(42 + i), easing: "cubic-bezier(.16,1,.3,1)" }));
+    A(sub, [{ opacity: 0 }, { opacity: 1 }], { duration: F(6), delay: F(62) });
+  }
+  const GP = [[-10, -110], [45, -170], [100, -115]], GO = [.25, .45, .7];
+  function ghostsAt(delay) {
+    ghosts.forEach((g, i) => {
+      g.style.left = "12%"; g.style.bottom = "30%";
+      const tr = `translate(${GP[i][0]}%, ${GP[i][1]}%)`;
+      A(g, [{ opacity: 0, transform: tr }, { opacity: GO[i], transform: tr }], { duration: F(2), delay: delay + F(i * 2), easing: "steps(1, start)" });
+    });
+  }
+  function sting() {
+    total = 48;
+    A(gr, [{ transform: "scaleX(1)" }], { duration: 1 });
+    ghosts.forEach((g) => A(g, [{ opacity: 0 }], { duration: 1 }));
+    A(ball, [
+      { transform: "translate(150%,0) scale(1)" },
+      { offset: .12, transform: "translate(150%,0) scale(1.25,.75)", easing: "cubic-bezier(.34,1.56,.64,1)" },
+      { offset: .3, transform: "translate(150%,-250%) scale(.8,1.25)", easing: "cubic-bezier(.55,0,1,.45)" },
+      { offset: .5, transform: "translate(150%,0) scale(1.5,.6)" },
+      { offset: .62, transform: "translate(150%,0) scale(.9,1.1)" },
+      { offset: .72, transform: "translate(150%,0) scale(1.4,.7)" },
+      { transform: "translate(150%,0) scale(1.4,.7)" }
+    ], { duration: F(48) });
+    letters.forEach((l, i) => A(l, [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "none" }], { duration: F(6), delay: F(24 + Math.abs(i - 8) * .8), easing: "cubic-bezier(.34,1.56,.64,1)" }));
+    A(sub, [{ opacity: 0 }, { opacity: 1 }], { duration: F(6), delay: F(38) });
+  }
+  function loop() {
+    total = 24;
+    A(gr, [{ transform: "scaleX(1)" }], { duration: 1 });
+    letters.forEach((l) => A(l, [{ opacity: 1 }], { duration: 1 }));
+    A(sub, [{ opacity: 1 }], { duration: 1 });
+    ghostsAt(0);
+    A(ball, [
+      { transform: "translate(150%,0) scale(1.4,.7)", easing: "cubic-bezier(0,.55,.45,1)" },
+      { offset: .45, transform: "translate(150%,-160%) scale(.9,1.1)", easing: "cubic-bezier(.55,0,1,.45)" },
+      { offset: .9, transform: "translate(150%,0) scale(1.1,.9)" },
+      { transform: "translate(150%,0) scale(1.4,.7)" }
+    ], { duration: F(24), iterations: Infinity });
+  }
+  function play() {
+    kill(); cancelAnimationFrame(raf);
+    ({ intro, sting, loop })[cut]();
+    ftot.textContent = cut === "loop" ? "∞" : String(total).padStart(3, "0");
+    if (reduce) { anims.forEach((a) => a.finish && a.iterations !== Infinity && a.finish()); return; }
+    t0 = performance.now();
+    const tick = (t) => { const f = Math.floor(((t - t0) / 1000) * FPS); fno.textContent = String(cut === "loop" ? f % 24 : Math.min(f, total)).padStart(3, "0"); if (cut === "loop" || f < total) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }
+  document.querySelectorAll("[data-cut]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-cut]").forEach((x) => x.setAttribute("aria-pressed", x === b)); cut = b.dataset.cut; play();
+  }));
+  document.getElementById("replay").addEventListener("click", play);
+  const stIO = new IntersectionObserver((e) => { if (e[0].isIntersecting) { play(); stIO.disconnect(); } }, { threshold: .5 });
+  stIO.observe(st);
+
+  /* ---------- 04 · principle demos ---------- */
+  // 1 squash with constant volume
+  const sqBall = document.querySelector("#sq .dball"), sqr = document.getElementById("sqr"), sqv = document.getElementById("sqv");
+  let sqA;
+  function sq() {
+    const k = +sqr.value; sqv.textContent = k.toFixed(2);
+    const sx = 1 + k, sy = 1 / sx; const st2 = 1 - k * .5, stx = 1 / (1 + k * .5);
+    if (sqA) sqA.cancel();
+    sqA = sqBall.animate([
+      { transform: "translateY(-120px)", easing: "cubic-bezier(.55,0,1,.45)" },
+      { offset: .44, transform: `translateY(-14px) scale(${stx.toFixed(3)}, ${(1 / stx).toFixed(3)})` },
+      { offset: .5, transform: `translateY(0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`, easing: "cubic-bezier(0,.55,.45,1)" },
+      { offset: .58, transform: `translateY(-14px) scale(${stx.toFixed(3)}, ${(1 / stx).toFixed(3)})` },
+      { transform: "translateY(-120px)" }
+    ], { duration: 1000, iterations: Infinity });
+  }
+  sqr.addEventListener("input", sq); if (!reduce) sq();
+
+  // 2 ones vs twos
+  const d1 = document.querySelector("#twos .t1"), d2 = document.querySelector("#twos .t2");
+  if (!reduce) {
+    const kf = [{ left: "8%" }, { left: "86%" }];
+    d1.animate(kf, { duration: 2000, iterations: Infinity, direction: "alternate", easing: "ease-in-out" });
+    // on twos: the position only updates every 2 frames (12 per second)
+    const s = performance.now();
+    (function tw(t) { const fr = Math.floor(((t - s) / 1000) * 12); const p = ((fr / 24) % 2); const k = p < 1 ? p : 2 - p; const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; d2.style.left = (8 + e * 78) + "%"; requestAnimationFrame(tw); })(s);
+  }
+
+  // 3 anticipation
+  const antBall = document.querySelector("#ant .dball"); let withAnt = true, antA;
+  function ant() {
+    if (antA) antA.cancel();
+    const kf = withAnt ? [
+      { transform: "none" }, { offset: .18, transform: "translateY(0) scale(1.3,.72)", easing: "cubic-bezier(0,.55,.45,1)" },
+      { offset: .45, transform: "translateY(-120px) scale(.85,1.18)", easing: "cubic-bezier(.55,0,1,.45)" },
+      { offset: .72, transform: "translateY(0) scale(1.25,.8)" }, { offset: .82, transform: "none" }, { transform: "none" }
+    ] : [
+      { transform: "none", easing: "cubic-bezier(0,.55,.45,1)" }, { offset: .4, transform: "translateY(-120px)", easing: "cubic-bezier(.55,0,1,.45)" }, { offset: .7, transform: "none" }, { transform: "none" }
+    ];
+    antA = antBall.animate(kf, { duration: 1400, iterations: Infinity });
+  }
+  document.querySelectorAll("[data-ant]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-ant]").forEach((x) => x.setAttribute("aria-pressed", x === b)); withAnt = b.dataset.ant === "1"; ant();
+  }));
+  if (!reduce) ant();
+
+  // 4 follow-through chain
+  const fb = document.getElementById("follow"); const N = 9; const dots = [];
+  for (let i = 0; i < N; i++) { const d = document.createElement("i"); d.className = "tail"; d.style.opacity = 1 - i / N; d.style.transform = `scale(${1 - i * .07})`; fb.appendChild(d); dots.push({ el: d, x: 60, y: 100 }); }
+  let tx = 60, ty = 100, autoT = 0, user = false;
+  fb.addEventListener("pointermove", (e) => { const r = fb.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; user = true; });
+  fb.addEventListener("pointerleave", () => { user = false; });
+  (function chain() {
+    if (!user) { autoT += .02; const r = fb.getBoundingClientRect(); tx = r.width / 2 + Math.cos(autoT) * r.width * .32; ty = r.height / 2 + Math.sin(autoT * 2) * r.height * .28; }
+    let px = tx, py = ty;
+    dots.forEach((d, i) => { d.x += (px - d.x) * (i ? .35 : .22); d.y += (py - d.y) * (i ? .35 : .22); d.el.style.left = d.x + "px"; d.el.style.top = d.y + "px"; px = d.x; py = d.y; });
+    if (!reduce) requestAnimationFrame(chain);
+  })();
+
+  /* ---------- 05 · easing tool ---------- */
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  const css = document.getElementById("css"), chart = document.getElementById("chart"), pk = document.querySelector("#trk .pk"), trk = document.getElementById("trk");
+  let P = [.55, 0, 1, .45], drag = -1;
+  const W = 800, pad = 120, S = W - pad * 2; // y range extends for overshoot
+  const YT = 1.7, YB = -.5, toX = (x) => pad + x * S, toY = (y) => 40 + ((YT - y) / (YT - YB)) * (W - 80);
+  const fromPt = (px, py) => [Math.min(1, Math.max(0, (px - pad) / S)), Math.max(YB, Math.min(YT, YT - ((py - 40) / (W - 80)) * (YT - YB)))];
+  const bez = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+  function yAtX(x) { let lo = 0, hi = 1; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (bez(m, P[0], P[2]) < x) lo = m; else hi = m; } return bez((lo + hi) / 2, P[1], P[3]); }
+  function draw() {
+    ctx.clearRect(0, 0, W, W);
+    ctx.strokeStyle = "rgba(242,239,232,.08)"; ctx.lineWidth = 2;
+    for (let i = 0; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(toX(i / 4), toY(0)); ctx.lineTo(toX(i / 4), toY(1)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(toX(0), toY(i / 4)); ctx.lineTo(toX(1), toY(i / 4)); ctx.stroke(); }
+    ctx.strokeStyle = "rgba(242,239,232,.3)"; ctx.setLineDash([8, 10]); ctx.beginPath(); ctx.moveTo(toX(0), toY(0)); ctx.lineTo(toX(1), toY(1)); ctx.stroke(); ctx.setLineDash([]);
+    // handles
+    ctx.strokeStyle = "rgba(242,239,232,.5)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(toX(0), toY(0)); ctx.lineTo(toX(P[0]), toY(P[1])); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(toX(1), toY(1)); ctx.lineTo(toX(P[2]), toY(P[3])); ctx.stroke();
+    // curve
+    ctx.strokeStyle = "#e9a93a"; ctx.lineWidth = 7; ctx.lineCap = "round";
+    ctx.beginPath(); for (let i = 0; i <= 100; i++) { const t = i / 100; const x = bez(t, P[0], P[2]), y = bez(t, P[1], P[3]); i ? ctx.lineTo(toX(x), toY(y)) : ctx.moveTo(toX(x), toY(y)); } ctx.stroke();
+    // 24 frame samples on the curve
+    ctx.fillStyle = "#f2efe8";
+    for (let f = 0; f <= 24; f++) { const x = f / 24, y = yAtX(x); ctx.beginPath(); ctx.arc(toX(x), toY(y), 6, 0, 7); ctx.fill(); }
+    [[P[0], P[1]], [P[2], P[3]]].forEach(([x, y], i) => { ctx.fillStyle = drag === i ? "#fff" : "#e9a93a"; ctx.beginPath(); ctx.arc(toX(x), toY(y), 20, 0, 7); ctx.fill(); ctx.fillStyle = "#0d0d0c"; ctx.beginPath(); ctx.arc(toX(x), toY(y), 8, 0, 7); ctx.fill(); });
+    ctx.fillStyle = "rgba(242,239,232,.45)"; ctx.font = "500 22px JetBrains Mono, monospace"; ctx.fillText("time →", toX(1) - 90, toY(0) + 44); ctx.save(); ctx.translate(toX(0) - 40, toY(0)); ctx.rotate(-Math.PI / 2); ctx.fillText("progress →", 0, 0); ctx.restore();
+    const f = (n) => String(+n.toFixed(2)).replace(/^0\./, ".").replace(/^-0\./, "-.");
+    css.textContent = `cubic-bezier(${P.map(f).join(", ")})`;
+    // spacing chart: tick height = distance travelled in that frame
+    chart.innerHTML = "";
+    let prev = 0, mx = 0; const ds = [];
+    for (let i = 1; i <= 24; i++) { const y = yAtX(i / 24); ds.push(Math.abs(y - prev)); prev = y; }
+    mx = Math.max(...ds, .001);
+    ds.forEach((d) => { const i = document.createElement("i"); i.style.height = Math.max(3, (d / mx) * 34) + "px"; chart.appendChild(i); });
+  }
+  const pt = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * (W / r.width), (e.clientY - r.top) * (W / r.height)]; };
+  cv.addEventListener("pointerdown", (e) => { const [x, y] = pt(e); const d0 = Math.hypot(x - toX(P[0]), y - toY(P[1])), d1 = Math.hypot(x - toX(P[2]), y - toY(P[3])); drag = d0 < d1 ? 0 : 1; cv.setPointerCapture(e.pointerId); move(e); });
+  const move = (e) => { if (drag < 0) return; const [x, y] = fromPt(...pt(e)); P[drag * 2] = x; P[drag * 2 + 1] = y; document.querySelectorAll("[data-p]").forEach((b) => b.setAttribute("aria-pressed", "false")); draw(); };
+  cv.addEventListener("pointermove", move);
+  cv.addEventListener("pointerup", () => { drag = -1; draw(); runCurve(); });
+  document.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => { P = b.dataset.p.split(",").map(Number); document.querySelectorAll("[data-p]").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); runCurve(); }));
+  let pkA;
+  function runCurve() { if (pkA) pkA.cancel(); const w = trk.clientWidth - 64; pkA = pk.animate([{ transform: "translateX(0)" }, { transform: `translateX(${w}px)` }], { duration: 1000, easing: css.textContent, fill: "forwards" }); }
+  document.getElementById("run").addEventListener("click", runCurve);
+  document.getElementById("cp").addEventListener("click", (e) => { navigator.clipboard && navigator.clipboard.writeText(css.textContent); e.target.textContent = "Copied"; setTimeout(() => e.target.textContent = "Copy", 1200); });
+  draw();
+});
+</script>
+</body>
+</html>

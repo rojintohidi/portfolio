@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ketabak, a kids’ audiobook app · Rojin Tohidi</title>
+<meta name="description" content="Concept UX case study: Ketabak, a Persian audiobook and read-along app for children aged 4 to 8, with a live right-to-left prototype.">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v4/v4.css">
+<link rel="stylesheet" href="../assets/v4/scenes.css">
+<style>
+  :root { --k-coral: #ff6b5b; --k-sun: #ffc93c; --k-teal: #1ba39c; --k-navy: #22223b; --k-cream: #fff6e9; --k-sky: #dff3f1; }
+
+  /* ---------- prototype (scoped .kt) ---------- */
+  .proto { display: grid; grid-template-columns: minmax(0, 1fr) 340px minmax(0, 1fr); gap: 32px; align-items: center; }
+  @media (max-width: 1000px) { .proto { grid-template-columns: 1fr; } .proto-notes { display: none; } }
+  .proto .phone { width: 340px; }
+  .proto-nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 22px; }
+  .proto-nav button { padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line-2); font: 500 12px/1 var(--mono); color: var(--paper-2); }
+  .proto-nav button[aria-current="true"] { background: var(--k-sun); color: var(--k-navy); border-color: var(--k-sun); }
+  .proto-notes { display: flex; flex-direction: column; gap: 14px; }
+  .proto-notes .note { transition: border-color .3s, opacity .3s; opacity: .45; }
+  .proto-notes .note.on { opacity: 1; border-color: var(--k-sun); }
+
+  .kt { position: absolute; inset: 0; font-family: var(--fa); color: var(--k-navy); background: var(--k-cream); direction: rtl; overflow: hidden; }
+  .kt * { box-sizing: border-box; }
+  .kt button { font-family: var(--fa); cursor: pointer; }
+  .kt .sb { height: 44px; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 26px 6px; font: 600 12px/1 var(--sans); direction: ltr; }
+  .kt .view { position: absolute; inset: 44px 0 0; overflow-y: auto; scrollbar-width: none; padding: 8px 18px 96px; transition: transform .55s var(--out), opacity .35s; }
+  .kt .view::-webkit-scrollbar { display: none; }
+  .kt .view[hidden] { display: block; pointer-events: none; opacity: 0; transform: translateX(-24%); }
+  .kt .view.back[hidden] { transform: translateX(24%); }
+  .kt h3 { margin: 0; font: 900 22px/1.3 var(--fa); }
+  .kt .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .kt .hi { display: flex; align-items: center; gap: 10px; margin: 6px 0 14px; }
+  .kt .hi .av-owl { flex: none; width: 52px; height: 52px; border-radius: 50%; background: #fff url(../assets/v4/gen/ketabak-mascot-sheet_v01.jpg) 2.7% 38% / 290% no-repeat; box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(34,34,59,.15); }
+  .kt .hi small { display: block; font: 500 12px/1.4 var(--fa); color: #6b6b85; }
+  .kt .streak { display: inline-flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 99px; background: #fff; font: 800 13px/1 var(--fa); box-shadow: 0 3px 0 #f0e2cc; }
+  .kt .cont { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 20px; background: var(--k-navy); color: #fff; margin-bottom: 18px; }
+  .kt .cont .cv { width: 56px; height: 72px; border-radius: 10px; flex: none; }
+  .kt .cont b { display: block; font: 800 15px/1.3 var(--fa); }
+  .kt .cont small { color: #c9c9dd; font-size: 11px; }
+  .kt .bar { height: 6px; border-radius: 6px; background: rgba(255,255,255,.18); margin-top: 8px; overflow: hidden; }
+  .kt .bar i { display: block; height: 100%; width: 62%; background: var(--k-sun); border-radius: 6px; }
+  .kt .play { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--k-sun); display: grid; place-items: center; box-shadow: 0 4px 0 #d9a21f; transition: transform .15s; }
+  .kt .play:active { transform: translateY(3px); box-shadow: 0 1px 0 #d9a21f; }
+  .kt .chips { display: flex; gap: 6px; margin: 4px 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .kt .chips span { flex: none; padding: 7px 12px; border-radius: 99px; background: #fff; font: 700 12px/1 var(--fa); border: 2px solid transparent; }
+  .kt .chips span.on { border-color: var(--k-coral); color: var(--k-coral); }
+  .kt .shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kt .book { border: 0; padding: 0; background: none; text-align: right; transition: transform .3s var(--spring); }
+  .kt .book:active { transform: scale(.95); }
+  .kt .cv { position: relative; aspect-ratio: 3/4; border-radius: 16px; overflow: hidden; display: flex; align-items: flex-end; padding: 10px; color: #fff; font: 900 15px/1.25 var(--fa); box-shadow: inset 0 -40px 40px -20px rgba(0,0,0,.25); }
+  .kt .cv::before { content: ""; position: absolute; inset: 12% 18% auto auto; width: 46%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.22); }
+  .kt .cv::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 8px; background: rgba(0,0,0,.12); }
+  .kt .book small { display: block; margin-top: 6px; font: 500 11px/1.3 var(--fa); color: #6b6b85; }
+  .kt .tabs { position: absolute; inset: auto 12px 12px; height: 64px; border-radius: 22px; background: #fff; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 10px 30px rgba(34,34,59,.12); z-index: 5; }
+  .kt .tabs button { border: 0; background: none; display: grid; justify-items: center; gap: 2px; font: 700 10px/1 var(--fa); color: #9a9ab0; padding: 6px 10px; border-radius: 14px; position: relative; }
+  .kt .tabs button[aria-current="true"] { color: var(--k-coral); }
+  .kt .tabs button[aria-current="true"]::before { content: ""; position: absolute; inset: -2px 2px; border-radius: 14px; background: #fff0ee; z-index: -1; animation: kt-tab .4s var(--spring); }
+  @keyframes kt-tab { from { transform: scale(.4); opacity: 0; } }
+  .kt .back-btn { width: 40px; height: 40px; border-radius: 14px; border: 0; background: #fff; display: grid; place-items: center; box-shadow: 0 3px 0 #f0e2cc; }
+  .kt .det-cv { width: 62%; margin: 8px auto 14px; aspect-ratio: 3/4; font-size: 22px; padding: 16px; transform: rotate(-3deg); box-shadow: 0 20px 40px rgba(34,34,59,.25), inset 0 -60px 60px -30px rgba(0,0,0,.25); }
+  .kt .meta { display: flex; justify-content: center; gap: 8px; margin: 8px 0 14px; }
+  .kt .meta span { padding: 6px 10px; border-radius: 10px; background: #fff; font: 700 11px/1 var(--fa); }
+  .kt .cta { width: 100%; height: 56px; border: 0; border-radius: 18px; background: var(--k-coral); color: #fff; font: 900 17px/1 var(--fa); box-shadow: 0 5px 0 #d94c3d; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform .12s, box-shadow .12s; }
+  .kt .cta:active { transform: translateY(4px); box-shadow: 0 1px 0 #d94c3d; }
+  .kt .chapters { margin-top: 16px; display: grid; gap: 8px; }
+  .kt .chapters div { display: flex; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: #fff; font: 700 13px/1 var(--fa); }
+  .kt .chapters div.done { color: #9a9ab0; text-decoration: line-through; }
+  .kt .pl-art { position: relative; margin: 2px -18px 0; height: 236px; background: var(--k-sky); overflow: hidden; }
+  .kt .pl-art img { position: absolute; left: 50%; top: 50%; width: 250%; max-width: none; transform: translate(-52%, -47%); transition: transform .5s; }
+  .kt .pl-art.speaking img { animation: kt-talk .5s ease-in-out infinite alternate; }
+  @keyframes kt-talk { to { transform: translate(-52%, -48.5%) scale(1.015); } }
+  .kt .pl-art.done img { transform: translate(-85.5%, -47%); }
+  .kt .read { margin: 14px 0 10px; padding: 14px; border-radius: 18px; background: #fff; font: 800 19px/1.9 var(--fa); min-height: 120px; }
+  .kt .read span { border-radius: 6px; padding: 0 2px; transition: background .2s, color .2s; }
+  .kt .read span.now { background: var(--k-sun); }
+  .kt .read span.past { color: #9a9ab0; }
+  .kt .ctrl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 8px; }
+  .kt .ctrl .play { width: 66px; height: 66px; }
+  .kt .ctrl .sm { width: 44px; height: 44px; border-radius: 14px; border: 0; background: #fff; font: 800 12px/1 var(--sans); box-shadow: 0 3px 0 #f0e2cc; }
+  .kt .prog { position: relative; height: 10px; border-radius: 10px; background: #f0e2cc; margin-top: 6px; overflow: hidden; }
+  .kt .prog i { position: absolute; inset: 0 0 0 auto; width: 0; background: var(--k-teal); border-radius: 10px; transition: width .25s linear; }
+  .kt .reward { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(34,34,59,.6); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .kt .reward.on { opacity: 1; pointer-events: auto; }
+  .kt .reward .card { width: 82%; padding: 24px 18px 18px; border-radius: 26px; background: #fff; text-align: center; transform: scale(.6); transition: transform .5s var(--spring); }
+  .kt .reward.on .card { transform: none; }
+  .kt .reward .star { font-size: 64px; line-height: 1; display: inline-block; animation: kt-star 1.2s var(--spring) infinite alternate; }
+  @keyframes kt-star { to { transform: rotate(12deg) scale(1.12); } }
+  .kt .reward p { margin: 8px 0 16px; font: 500 13px/1.6 var(--fa); color: #6b6b85; }
+  .kt .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 21; }
+  .kt .confetti i { position: absolute; top: -10px; width: 8px; height: 12px; border-radius: 2px; animation: kt-fall linear forwards; }
+  @keyframes kt-fall { to { transform: translateY(720px) rotate(720deg); } }
+  .kt .gate { text-align: center; padding-top: 30px; }
+  .kt .gate p { font: 500 13px/1.6 var(--fa); color: #6b6b85; }
+  .kt .q { font: 900 30px/1 var(--fa); margin: 16px 0; }
+  .kt .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .kt .pad button { height: 54px; border: 0; border-radius: 16px; background: #fff; font: 800 20px/1 var(--fa); box-shadow: 0 3px 0 #f0e2cc; }
+  .kt .pad button:active { transform: translateY(2px); box-shadow: 0 1px 0 #f0e2cc; }
+  .kt .dots { display: flex; justify-content: center; gap: 8px; }
+  .kt .dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--k-navy); }
+  .kt .dots i.f { background: var(--k-navy); }
+  .kt .gate.err .dots { animation: kt-shake .4s; }
+  @keyframes kt-shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+  .kt .pd-card { padding: 14px; border-radius: 18px; background: #fff; margin-bottom: 12px; }
+  .kt .chart { display: flex; align-items: flex-end; gap: 8px; height: 110px; margin-top: 12px; }
+  .kt .chart div { flex: 1; display: grid; gap: 4px; justify-items: center; font: 700 10px/1 var(--fa); color: #9a9ab0; }
+  .kt .chart i { display: block; width: 100%; border-radius: 8px 8px 4px 4px; background: var(--k-teal); transform-origin: 50% 100%; animation: kt-grow .8s var(--out) both; }
+  @keyframes kt-grow { from { transform: scaleY(0); } }
+  .kt .tg { width: 50px; height: 30px; border-radius: 30px; border: 0; background: #d8d8e4; position: relative; transition: background .3s; flex: none; }
+  .kt .tg::after { content: ""; position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .35s var(--spring); }
+  .kt .tg[aria-checked="true"] { background: var(--k-teal); }
+  .kt .tg[aria-checked="true"]::after { transform: translateX(-20px); }
+  .kt .proto-tag { font: 500 10px/1.4 var(--sans); color: #9a9ab0; direction: ltr; text-align: center; margin-top: 10px; }
+
+  /* ---------- case-study figures ---------- */
+  .flow { width: 100%; height: auto; }
+  .flow text { font-family: Inter, sans-serif; font-size: 13px; fill: #f2efe8; }
+  .flow .fa-t { font-family: Vazirmatn; font-weight: 700; font-size: 13px; }
+  .flow .sm { font-size: 11px; fill: #9a958b; font-family: "JetBrains Mono", monospace; }
+  .wires { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+  @media (max-width: 860px) { .wires { grid-template-columns: 1fr 1fr; } }
+  .wf { aspect-ratio: 9/18; border-radius: 26px; background: #e9e6df; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .wf i { display: block; border-radius: 8px; background: #cfcac0; }
+  .wf .t { height: 10px; width: 60%; align-self: flex-end; } .wf .t.s { width: 40%; height: 8px; background: #dcd8cf; }
+  .wf .blk { height: 64px; background: #b9b3a7; } .wf .g { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .wf .g i { height: auto; } .wf .nav { height: 42px; border-radius: 14px; margin-top: auto; }
+  .wf .ann { position: relative; }
+  .persona { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: start; }
+  .persona .av { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; font: 900 28px/1 var(--fa); color: var(--k-navy); }
+  .ds-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; direction: rtl; font-family: var(--fa); }
+  .ds-btns .b { padding: 14px 22px; border-radius: 16px; font: 900 15px/1 var(--fa); }
+  .mascot-sheet { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--gap); align-items: center; }
+  @media (max-width: 860px) { .mascot-sheet { grid-template-columns: 1fr; } }
+</style>
+<script>try{if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"><path d="M250 800 A50 50 0 0 1 205 712 A58 58 0 0 1 158 607 A64 64 0 0 1 138 482 A62 62 0 0 1 158 365 A82 82 0 0 1 268 248 A82 82 0 0 1 415 186 A55 55 0 0 1 515 150 A105 105 0 0 1 705 186 A64 64 0 0 1 800 268 A56 56 0 0 1 848 365 A62 62 0 0 1 870 482 A64 64 0 0 1 860 607 A60 60 0 0 1 805 712 A50 50 0 0 1 768 800"/><path d="M352 398 V520 C352 610 425 672 510 672 C595 672 665 610 665 520 V440"/><circle cx="430" cy="490" r="62"/><circle cx="585" cy="490" r="62"/><path d="M255 912 C262 810 330 740 432 715 M578 715 C690 738 760 806 766 912"/></svg>
+      <span>Rojin Tohidi</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span>Work</span></a><a href="../index.html#lab"><span>Lab</span></a><a href="../index.html#about"><span>About</span></a><a href="../index.html#contact"><span>Contact</span></a></nav>
+    <button class="hdr-btn menu-btn" type="button" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cs-hero wrap">
+    <div class="tags"><span class="tag">Mobile app · UI/UX</span><span class="tag concept">Concept · invented brand</span><span class="tag">Persian · RTL</span></div>
+    <h1 class="d2 split">Stories kids can <em>hear</em> and follow</h1>
+    <p class="lead rv">Ketabak (کتابک, “little book”) is a concept for a Persian audiobook and read-along app for children aged 4 to 8. Narration highlights each word as it is read, so listening turns into early reading.</p>
+    <dl class="cs-meta rv">
+      <div><dt>Role</dt><dd>UX research plan, flows, UI, prototype</dd></div>
+      <div><dt>Platform</dt><dd>iOS &amp; Android, phone first</dd></div>
+      <div><dt>Tools</dt><dd>Figma, HTML/CSS/JS, Nano Banana</dd></div>
+      <div><dt>Timeline</dt><dd>3 weeks · 2026</dd></div>
+    </dl>
+    <p class="disclaimer rv"><b>Concept project.</b> Ketabak is an invented brand made for this portfolio. The personas are assumptions to validate, not research findings, and the prototype uses sample data.</p>
+  </section>
+
+  <div class="wrap">
+    <!-- 01 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">01</span><h2>The problem</h2></div>
+      <div class="ch-body">
+        <p>Most children’s audio in Persian lives in messaging channels and long YouTube videos: no structure, no read-along text and no way for parents to see what their child is listening to.</p>
+        <div class="grid3" style="margin-top:32px">
+          <div class="note rv"><span class="k">Kids</span><h4>Can’t read the menus</h4><p>A 5-year-old can’t navigate by text. Every action needs an icon, a colour and a sound.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k">Parents</span><h4>Want calm, not a feed</h4><p>No autoplay rabbit holes, no ads, a clear end to each story and a sleep timer.</p></div>
+          <div class="note rv" style="--d:.12s"><span class="k">Opportunity</span><h4>Listening → reading</h4><p>Showing the words while they’re spoken connects the sound of Persian to its script.</p></div>
+        </div>
+        <h3>How might we…</h3>
+        <ul>
+          <li>…let a child who can’t read yet choose and play a story alone?</li>
+          <li>…make finishing a story feel rewarding, without pushing endless screen time?</li>
+          <li>…keep the parent in control without making the app feel like a locked box?</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">02</span><h2>Who it’s for</h2></div>
+      <div class="ch-body">
+        <p>Two proto-personas, written as assumptions. A real project would test them with five to eight families before any UI work.</p>
+        <div class="grid2" style="margin-top:32px">
+          <div class="note persona rv"><div class="av" style="background:var(--k-sun)">ن</div><div><span class="k">Child · 5</span><h4>Nila</h4><p>Knows a few letters. Loves animals and hearing the same story many times. Uses her mother’s phone after dinner.</p></div></div>
+          <div class="note persona rv" style="--d:.06s"><div class="av" style="background:#ffb3a7">م</div><div><span class="k">Parent · 34</span><h4>Maryam</h4><p>Works full time. Wants 20 calm minutes before bed and to know the content is age-appropriate.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">03</span><h2>User flow</h2></div>
+      <div class="ch-body">
+        <p>Two paths share one app: a child path with no text-only steps, and a parent path behind a simple gate. The flow is drawn right-to-left, the way it reads in Persian.</p>
+        <div class="panel rv">
+          <svg class="flow draw" viewBox="0 0 900 330" role="img" aria-label="User flow, right to left: open app, home shelf, book, player with read-along, finish and reward. A parent gate branches off home to a dashboard.">
+            <g fill="none" stroke="#e9a93a" stroke-width="2"><path d="M790 90 H700"/><path d="M590 90 H500"/><path d="M390 90 H300"/><path d="M190 90 H120"/><path d="M645 120 V210 H560"/><path d="M450 240 H360"/></g>
+            <g fill="#151513" stroke="#f2efe8" stroke-width="1.5">
+              <rect x="790" y="60" width="90" height="60" rx="14"/><rect x="590" y="60" width="110" height="60" rx="14"/><rect x="390" y="60" width="110" height="60" rx="14"/><rect x="190" y="60" width="110" height="60" rx="14"/><rect x="20" y="60" width="100" height="60" rx="30" stroke="#e9a93a"/>
+              <rect x="450" y="210" width="110" height="60" rx="14" stroke-dasharray="5 4"/><rect x="250" y="210" width="110" height="60" rx="14"/>
+            </g>
+            <text x="835" y="86" text-anchor="middle" class="fa-t">باز کردن</text><text x="835" y="104" text-anchor="middle" class="sm">open</text>
+            <text x="645" y="86" text-anchor="middle" class="fa-t">قفسهٔ کتاب</text><text x="645" y="104" text-anchor="middle" class="sm">home shelf</text>
+            <text x="445" y="86" text-anchor="middle" class="fa-t">صفحهٔ کتاب</text><text x="445" y="104" text-anchor="middle" class="sm">book</text>
+            <text x="245" y="86" text-anchor="middle" class="fa-t">پخش و خواندن</text><text x="245" y="104" text-anchor="middle" class="sm">read-along</text>
+            <text x="70" y="86" text-anchor="middle" class="fa-t">جایزه ⭐</text><text x="70" y="104" text-anchor="middle" class="sm">reward</text>
+            <text x="505" y="236" text-anchor="middle" class="fa-t">دروازهٔ والدین</text><text x="505" y="254" text-anchor="middle" class="sm">parent gate</text>
+            <text x="305" y="236" text-anchor="middle" class="fa-t">داشبورد</text><text x="305" y="254" text-anchor="middle" class="sm">dashboard</text>
+            <text x="20" y="300" class="sm">CHILD PATH: NO STEP NEEDS READING · PARENT PATH: BEHIND A SUM ONLY ADULTS SOLVE QUICKLY</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">04</span><h2>Wireframes</h2></div>
+      <div class="ch-body">
+        <p>Grey boxes first. The key decision: the home screen is a shelf of big covers, not a list, because children pick books by the picture.</p>
+        <div class="wires" style="margin-top:32px">
+          <div class="rv"><div class="wf"><i class="t"></i><i class="t s"></i><i class="blk"></i><div class="g"><i></i><i></i><i></i><i></i></div><i class="nav"></i></div><p class="panel-cap"><span>Home · shelf</span><span>2-column covers</span></p></div>
+          <div class="rv" style="--d:.06s"><div class="wf"><i class="t s" style="align-self:flex-start;width:20%"></i><i style="height:46%;width:62%;align-self:center;background:#b9b3a7"></i><i class="t" style="align-self:center"></i><i style="height:48px;margin-top:auto;background:#a59f92"></i></div><p class="panel-cap"><span>Book</span><span>One giant button</span></p></div>
+          <div class="rv" style="--d:.12s"><div class="wf"><i style="height:34%;background:#b9b3a7"></i><i style="height:22%;background:#f4f2ed"></i><i style="height:8px"></i><i style="width:56px;height:56px;border-radius:50%;align-self:center;background:#a59f92"></i></div><p class="panel-cap"><span>Player</span><span>Words above controls</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="ch" id="prototype">
+      <div class="ch-side"><span class="no">05</span><h2>Live prototype</h2></div>
+      <div class="ch-body">
+        <p>Tap through it. Everything inside the phone is built in HTML, CSS and JavaScript, fully right-to-left. Try playing a story to the end, or opening the parent area (the answer is ۷).</p>
+        <div class="proto" style="margin-top:40px">
+          <div class="proto-notes">
+            <div class="note" data-for="home"><span class="k">Home</span><h4>Pick by picture</h4><p>Big covers, a “continue” card and a streak that counts days, not minutes.</p></div>
+            <div class="note" data-for="book"><span class="k">Book</span><h4>One obvious action</h4><p>A single 56-px button. Chapters show what’s done.</p></div>
+          </div>
+          <div>
+            <div class="phone" data-cursor="Tap"><div class="scr"><div class="kt" id="kt">
+              <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+
+              <section class="view" data-v="home">
+                <div class="row" style="margin-top:4px">
+                  <div class="hi"><span class="av-owl" aria-hidden="true"></span><div><h3>سلام نیلا!</h3><small>امروز چی بشنویم؟</small></div></div>
+                  <span class="streak">🔥 ۷</span>
+                </div>
+                <div class="cont">
+                  <div class="cv" style="background:#1ba39c"></div>
+                  <div style="flex:1"><small>ادامه بده</small><b>خاله سوسکه</b><div class="bar"><i></i></div></div>
+                  <button class="play" data-go="player" aria-label="ادامهٔ پخش"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M18 5 7 12l11 7z" fill="#22223b"/></svg></button>
+                </div>
+                <div class="chips"><span class="on">همه</span><span>حیوانات</span><span>قصهٔ شب</span><span>شعر</span><span>ماجراجویی</span></div>
+                <div class="shelf">
+                  <button class="book" data-go="book" data-book="0"><div class="cv" style="background:#1ba39c">خاله سوسکه</div><small>۸ دقیقه · ۴+</small></button>
+                  <button class="book" data-go="book" data-book="1"><div class="cv" style="background:#ff6b5b">کدو قلقله‌زن</div><small>۱۰ دقیقه · ۴+</small></button>
+                  <button class="book" data-go="book" data-book="2"><div class="cv" style="background:#5b6cff">شنگول و منگول</div><small>۱۲ دقیقه · ۵+</small></button>
+                  <button class="book" data-go="book" data-book="3"><div class="cv" style="background:#e9a93a">کلاغ و روباه</div><small>۵ دقیقه · ۴+</small></button>
+                </div>
+              </section>
+
+              <section class="view" data-v="book" hidden>
+                <div class="row"><button class="back-btn" data-go="home" aria-label="بازگشت"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22223b" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="streak">♡</span></div>
+                <div class="cv det-cv" id="detCv" style="background:#1ba39c">خاله سوسکه</div>
+                <h3 style="text-align:center" id="detT">خاله سوسکه</h3>
+                <div class="meta"><span>⏱ ۸ دقیقه</span><span>👧 ۴+ سال</span><span>🎧 با متن</span></div>
+                <button class="cta" data-go="player"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M18 5 7 12l11 7z" fill="#fff"/></svg> گوش بده</button>
+                <div class="chapters"><div class="done"><span>۱ · راه افتادن</span><span>✓</span></div><div><span>۲ · سر راه</span><span>۳:۱۰</span></div><div><span>۳ · خانهٔ تازه</span><span>۲:۴۰</span></div></div>
+              </section>
+
+              <section class="view" data-v="player" hidden>
+                <div class="row"><button class="back-btn" data-go="home" aria-label="بازگشت"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22223b" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><b style="font:900 15px var(--fa)">خاله سوسکه · بخش ۲</b><button class="back-btn" aria-label="تایمر خواب">🌙</button></div>
+                <div class="pl-art" id="plArt"><img src="../assets/v4/gen/ketabak-mascot-sheet_v01.jpg" alt="کتابک در حال قصه‌گویی"></div>
+                <div class="read" id="read" aria-live="polite"></div>
+                <div class="prog"><i id="prog"></i></div>
+                <div class="ctrl">
+                  <button class="sm" id="spd" aria-label="سرعت پخش">1×</button>
+                  <button class="play" id="pp" aria-label="پخش"><svg width="26" height="26" viewBox="0 0 24 24" id="ppIc"><path d="M18 5 7 12l11 7z" fill="#22223b"/></svg></button>
+                  <button class="sm" id="rew" aria-label="از اول">↻</button>
+                </div>
+              </section>
+
+              <section class="view" data-v="gate" hidden>
+                <div class="row"><button class="back-btn" data-go="home" aria-label="بازگشت"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22223b" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+                <div class="gate" id="gate">
+                  <h3>فقط برای بزرگ‌ترها</h3>
+                  <p>برای ورود به بخش والدین جواب را بزنید</p>
+                  <div class="q">۳ + ۴ = ؟</div>
+                  <div class="dots"><i></i></div>
+                  <div class="pad"><button>۱</button><button>۲</button><button>۳</button><button>۴</button><button>۵</button><button>۶</button><button>۷</button><button>۸</button><button>۹</button></div>
+                </div>
+              </section>
+
+              <section class="view" data-v="parent" hidden>
+                <div class="row"><h3>بخش والدین</h3><button class="back-btn" data-go="home" aria-label="خروج">✕</button></div>
+                <div class="pd-card" style="margin-top:12px"><div class="row"><b style="font:800 14px var(--fa)">زمان شنیدن این هفته</b><small style="color:#9a9ab0;font-size:11px">داده نمونه</small></div>
+                  <div class="chart" id="chart"></div></div>
+                <div class="pd-card row"><div><b style="font:800 14px var(--fa)">سقف روزانه ۲۰ دقیقه</b><br><small style="color:#9a9ab0;font-size:11px">بعدش کتابک شب‌به‌خیر می‌گوید</small></div><button class="tg" role="switch" aria-checked="true" aria-label="سقف روزانه"></button></div>
+                <div class="pd-card row"><div><b style="font:800 14px var(--fa)">پخش خودکار قصهٔ بعدی</b><br><small style="color:#9a9ab0;font-size:11px">پیشنهاد ما: خاموش</small></div><button class="tg" role="switch" aria-checked="false" aria-label="پخش خودکار"></button></div>
+                <p class="proto-tag">Prototype · sample data only</p>
+              </section>
+
+              <nav class="tabs" aria-label="منوی اصلی">
+                <button aria-current="true" data-go="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>خانه</button>
+                <button data-go="book" data-book="1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>کتاب‌ها</button>
+                <button data-go="player"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z"/></svg>بشنو</button>
+                <button data-go="gate"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>والدین</button>
+              </nav>
+
+              <div class="reward" id="reward"><div class="card"><span class="star">⭐</span><h3>آفرین نیلا!</h3><p>قصهٔ امروز تمام شد. هفت روز پشت‌سرهم قصه شنیدی!</p><button class="cta" data-go="home" style="background:var(--k-teal);box-shadow:0 5px 0 #13807a">برگرد به قفسه</button></div></div>
+              <div class="confetti" id="confetti"></div>
+            </div></div></div>
+            <div class="proto-nav" role="group" aria-label="Jump to screen">
+              <button data-jump="home" aria-current="true">Home</button><button data-jump="book">Book</button><button data-jump="player">Player</button><button data-jump="gate">Parent gate</button><button data-jump="parent">Dashboard</button>
+            </div>
+          </div>
+          <div class="proto-notes">
+            <div class="note" data-for="player"><span class="k">Player</span><h4>Words light up</h4><p>Each word is highlighted as it’s read. Ketabak “talks” while the narration plays.</p></div>
+            <div class="note" data-for="gate parent"><span class="k">Parents</span><h4>A gate, not a wall</h4><p>A sum a 5-year-old can’t do yet. Inside: a daily cap and autoplay off by default.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">06</span><h2>Design system</h2></div>
+      <div class="ch-body">
+        <p>Warm, high-contrast colours, chunky “pressable” buttons with a bottom shadow that collapses on tap, and one rounded family: Vazirmatn from 500 to 900.</p>
+        <div class="grid4" style="margin-top:32px">
+          <div class="sw rv"><div class="c" style="background:var(--k-coral);color:#fff">Coral</div><div class="m">#FF6B5B · primary</div></div>
+          <div class="sw rv" style="--d:.05s"><div class="c" style="background:var(--k-sun);color:var(--k-navy)">Sun</div><div class="m">#FFC93C · play, highlight</div></div>
+          <div class="sw rv" style="--d:.1s"><div class="c" style="background:var(--k-teal);color:#fff">Teal</div><div class="m">#1BA39C · progress</div></div>
+          <div class="sw rv" style="--d:.15s"><div class="c" style="background:var(--k-navy);color:#fff">Navy</div><div class="m">#22223B · text 14.8:1 on cream</div></div>
+        </div>
+        <div class="panel light rv">
+          <div class="ds-btns">
+            <span class="b" style="background:var(--k-coral);color:#fff;box-shadow:0 5px 0 #d94c3d">گوش بده</span>
+            <span class="b" style="background:var(--k-sun);color:var(--k-navy);box-shadow:0 5px 0 #d9a21f">ادامه</span>
+            <span class="b" style="background:#fff;color:var(--k-navy);box-shadow:0 5px 0 #e0d6c4;border:1px solid #eee">بعداً</span>
+            <span class="b" style="background:#fff0ee;color:var(--k-coral)">خانه</span>
+          </div>
+          <table class="tok" style="margin-top:24px;color:var(--ink)">
+            <thead><tr><th>Token</th><th>Value</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td><code>tap.min</code></td><td>56 × 56 px</td><td>Small fingers; above the 44 px guideline</td></tr>
+              <tr><td><code>radius.card</code></td><td>16–20 px</td><td>Soft, toy-like; matches the mascot</td></tr>
+              <tr><td><code>press.depth</code></td><td>5 px → 1 px</td><td>The button visibly “goes in”, no text needed</td></tr>
+              <tr><td><code>type.read</code></td><td>Vazirmatn 800 · 19/36</td><td>Generous line height for diacritics and highlight</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">07</span><h2>Meet Ketabak</h2></div>
+      <div class="ch-body">
+        <p>The mascot is a little owl whose body is an open book: the pages are its wings and the bookmark is its tail. It waves on the home screen, reads in the player and celebrates at the end of each story.</p>
+        <div class="mascot-sheet" style="margin-top:32px">
+          <figure class="cs-cover mask-img" style="margin:0;background:#fff6e9"><img src="../assets/v4/gen/ketabak-mascot-sheet_v01.jpg" alt="Three poses of Ketabak, a coral owlet holding an open book: waving, reading aloud with music notes, and celebrating under a star." style="width:100%;display:block"></figure>
+          <div class="grid2" style="grid-template-columns:1fr">
+            <div class="note rv"><span class="k">Pose 1 · Home</span><h4>Waving</h4><p>Greets the child by name. Never says anything that needs reading.</p></div>
+            <div class="note rv"><span class="k">Pose 2 · Player</span><h4>Reading aloud</h4><p>Bobs gently while narration plays and freezes on pause, so the state is visible.</p></div>
+            <div class="note rv"><span class="k">Pose 3 · Reward</span><h4>Celebrating</h4><p>Only at the end of a story, so finishing feels good, not scrolling.</p></div>
+          </div>
+        </div>
+        <p class="panel-cap"><span>Character sheet generated with Nano Banana from my brief and palette</span><span>Next: redraw as vector for animation</span></p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="ch">
+      <div class="ch-side"><span class="no">08</span><h2>What I’d test next</h2></div>
+      <div class="ch-body">
+        <p>This is where the concept stops and research would begin. A first round of moderated tests with five children and their parents would check:</p>
+        <div class="grid2" style="margin-top:28px">
+          <div class="note rv"><span class="k">Task</span><h4>“Find the story with the crow.”</h4><p>Can a pre-reader pick a book by cover alone? Measure success without help.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k">Task</span><h4>“Make it stop.”</h4><p>Is pause obvious? Does the mascot freezing help, or confuse?</p></div>
+          <div class="note rv"><span class="k">Parent</span><h4>Does the gate annoy?</h4><p>Time to unlock and whether parents would rather use a long-press or Face ID.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k">Risk</span><h4>Streaks and pressure</h4><p>Does a streak motivate, or cause tears when it breaks? Consider “stars collected” instead.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <a class="next wrap" href="jonbesh.html" data-cursor="Next">
+    <span class="kicker">Next project</span>
+    <span class="d2" style="display:block">Jonbesh →</span>
+  </a>
+  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html">← All work</a></footer>
+</main>
+
+<script src="../assets/v4/v4.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const kt = document.getElementById("kt");
+  const views = [...kt.querySelectorAll(".view")];
+  const order = ["home", "book", "player", "gate", "parent"];
+  const books = [["خاله سوسکه", "#1ba39c"], ["کدو قلقله‌زن", "#ff6b5b"], ["شنگول و منگول", "#5b6cff"], ["کلاغ و روباه", "#e9a93a"]];
+  let cur = "home";
+
+  function go(v, back) {
+    if (v === cur) return;
+    const fwd = order.indexOf(v) > order.indexOf(cur);
+    views.forEach((el) => {
+      const on = el.dataset.v === v;
+      el.classList.toggle("back", !fwd);
+      el.hidden = !on;
+      if (on) el.scrollTop = 0;
+    });
+    if (cur === "player") pause();
+    cur = v;
+    kt.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-current", b.dataset.go === v || (v === "parent" && b.dataset.go === "gate")));
+    document.querySelectorAll("[data-jump]").forEach((b) => b.setAttribute("aria-current", b.dataset.jump === v));
+    document.querySelectorAll(".proto-notes .note").forEach((n) => n.classList.toggle("on", n.dataset.for.split(" ").includes(v)));
+    if (v === "parent") drawChart();
+    if (v === "gate") { entered = ""; dots(); }
+    kt.querySelector(".tabs").style.display = v === "player" || v === "gate" ? "none" : "";
+  }
+  kt.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-go]"); if (!b) return;
+    if (b.dataset.book) { const [t, c] = books[+b.dataset.book]; document.getElementById("detT").textContent = t; const cv = document.getElementById("detCv"); cv.textContent = t; cv.style.background = c; }
+    if (b.closest(".reward")) { document.getElementById("reward").classList.remove("on"); resetPlayer(); }
+    go(b.dataset.go);
+  });
+  document.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => go(b.dataset.jump)));
+  document.querySelectorAll(".proto-notes .note").forEach((n) => n.classList.toggle("on", n.dataset.for === "home"));
+
+  /* read-along player: word-by-word highlight on a timer */
+  const lines = "خاله سوسکه یک روز صبح زود از خواب بیدار شد. چادرش را سر کرد و کفش‌های قرمزش را پوشید. گفت: «امروز می‌روم یک دوست تازه پیدا کنم!»";
+  const read = document.getElementById("read"), prog = document.getElementById("prog"), art = document.getElementById("plArt");
+  const pp = document.getElementById("pp"), ppIc = document.getElementById("ppIc");
+  const words = lines.split(" ");
+  read.innerHTML = words.map((w) => `<span>${w}</span>`).join(" ");
+  const spans = [...read.children];
+  let i = 0, timer = null, speed = 1;
+  const PLAY = '<path d="M18 5 7 12l11 7z" fill="#22223b"/>', PAUSE = '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="#22223b"/>';
+  function step() {
+    spans.forEach((s, k) => { s.classList.toggle("now", k === i); s.classList.toggle("past", k < i); });
+    prog.style.width = ((i + 1) / spans.length) * 100 + "%";
+    i++;
+    if (i > spans.length) { pause(); finish(); return; }
+    timer = setTimeout(step, (260 + words[i - 1].length * 55) / speed);
+  }
+  function play() { if (timer) return; if (i > spans.length - 1) resetPlayer(); art.classList.add("speaking"); ppIc.innerHTML = PAUSE; pp.setAttribute("aria-label", "توقف"); step(); }
+  function pause() { clearTimeout(timer); timer = null; art.classList.remove("speaking"); ppIc.innerHTML = PLAY; pp.setAttribute("aria-label", "پخش"); }
+  function resetPlayer() { pause(); i = 0; art.classList.remove("done"); spans.forEach((s) => s.className = ""); prog.style.width = "0"; }
+  function finish() {
+    art.classList.add("done");
+    document.getElementById("reward").classList.add("on");
+    const cf = document.getElementById("confetti"); cf.innerHTML = "";
+    const cols = ["#ff6b5b", "#ffc93c", "#1ba39c", "#5b6cff", "#fff"];
+    for (let k = 0; k < 40; k++) { const c = document.createElement("i"); c.style.left = Math.random() * 100 + "%"; c.style.background = cols[k % 5]; c.style.animationDuration = 1.6 + Math.random() * 1.6 + "s"; c.style.animationDelay = Math.random() * .4 + "s"; cf.appendChild(c); }
+  }
+  pp.addEventListener("click", () => (timer ? pause() : play()));
+  document.getElementById("rew").addEventListener("click", resetPlayer);
+  document.getElementById("spd").addEventListener("click", (e) => { speed = speed === 1 ? 1.5 : speed === 1.5 ? .75 : 1; e.target.textContent = speed + "×"; });
+
+  /* parent gate */
+  let entered = "";
+  const gate = document.getElementById("gate");
+  const dots = () => { gate.querySelector(".dots").innerHTML = `<i class="${entered ? "f" : ""}"></i>`; };
+  gate.querySelectorAll(".pad button").forEach((b) => b.addEventListener("click", () => {
+    entered = b.textContent; dots();
+    setTimeout(() => {
+      if (entered === "۷") go("parent");
+      else { gate.classList.remove("err"); void gate.offsetWidth; gate.classList.add("err"); entered = ""; dots(); }
+    }, 250);
+  }));
+
+  /* parent chart (sample data) */
+  function drawChart() {
+    const d = [["ش", 14], ["ی", 20], ["د", 9], ["س", 18], ["چ", 20], ["پ", 12], ["ج", 6]];
+    document.getElementById("chart").innerHTML = d.map(([n, v], k) => `<div><i style="height:${v * 4}px;animation-delay:${k * 60}ms"></i>${n}</div>`).join("");
+  }
+  kt.querySelectorAll(".tg").forEach((t) => t.addEventListener("click", () => t.setAttribute("aria-checked", t.getAttribute("aria-checked") !== "true")));
+});
+</script>
+</body>
+</html>
