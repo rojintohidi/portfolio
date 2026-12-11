@@ -14,10 +14,10 @@
   :root { --n-g: #58cc02; --n-gd: #2f7a00; --n-sky: #1cb0f6; --n-sun: #ffc800; --n-red: #ff4b4b; --n-plum: #ce82ff; --n-ink: #1f2d16; }
 
   /* key visual with live type */
-  .kv { container-type: inline-size; position: relative; max-width: 560px; margin: 0 auto; aspect-ratio: 928/1152; border-radius: var(--r-lg); overflow: hidden; }
+  .kv { container-type: inline-size; position: relative; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 928/1152; border-radius: var(--r-lg); overflow: hidden; }
   .kv img { width: 100%; height: 100%; display: block; }
-  .kv .pill, .sl.cover .pill { position: absolute; display: grid; place-items: center; align-content: center; text-align: center; color: var(--n-ink); transform: rotate(var(--r)); }
-  .pill b { display: block; font: 900 6.2cqw/1.05 var(--fa); white-space: nowrap; }
+  .kv .pill, .sl.cover .pill, .sc1 .pill { position: absolute; display: grid; place-items: center; align-content: center; text-align: center; color: var(--n-ink); transform: rotate(var(--r)); }
+  .pill b { display: block; box-sizing: border-box; font: 900 6.2cqw/1.05 var(--fa); white-space: nowrap; }
   .pill small { display: block; font: 600 2.1cqw/1.3 var(--sans); letter-spacing: .02em; white-space: nowrap; color: #4c5a43; }
   .kv-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
   @media (max-width: 900px) { .kv-wrap { grid-template-columns: 1fr; } }
@@ -71,10 +71,15 @@
   .reel { position: relative; width: 320px; aspect-ratio: 9/16; border-radius: 24px; overflow: hidden; background: var(--n-g); box-shadow: 0 0 0 8px #050505, 0 30px 60px rgba(0,0,0,.5); color: #fff; }
   .sc { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity .25s; }
   .sc.on { opacity: 1; }
-  .sc1 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-  .sc1.on img { animation: kb 2.2s linear both; }
+  .sc1 .kvbox { position: absolute; top: 0; bottom: 0; left: -21.65%; width: 143.3%; } /* the 928×1152 image at the reel's height, centred */
+  .sc1 .kvbox img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sc1.on .kvbox { animation: kb 2.2s linear both; }
+  /* pills run off the 9:16 frame, so each word sits in the part of its pill that stays visible */
+  .sc1 .pill b { font-size: 21px; }
+  .sc1 .pill.a { padding-left: 5.8%; } .sc1 .pill.c { padding-left: 8.8%; }
+  .sc1 .pill.b { padding-right: 8.4%; } .sc1 .pill.d { padding-right: 9.8%; }
   @keyframes kb { from { transform: scale(1.15); } to { transform: scale(1); } }
-  .sc1 .t { position: absolute; left: 0; right: 0; bottom: 36px; text-align: center; font: 900 34px/1.2 var(--fa); text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  .sc1 .t { position: absolute; left: 0; right: 0; bottom: 40px; width: fit-content; margin: 0 auto; padding: 8px 18px 10px; border-radius: 18px; background: rgba(31,45,22,.82); text-align: center; font: 900 28px/1.2 var(--fa); text-shadow: 0 3px 0 rgba(0,0,0,.25); }
   .sc.on .pop { animation: pop .6s var(--spring) both; }
   @keyframes pop { from { transform: scale(.3) rotate(-8deg); opacity: 0; } }
   .sc2 { background: var(--n-gd); }
@@ -127,7 +132,7 @@
   .day .fmt { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px; }
   .day .fmt span { padding: 4px 7px; border-radius: 6px; font: 500 10px/1 var(--mono); background: var(--ink); border: 1px solid var(--line); }
   .day.nz { background: linear-gradient(160deg, #2f7a00, #1a4600); border-color: var(--n-g); }
-  .day.nz .fa-w { color: #fff; }
+  .day.nz .fa-w, .day.nz b { color: #fff; } .day.nz .dt { color: #cdeeb4; } .day.nz .fmt span { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); color: #fff; }
   .phase { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; font: 500 12px/1 var(--mono); color: var(--mute); }
   .phase span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
   .fmt .reel-t { background: rgba(28,176,246,.18); border-color: rgba(28,176,246,.4); } .fmt .car-t { background: rgba(255,200,0,.14); border-color: rgba(255,200,0,.4); } .fmt .sty-t { background: rgba(206,130,255,.16); border-color: rgba(206,130,255,.4); }
@@ -141,6 +146,8 @@
   .tone ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
   .tone li { font-size: 15px; } .tone li q { display: block; font-family: var(--serif); font-size: 21px; font-style: italic; color: var(--paper); margin-bottom: 4px; quotes: "“" "”"; }
   .tone li span { color: var(--mute); font-size: 13px; }
+  /* Persian runs get their direction from their own text, so digits and punctuation land on the right side */
+  .sc .t, .sc5 .e b, .sc3 .wc b, .st .in, .fr .th, .pill b, .day .fa-w, .quiz button, .sl .w, .sl.cover b { unicode-bidi: plaintext; }
 </style>
 <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -201,7 +208,7 @@
             <h3 style="margin-top:0">One image, many languages</h3>
             <p>The pills in the generated image are left blank on purpose. The words are set live on top, so one key visual can carry Persian with English, German or French, and every version stays sharp.</p>
             <div class="seg" role="group" aria-label="Language of the key visual">
-              <button type="button" aria-pressed="true" data-kv="en">فارسی + EN</button><button type="button" aria-pressed="false" data-kv="de">فارسی + DE</button><button type="button" aria-pressed="false" data-kv="fr">فارسی + FR</button>
+              <button type="button" aria-pressed="true" data-kv="en">FA + EN</button><button type="button" aria-pressed="false" data-kv="de">FA + DE</button><button type="button" aria-pressed="false" data-kv="fr">FA + FR</button>
             </div>
             <p class="panel-cap"><span>Generated with Nano Banana · type is HTML</span></p>
           </div>
@@ -240,7 +247,7 @@
           <div>
             <div class="reel" id="reel" data-cursor="Play">
               <div class="bar" id="rbar"><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="sc sc1" data-d="2.2"><img src="../assets/v4/gen/nowruz-key-visual_v01.jpg" alt=""><span class="t pop">۷ روز تا نوروز</span></div>
+              <div class="sc sc1" data-d="2.2"><div class="kvbox"><img src="../assets/v4/gen/nowruz-key-visual_v01.jpg" alt=""><span class="pill a" style="left:9%;top:7.5%;width:26.5%;height:11%;--r:-9deg"><b>سبزه</b></span><span class="pill b" style="left:63%;top:6.5%;width:30%;height:13%;--r:10deg"><b>سیب</b></span><span class="pill c" style="left:6%;top:38.5%;width:24.5%;height:10%;--r:-8deg"><b>سکه</b></span><span class="pill d" style="left:74.5%;top:36.5%;width:20.5%;height:8.5%;--r:8deg"><b>سنبل</b></span></div><span class="t pop">۷ روز تا نوروز</span></div>
               <div class="sc sc2" data-d="1.6"><span class="sin pop">س</span><span class="c">Every Haft-Sin item starts with this letter.</span></div>
               <div class="sc sc3" data-d="3.6">
                 <span class="wc" style="--i:0;--r:-4deg"><b>سبزه</b><small>sabzeh</small></span><span class="wc" style="--i:1;--r:3deg"><b>سیب</b><small>sib</small></span><span class="wc" style="--i:2;--r:-2deg"><b>سکه</b><small>sekkeh</small></span><span class="wc" style="--i:3;--r:4deg"><b>سنبل</b><small>sonbol</small></span><span class="wc" style="--i:4;--r:-3deg"><b>سیر</b><small>sir</small></span><span class="wc" style="--i:5;--r:2deg"><b>سماق</b><small>somāq</small></span><span class="wc" style="--i:6;--r:-4deg"><b>سرکه</b><small>serkeh</small></span>
@@ -393,7 +400,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (reduce) { paused = true; setScene(4); btn.textContent = "▶ Play"; }
 
   /* calendar */
-  const fa = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
   const days = [
     ["سبزه", "Word 1: sabzeh", ["Reel", "Story"]], ["سیب", "Word 2: sib", ["Carousel", "Story"]], ["سکه", "Word 3: sekkeh", ["Story", "Sticker"]],
     ["سنبل", "Word 4: sonbol", ["Carousel", "Story"]], ["سیر", "Word 5: sir", ["Story"]], ["سماق", "Word 6: somāq", ["Reel B", "Story"]], ["سرکه", "Word 7: serkeh", ["Reel A", "Story"]],
@@ -404,7 +410,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#cal").innerHTML = days.map(([w, t, f], i) => {
     const d = 14 + i, ph = i < 7 ? "" : i === 7 ? " nz" : "";
     const col = i < 7 ? "" : i === 7 ? "" : "color:var(--paper-2)";
-    return `<div class="day${ph}"><div class="dt"><span>Mar ${d}</span><span>D${fa(i + 1)}</span></div><span class="fa-w" style="${col}">${w}</span><b>${t}</b><div class="fmt">${f.map((x) => `<span class="${cls[x] || ""}">${x}</span>`).join("")}</div></div>`;
+    return `<div class="day${ph}"><div class="dt"><span>Mar ${d}</span><span>Day ${i + 1}</span></div><span class="fa-w" style="${col}">${w}</span><b>${t}</b><div class="fmt">${f.map((x) => `<span class="${cls[x] || ""}">${x}</span>`).join("")}</div></div>`;
   }).join("");
 });
 </script>
