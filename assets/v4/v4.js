@@ -230,7 +230,6 @@
       const nx = lerp(fp.x, mouse.x, 0.14);
       fp.vx = nx - fp.x; fp.x = nx; fp.y = lerp(fp.y, mouse.y, 0.14);
       fpv.style.left = fp.x + "px"; fpv.style.top = fp.y + "px";
-      fpv.style.setProperty("--rot", Math.max(-12, Math.min(12, fp.vx * 0.6)) + "deg");
     } else if (fpv) { fp.x = mouse.x; fp.y = mouse.y; }
     requestAnimationFrame(frame);
   }
