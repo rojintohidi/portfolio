@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/v4/v4.css?v=202612120450">
+<link rel="stylesheet" href="../assets/v4/v4.css?v=202612121240">
 <style>
   :root { --n-g: #58cc02; --n-gd: #2f7a00; --n-sky: #1cb0f6; --n-sun: #ffc800; --n-red: #ff4b4b; --n-plum: #ce82ff; --n-ink: #1f2d16; }
 
@@ -19,9 +19,11 @@
   .kv .pill, .sl.cover .pill, .sc1 .pill { position: absolute; display: grid; place-items: center; align-content: center; text-align: center; color: var(--n-ink); transform: rotate(var(--r)); }
   .pill b { display: block; box-sizing: border-box; font: 900 6.2cqw/1.05 var(--fa); white-space: nowrap; }
   .pill small { display: block; font: 600 2.1cqw/1.3 var(--sans); letter-spacing: .02em; white-space: nowrap; color: #4c5a43; }
-  .kv-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-  @media (max-width: 900px) { .kv-wrap { grid-template-columns: 1fr; } }
-  .kv-wrap .seg { margin-top: 18px; }
+  /* the key visual gets the larger column, so the words and translations on its pills stay readable */
+  .kv-wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  @media (max-width: 1199px) { .kv-wrap { grid-template-columns: 1fr; } }
+  .kv-wrap .seg { margin-top: 18px; max-width: 100%; }
+  .kv-wrap .seg button { white-space: nowrap; }
 
   /* carousel */
   .car-wrap { position: relative; }
@@ -211,7 +213,7 @@
             <h3 style="margin-top:0" data-fa="یک تصویر، چند زبان" data-proof="fa">One image, many languages</h3>
             <p data-fa="قرص‌های تصویر ساخته‌شده عمداً خالی مانده‌اند. کلمه‌ها به‌صورت زنده رویشان نوشته می‌شوند، پس یک تصویر کلیدی می‌تواند فارسی را همراه انگلیسی، آلمانی یا فرانسوی نشان دهد و همهٔ نسخه‌ها واضح بمانند." data-proof="fa">The pills in the generated image are left blank on purpose. The words are set live on top, so one key visual can carry Persian with English, German or French, and every version stays sharp.</p>
             <div class="seg" role="group" aria-label="Language of the key visual">
-              <button type="button" aria-pressed="true" data-kv="en" data-fa="فارسی + انگلیسی" data-proof="fa">FA + EN</button><button type="button" aria-pressed="false" data-kv="de" data-fa="فارسی + آلمانی" data-proof="fa">FA + DE</button><button type="button" aria-pressed="false" data-kv="fr" data-fa="فارسی + فرانسوی" data-proof="fa">FA + FR</button>
+              <button type="button" aria-pressed="true" data-kv="en" data-fa="با انگلیسی" data-proof="fa">FA + EN</button><button type="button" aria-pressed="false" data-kv="de" data-fa="با آلمانی" data-proof="fa">FA + DE</button><button type="button" aria-pressed="false" data-kv="fr" data-fa="با فرانسوی" data-proof="fa">FA + FR</button>
             </div>
             <p class="panel-cap"><span data-fa="ساخته‌شده با <bdi>Nano Banana</bdi> · نوشته‌ها <bdi>HTML</bdi> هستند · پیش‌نویس با کمک هوش مصنوعی و زیر هدایت هنری من" data-proof="fa">Generated with Nano Banana · type is HTML · Drafted with AI assistance under my art direction</span></p>
           </div>
@@ -243,9 +245,9 @@
     <section class="ch">
       <div class="ch-side"><span class="no">04</span><h2 data-fa="ریلز" data-proof="fa">Reels</h2></div>
       <div class="ch-body">
-        <p data-fa="دو ریلز: یکی برای دوباره دیدن، یکی برای اشتراک‌گذاری. ریلز A این پایین به‌صورت انیماتیک متحرک شده، یعنی گذر زمان‌بندی خام پیش از انیمیشن نهایی." data-proof="fa">Two Reels: one built for rewatching, one built for sharing. Reel A is animated below as an animatic, the rough timing pass before final animation.</p>
+        <p data-fa="دو ریلز: یکی برای دوباره دیدن، یکی برای اشتراک‌گذاری. ریلز <bdi>A</bdi> این پایین به‌صورت انیماتیک متحرک شده، یعنی گذر زمان‌بندی خام پیش از انیمیشن نهایی." data-proof="fa">Two Reels: one built for rewatching, one built for sharing. Reel A is animated below as an animatic, the rough timing pass before final animation.</p>
 
-        <div class="sb-h"><h3 data-fa="ریلز A · «می‌توانی هر هفت‌تا را بگویی؟»" data-proof="fa">Reel A · “Can you say all seven?”</h3><span class="kicker" data-fa="۱۱ ثانیه · تایپوگرافی متحرک · لوپ" data-proof="fa">11 s · kinetic type · loops</span></div>
+        <div class="sb-h"><h3 data-fa="ریلز <bdi>A</bdi> · «می‌توانی هر هفت‌تا را بگویی؟»" data-proof="fa">Reel A · “Can you say all seven?”</h3><span class="kicker" data-fa="۱۱ ثانیه · تایپوگرافی متحرک · لوپ" data-proof="fa">11 s · kinetic type · loops</span></div>
         <div class="anim-wrap rv">
           <div>
             <div class="reel" id="reel" data-cursor="Play" data-proof="fa">
@@ -269,7 +271,7 @@
           </div>
         </div>
 
-        <div class="sb-h"><h3 data-fa="ریلز B · «آزمونک هفت‌سین مادربزرگ»" data-proof="fa">Reel B · “Grandma’s Haft-Sin quiz”</h3><span class="kicker" data-fa="۲۰ ثانیه · فیلم زنده · استوری‌بورد" data-proof="fa">20 s · live action · storyboard</span></div>
+        <div class="sb-h"><h3 data-fa="ریلز <bdi>B</bdi> · «آزمونک هفت‌سین مادربزرگ»" data-proof="fa">Reel B · “Grandma’s Haft-Sin quiz”</h3><span class="kicker" data-fa="۲۰ ثانیه · فیلم زنده · استوری‌بورد" data-proof="fa">20 s · live action · storyboard</span></div>
         <div class="sb rv">
           <div class="fr"><div class="th" data-t="01 · 2s">👵</div><p data-fa="<b>نمای اول‌شخص، دوربین روی دست</b>مادربزرگ به سفره اشاره می‌کند: «خب، این چیه؟»" data-proof="fa"><b>POV, handheld</b>Grandma points at the table: “Ok, what’s this?”</p></div>
           <div class="fr"><div class="th" data-t="02 · 3s" style="background:#ffd9d9" data-proof="fa">سیب</div><p data-fa="<b>نمای نزدیک، سیب</b>شما: «سیب!» واژه روی صفحه می‌پرد. شمارنده +۱." data-proof="fa"><b>Close-up, apple</b>You: “Sib!” Word pops on screen. +1 counter.</p></div>
@@ -330,7 +332,7 @@
         <p data-fa="هدف‌هایی که پیش از انتشار با تیم توافق می‌کنم. این‌ها نتیجه نیستند؛ این کمپین اجرا نشده است." data-proof="fa">Targets I would agree with the team before launch. These are not results; this campaign hasn’t run.</p>
         <div class="grid3" style="margin-top:28px">
           <div class="note rv"><span class="k" data-fa="توجه" data-proof="fa">Attention</span><h4 data-fa="ذخیره به ازای دسترسی" data-proof="fa">Saves per reach</h4><p data-fa="کاروسل باید ذخیره شود، نه فقط لایک: مرجعی برای چیدن سفره است." data-proof="fa">The carousel should be saved, not just liked: it’s a reference for the table.</p></div>
-          <div class="note rv" style="--d:.06s"><span class="k" data-fa="مشارکت" data-proof="fa">Participation</span><h4 data-fa="استیچ‌های ریلز A" data-proof="fa">Stitches of Reel A</h4><p data-fa="این‌که مردم هفت واژه را جلوی دوربین بگویند یعنی کمپین کار می‌کند." data-proof="fa">People saying the seven words on camera is the campaign working.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k" data-fa="مشارکت" data-proof="fa">Participation</span><h4 data-fa="استیچ‌های ریلز <bdi>A</bdi>" data-proof="fa">Stitches of Reel A</h4><p data-fa="این‌که مردم هفت واژه را جلوی دوربین بگویند یعنی کمپین کار می‌کند." data-proof="fa">People saying the seven words on camera is the campaign working.</p></div>
           <div class="note rv" style="--d:.12s"><span class="k" data-fa="اقدام" data-proof="fa">Action</span><h4 data-fa="شروع بستهٔ درس" data-proof="fa">Lesson-pack starts</h4><p data-fa="شروع‌ها از لینک بایو بین ۱۴ و ۲۰ مارس، و این‌که چند نفر به روز هفتم می‌رسند." data-proof="fa">Starts from the bio link between 14 and 20 March, and how many reach day 7.</p></div>
         </div>
       </div>
@@ -344,7 +346,7 @@
   <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html" data-fa="→ همهٔ کارها" data-proof="fa">← All work</a></footer>
 </main>
 
-<script src="../assets/v4/v4.js?v=202612120450" defer></script>
+<script src="../assets/v4/v4.js?v=202612121240" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];

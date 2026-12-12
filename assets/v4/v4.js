@@ -61,7 +61,35 @@
     });
     $$("[data-lang-toggle]").forEach((b) => { b.textContent = lang === "fa" ? "EN" : "فا"; b.setAttribute("aria-label", lang === "fa" ? "Switch to English" : "تغییر به فارسی"); });
     store.set("lang", lang);
+    latinLtr(lang === "fa");
     document.dispatchEvent(new CustomEvent("rt:lang", { detail: lang }));
+  }
+  // On the Persian page, English-only text (names, code, artwork copy) still reads left to right,
+  // so its punctuation, arrows and numbers stay where they belong. Layout boxes are not flipped:
+  // flex/grid containers are walked into, never re-directed, and text keeps its alignment.
+  const ltrSkip = "script, style, [dir], [lang], [data-fa], .demo-ui, .mi-stage";
+  function latinLtr(on) {
+    $$("[data-ltr-auto]").forEach((el) => { el.style.direction = el.style.unicodeBidi = el.style.textAlign = ""; el.removeAttribute("data-ltr-auto"); });
+    if (!on) return;
+    const marks = [];
+    const walk = (el) => {
+      for (const c of el.children) {
+        if (c.matches(ltrSkip)) continue;
+        const t = c.textContent;
+        const la = (t.match(/[A-Za-z]/g) || []).length, ar = (t.match(/[؀-ۿ]/g) || []).length;
+        if (!la) continue;
+        const cs = getComputedStyle(c);
+        if (cs.display === "none") continue;
+        // mostly Persian, or a layout box: look inside instead
+        if (la <= ar * 3 || /flex|grid|table/.test(cs.display) && c.children.length) { walk(c); continue; }
+        marks.push([c, cs.display.startsWith("inline") ? "" : cs.textAlign]);
+      }
+    };
+    walk(document.body);
+    marks.forEach(([c, align]) => {
+      c.style.direction = "ltr"; c.style.unicodeBidi = "isolate"; c.setAttribute("data-ltr-auto", "");
+      if (align === "start") c.style.textAlign = "right"; else if (align === "end") c.style.textAlign = "left";
+    });
   }
   $$("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => setLang(root.lang === "fa" ? "en" : "fa")));
   $$(".nav a").forEach((a) => { if (!a.querySelector("span")) a.innerHTML = `<span>${a.innerHTML}</span>`; a.dataset.label = a.textContent.trim(); });

@@ -114,10 +114,12 @@
 /* Nowruz card: heading and word row on the left, key visual whole on the right */
 .sc-nowruz .nz-h { position: absolute; left: 6%; top: max(13%, 64px); max-width: 46%; color: #fff; font: 800 clamp(14px, 1.4vw, 20px)/1.2 var(--sans); text-shadow: 0 2px 0 rgba(0,0,0,.08); }
 .sc-nowruz .count { position: absolute; inset: auto auto 22px 6%; font: 800 13px/1 var(--sans); background: #fff; color: #58a700; padding: 8px 12px; border-radius: 12px; }
-.sc-nowruz .kvbox { position: absolute; right: 4%; top: 0; height: 100%; aspect-ratio: 928/1152; container-type: inline-size; }
+/* starts below the tag row, so no tag covers the top pills */
+.sc-nowruz .kvbox { position: absolute; right: 4%; top: 52px; height: calc(100% - 52px); aspect-ratio: 928/1152; container-type: inline-size; }
 .sc-nowruz .kvbox img { display: block; width: 100%; height: 100%; }
-.sc-nowruz .kvbox .pill { position: absolute; display: grid; place-items: center; transform: rotate(var(--r)); color: #3c3c3c; }
-.sc-nowruz .kvbox .pill b { font: 900 6.2cqw/1 var(--fa); white-space: nowrap; unicode-bidi: plaintext; }
+.sc-nowruz .kvbox .pill { position: absolute; display: grid; place-items: center; transform: rotate(var(--r)); color: #3c3c3c; container-type: size; }
+/* each word is sized from its own pill, so it fills the drawn pill the same way in every size */
+.sc-nowruz .kvbox .pill b { font: 900 min(58cqh, 29cqw)/1 var(--fa); white-space: nowrap; unicode-bidi: plaintext; }
 /* phones: a taller card, heading under the tags, key visual below it */
 @media (max-width: 560px) {
   .card.w12 .card-media:has(.sc-nowruz) { aspect-ratio: 4/5; }
