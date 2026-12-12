@@ -127,6 +127,12 @@
     const open = nav.classList.toggle("open");
     menuBtn.setAttribute("aria-expanded", open);
   });
+  // close it after picking a link, and on Escape
+  const closeMenu = () => { if (!nav.classList.contains("open")) return; nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); };
+  if (menuBtn && nav) {
+    $$("a", nav).forEach((a) => a.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { closeMenu(); menuBtn.focus(); } });
+  }
 
   /* ---------- reveals ---------- */
   $$(".draw").forEach((svg) => $$("path, line, polyline, circle.s", svg).forEach((p, i) => { p.setAttribute("pathLength", "1"); if (!p.style.getPropertyValue("--i")) p.style.setProperty("--i", i); }));

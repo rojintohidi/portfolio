@@ -88,7 +88,10 @@ html[lang="fa"] .nav a::after, html[lang="fa"] .nav a { font-family: var(--fa); 
 @media (max-width: 860px) {
   .nav { display: none; }
   .menu-btn { display: inline-flex; margin-inline-start: auto; }
-  .nav.open { display: flex; position: fixed; inset: 76px 12px auto; flex-direction: column; padding: 12px; border-radius: var(--r); background: #fff; color: #000; mix-blend-mode: normal; }
+  .nav.open { display: flex; position: fixed; inset: 76px 12px auto; flex-direction: column; padding: 12px; border-radius: var(--r); background: var(--paper); color: var(--ink); box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+  /* the header blends with the page ("difference"); a child can't opt out of that, so the open menu
+     would show the page through it. While it is open the header stops blending and gets a solid bar. */
+  .hdr:has(.nav.open) { mix-blend-mode: normal; background: var(--ink); color: var(--paper); border-bottom: 1px solid var(--line); }
 }
 
 /* progress line */
