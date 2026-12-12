@@ -87,12 +87,7 @@
 @keyframes nz-tail { to { transform: scaleY(.7) skewY(8deg); } }
 .sc-nowruz .chip { position: absolute; padding: 9px 14px; border-radius: 14px; background: #fff; color: #3c3c3c; font: 800 14px/1 var(--fa); box-shadow: 0 5px 0 #d7d7d7; white-space: nowrap; animation: nz-chip 5s var(--spring) infinite; }
 .sc-nowruz .chip small { font: 700 11px/1 var(--sans); color: #58a700; margin-inline-start: 6px; }
-.sc-nowruz .chip:nth-of-type(1) { left: 8%; top: 18%; }
-.sc-nowruz .chip:nth-of-type(2) { right: 8%; top: 28%; animation-delay: .6s; }
-.sc-nowruz .chip:nth-of-type(3) { left: 12%; bottom: 20%; animation-delay: 1.2s; }
-.sc-nowruz .chip:nth-of-type(4) { right: 12%; bottom: 14%; animation-delay: 1.8s; }
 @keyframes nz-chip { 0% { transform: scale(0) rotate(-10deg); } 10%, 85% { transform: scale(1) rotate(0); } 95%, 100% { transform: scale(0); } }
-.sc-nowruz .count { position: absolute; inset: 16px 16px auto auto; font: 800 13px/1 var(--sans); background: #fff; color: #58a700; padding: 8px 12px; border-radius: 12px; }
 
 @media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } .sc-snapp .route { stroke-dashoffset: 0; } }
 
@@ -112,27 +107,27 @@
 .sc-snapp::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(11,42,28,.55)); }
 
 .sc-nowruz { background: #5fd10c; }
-.sc-nowruz .kv { position: absolute; inset: 0 0 0 auto; width: 44%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-.sc-nowruz .count { inset: 22px auto auto 22px; }
-.sc-nowruz .chip { font-size: clamp(16px, 2vw, 26px); padding: .55em .85em; }
-.sc-nowruz .chip:nth-of-type(1) { left: 8%; top: 30%; right: auto; bottom: auto; }
-.sc-nowruz .chip:nth-of-type(2) { left: 30%; top: 22%; right: auto; bottom: auto; }
-.sc-nowruz .chip:nth-of-type(3) { left: 14%; top: auto; bottom: 18%; right: auto; }
-.sc-nowruz .chip:nth-of-type(4) { left: 36%; top: auto; bottom: 28%; right: auto; }
-@media (max-width: 860px) { .sc-nowruz .kv { width: 50%; } .sc-nowruz .chip:nth-of-type(2), .sc-nowruz .chip:nth-of-type(4) { left: 24%; } }
 .sc-nowruz { background: linear-gradient(100deg, #58c40a 0%, #74d61e 60%); }
-.sc-nowruz .kv { -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); width: 50%; }
-.sc-nowruz .nz-h { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); max-width: 46%; color: #fff; font: 800 clamp(15px, 1.4vw, 20px)/1.2 var(--sans); text-shadow: 0 2px 0 rgba(0,0,0,.08); }
 .sc-nowruz .nz-h b { display: block; margin-bottom: 8px; font: 900 clamp(30px, 4.4vw, 68px)/1.05 var(--fa); }
-.sc-nowruz .count { inset: auto auto 22px 6%; }
-.sc-nowruz .chip:nth-of-type(1) { left: 6%; top: 14%; }
-.sc-nowruz .chip:nth-of-type(2) { left: 32%; top: 12%; }
-.sc-nowruz .chip:nth-of-type(3) { left: 30%; bottom: 10%; }
-.sc-nowruz .chip:nth-of-type(4) { left: 46%; bottom: 30%; z-index: 2; }
 .card-media .chips { inset: 16px 16px auto auto; justify-content: flex-end; }
-/* the headline and counter are spans too, so the chips are the 3rd to 6th spans */
-.sc-nowruz .chip { left: auto; right: auto; top: auto; bottom: auto; }
-.sc-nowruz .chip:nth-of-type(3) { left: 6%; top: 12%; }
-.sc-nowruz .chip:nth-of-type(4) { left: 30%; top: 16%; animation-delay: .6s; }
-.sc-nowruz .chip:nth-of-type(5) { left: 34%; bottom: 12%; animation-delay: 1.2s; }
-.sc-nowruz .chip:nth-of-type(6) { left: 48%; bottom: 34%; z-index: 2; animation-delay: 1.8s; }
+
+/* Nowruz card: heading and word row on the left, key visual whole on the right */
+.sc-nowruz .nz-h { position: absolute; left: 6%; top: max(13%, 64px); max-width: 46%; color: #fff; font: 800 clamp(14px, 1.4vw, 20px)/1.2 var(--sans); text-shadow: 0 2px 0 rgba(0,0,0,.08); }
+.sc-nowruz .count { position: absolute; inset: auto auto 22px 6%; font: 800 13px/1 var(--sans); background: #fff; color: #58a700; padding: 8px 12px; border-radius: 12px; }
+.sc-nowruz .kvbox { position: absolute; right: 4%; top: 0; height: 100%; aspect-ratio: 928/1152; container-type: inline-size; }
+.sc-nowruz .kvbox img { display: block; width: 100%; height: 100%; }
+.sc-nowruz .kvbox .pill { position: absolute; display: grid; place-items: center; transform: rotate(var(--r)); color: #3c3c3c; }
+.sc-nowruz .kvbox .pill b { font: 900 6.2cqw/1 var(--fa); white-space: nowrap; unicode-bidi: plaintext; }
+/* phones: a taller card, heading under the tags, key visual below it */
+@media (max-width: 560px) {
+  .card.w12 .card-media:has(.sc-nowruz) { aspect-ratio: 4/5; }
+  .sc-nowruz .nz-h { top: 96px; left: 6%; right: 6%; max-width: none; }
+  .sc-nowruz .nz-h b { font-size: 28px; margin-bottom: 4px; }
+  .sc-nowruz .kvbox { top: auto; bottom: 0; right: 4%; height: 58%; }
+  .sc-nowruz .count { bottom: 18px; }
+}
+@media (max-width: 400px) { /* the tags wrap to three rows here */
+  .card.w12 .card-media:has(.sc-nowruz) { aspect-ratio: 4/6; }
+  .sc-nowruz .nz-h { top: 136px; }
+  .sc-nowruz .kvbox { height: 45%; }
+}
