@@ -9,8 +9,8 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/v4/v4.css?v=202612120330">
-<link rel="stylesheet" href="../assets/v4/scenes.css?v=202612120330">
+<link rel="stylesheet" href="../assets/v4/v4.css?v=202612120450">
+<link rel="stylesheet" href="../assets/v4/scenes.css?v=202612120450">
 <style>
   /* page: AnimatioNation */
   .logo-stage { position: relative; aspect-ratio: 16/9; border-radius: var(--r-lg); background: var(--sig); color: var(--ink); overflow: hidden; }
@@ -72,33 +72,34 @@
   /* the logo stage keeps the brand colours in both themes */
   .logo-stage { --sig: #e9a93a; --ink: #0d0d0c; --ink-2: #151513; --paper: #f2efe8; --paper-2: #e6e1d6; --line: rgba(242,239,232,.12); }
 </style>
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-fa="رفتن به محتوا" data-proof="fa">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <header class="hdr">
   <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home">
+    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home" data-fa-label="روژین توحیدی، صفحهٔ اصلی">
       <svg viewBox="0 0 1024 1024" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"><path d="M250 800 A50 50 0 0 1 205 712 A58 58 0 0 1 158 607 A64 64 0 0 1 138 482 A62 62 0 0 1 158 365 A82 82 0 0 1 268 248 A82 82 0 0 1 415 186 A55 55 0 0 1 515 150 A105 105 0 0 1 705 186 A64 64 0 0 1 800 268 A56 56 0 0 1 848 365 A62 62 0 0 1 870 482 A64 64 0 0 1 860 607 A60 60 0 0 1 805 712 A50 50 0 0 1 768 800"/><path d="M352 398 V520 C352 610 425 672 510 672 C595 672 665 610 665 520 V440"/><circle cx="430" cy="490" r="62"/><circle cx="585" cy="490" r="62"/><path d="M255 912 C262 810 330 740 432 715 M578 715 C690 738 760 806 766 912"/></svg>
       <span>Rojin Tohidi</span>
     </a>
-    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span>Work</span></a><a href="../index.html#lab"><span>Lab</span></a><a href="../index.html#about"><span>About</span></a><a href="../index.html#contact"><span>Contact</span></a></nav>
-    <button class="hdr-btn menu-btn" type="button" aria-expanded="false">Menu</button>
+    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span data-fa="کارها" data-proof="fa">Work</span></a><a href="../index.html#lab"><span data-fa="آزمایشگاه" data-proof="fa">Lab</span></a><a href="../index.html#about"><span data-fa="درباره" data-proof="fa">About</span></a><a href="../index.html#contact"><span data-fa="تماس" data-proof="fa">Contact</span></a></nav>
+    <button class="hdr-btn" type="button" data-lang-toggle>فا</button>
+    <button class="hdr-btn menu-btn" type="button" aria-expanded="false" data-fa="منو" data-proof="fa">Menu</button>
   </div>
 </header>
 
 <main id="main">
   <section class="cs-hero wrap">
-    <div class="tags"><span class="tag">Brand + Motion</span><span class="tag real">My own studio</span><span class="tag">Self-initiated · 2026</span><span class="tag concept">Identity proposal</span></div>
-    <h1 class="d2 split">An identity that <em>bounces</em></h1>
-    <p class="lead rv">AnimatioNation is the independent 2D animation lab I founded in 2026. Its identity is built on the first exercise every animator learns, the bouncing ball, so the logo itself is a lesson in timing.</p>
+    <div class="tags"><span class="tag" data-fa="برند و موشن" data-proof="fa">Brand + Motion</span><span class="tag real" data-fa="استودیوی خودم" data-proof="fa">My own studio</span><span class="tag" data-fa="پروژهٔ شخصی · ۲۰۲۶" data-proof="fa">Self-initiated · 2026</span><span class="tag concept" data-fa="پیشنهاد هویت" data-proof="fa">Identity proposal</span></div>
+    <h1 class="d2 split" data-fa="هویتی که <em>می‌جهد</em>" data-proof="fa">An identity that <em>bounces</em></h1>
+    <p class="lead rv" data-fa="<bdi>AnimatioNation</bdi> آزمایشگاه مستقل انیمیشن دوبعدی است که در سال ۲۰۲۶ بنیان گذاشتم. هویتش بر پایهٔ نخستین تمرینی ساخته شده که هر انیماتوری یاد می‌گیرد، یعنی توپ جهنده؛ پس خودِ لوگو درسی در زمان‌بندی است." data-proof="fa">AnimatioNation is the independent 2D animation lab I founded in 2026. Its identity is built on the first exercise every animator learns, the bouncing ball, so the logo itself is a lesson in timing.</p>
     <dl class="cs-meta rv">
-      <div><dt>Role</dt><dd>Founder, creative lead, designer</dd></div>
-      <div><dt>Scope</dt><dd>Mark, motion system, social kit</dd></div>
-      <div><dt>Built with</dt><dd>HTML, CSS, SVG, JavaScript, Nano Banana</dd></div>
-      <div><dt>Status</dt><dd>Self-initiated proposal</dd></div>
+      <div><dt data-fa="نقش" data-proof="fa">Role</dt><dd data-fa="بنیان‌گذار، مدیر خلاق، طراح" data-proof="fa">Founder, creative lead, designer</dd></div>
+      <div><dt data-fa="دامنه" data-proof="fa">Scope</dt><dd data-fa="نشانه، سیستم حرکت، کیت شبکه‌های اجتماعی" data-proof="fa">Mark, motion system, social kit</dd></div>
+      <div><dt data-fa="ساخته‌شده با" data-proof="fa">Built with</dt><dd>HTML, CSS, SVG, JavaScript, Nano Banana</dd></div>
+      <div><dt data-fa="وضعیت" data-proof="fa">Status</dt><dd data-fa="پیشنهاد شخصی" data-proof="fa">Self-initiated proposal</dd></div>
     </dl>
   </section>
 
@@ -106,28 +107,28 @@
     <figure class="cs-cover mask-img" style="margin:0">
       <img src="../assets/v4/gen/animationation-key-art_v01.jpg" alt="Hand-drawn key art: a stork in a striped scarf, a running pomegranate, a paper-cut fox and a curly-haired girl with a book, drawn on an animator's light table with timing charts." style="width:100%;display:block">
     </figure>
-    <p class="panel-cap"><span>Key art: an imagined first cast on the light table</span><span>Image generated with Nano Banana · Drafted with AI assistance under my art direction</span></p>
+    <p class="panel-cap"><span data-fa="تصویر کلیدی: نخستین بازیگرانی خیالی روی میز نور" data-proof="fa">Key art: an imagined first cast on the light table</span><span data-fa="تصویر ساخته‌شده با <bdi>Nano Banana</bdi> · پیش‌نویس با کمک هوش مصنوعی و زیر هدایت هنری من" data-proof="fa">Image generated with Nano Banana · Drafted with AI assistance under my art direction</span></p>
   </div>
 
   <div class="wrap">
     <!-- 01 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">01</span><h2>The brief</h2></div>
+      <div class="ch-side"><span class="no">01</span><h2 data-fa="صورت مسئله" data-proof="fa">The brief</h2></div>
       <div class="ch-body">
-        <p>A small lab making original short-form 2D animation needs an identity that works as a 32-pixel avatar, as a two-second sting at the end of every film, and as a system for weekly social posts.</p>
+        <p data-fa="آزمایشگاهی کوچک که انیمیشن کوتاه دوبعدی می‌سازد به هویتی نیاز دارد که هم در آواتار ۳۲ پیکسلی کار کند، هم در امضای دوثانیه‌ای پایان هر فیلم و هم به‌عنوان سیستمی برای پست‌های هفتگی." data-proof="fa">A small lab making original short-form 2D animation needs an identity that works as a 32-pixel avatar, as a two-second sting at the end of every film, and as a system for weekly social posts.</p>
         <div class="grid3" style="margin-top:32px">
-          <div class="note rv"><span class="k">Constraint</span><h4>It has to move</h4><p>A still logo that gets animated afterwards always feels bolted on. Motion comes first here; the still is one frame of it.</p></div>
-          <div class="note rv" style="--d:.06s"><span class="k">Constraint</span><h4>Tiny and loud</h4><p>Most people meet the lab as a profile picture in a feed, so the mark must read at 32 px.</p></div>
-          <div class="note rv" style="--d:.12s"><span class="k">Constraint</span><h4>Made by hand</h4><p>The films are frame-by-frame, so the identity should feel drawn and timed, not like a template.</p></div>
+          <div class="note rv"><span class="k" data-fa="محدودیت" data-proof="fa">Constraint</span><h4 data-fa="باید حرکت کند" data-proof="fa">It has to move</h4><p data-fa="لوگوی ثابتی که بعداً متحرک شود همیشه وصله‌پینه به نظر می‌رسد. این‌جا حرکت اول می‌آید و تصویر ثابت فقط یک فریم از آن است." data-proof="fa">A still logo that gets animated afterwards always feels bolted on. Motion comes first here; the still is one frame of it.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k" data-fa="محدودیت" data-proof="fa">Constraint</span><h4 data-fa="کوچک ولی پرصدا" data-proof="fa">Tiny and loud</h4><p data-fa="بیشتر آدم‌ها آزمایشگاه را اول به‌شکل عکس پروفایل در فید می‌بینند، پس نشانه باید در ۳۲ پیکسل هم خوانا باشد." data-proof="fa">Most people meet the lab as a profile picture in a feed, so the mark must read at 32 px.</p></div>
+          <div class="note rv" style="--d:.12s"><span class="k" data-fa="محدودیت" data-proof="fa">Constraint</span><h4 data-fa="دست‌ساز" data-proof="fa">Made by hand</h4><p data-fa="فیلم‌ها فریم‌به‌فریم ساخته می‌شوند، پس هویت هم باید حس طراحی و زمان‌بندی دستی بدهد، نه حس یک قالب آماده." data-proof="fa">The films are frame-by-frame, so the identity should feel drawn and timed, not like a template.</p></div>
         </div>
       </div>
     </section>
 
     <!-- 02 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">02</span><h2>The idea</h2></div>
+      <div class="ch-side"><span class="no">02</span><h2 data-fa="ایده" data-proof="fa">The idea</h2></div>
       <div class="ch-body">
-        <p>Every animator’s first assignment is a bouncing ball. It holds all the basics at once: timing, spacing, arcs and squash &amp; stretch. So the mark is a ball at the moment it hits the ground, with its last three frames left as onion-skin ghosts.</p>
+        <p data-fa="نخستین تمرین هر انیماتور توپ جهنده است. همهٔ اصول پایه را یک‌جا دارد: زمان‌بندی، فاصله‌گذاری، کمان حرکت و فشردگی و کشیدگی. پس نشانه توپی است در لحظهٔ برخورد با زمین، و سه فریم آخرش مثل لایه‌های پوست پیاز، کم‌رنگ باقی مانده‌اند." data-proof="fa">Every animator’s first assignment is a bouncing ball. It holds all the basics at once: timing, spacing, arcs and squash &amp; stretch. So the mark is a ball at the moment it hits the ground, with its last three frames left as onion-skin ghosts.</p>
         <div class="panel light rv">
           <svg class="mark-con" viewBox="0 0 900 360" role="img" aria-label="Construction drawing of the mark: three ghost circles on an arc, a squashed ball on a ground line, and the wordmark.">
             <path class="guide" d="M70 290 Q150 40 260 268" fill="none"/>
@@ -143,15 +144,15 @@
             <text class="lbl" x="560" y="330">WORDMARK · 300 / 750 WEIGHT CONTRAST</text>
           </svg>
         </div>
-        <p class="panel-cap"><span>Construction: the volume stays constant, so 1.4 × 0.7 ≈ 1</span><span>Weight contrast: “Animatio” is the motion, “Nation” the community</span></p>
+        <p class="panel-cap"><span data-fa="ساختار: حجم ثابت می‌ماند، پس ۱٫۴ × ۰٫۷ ≈ ۱" data-proof="fa">Construction: the volume stays constant, so 1.4 × 0.7 ≈ 1</span><span data-fa="تضاد وزن: «<bdi>Animatio</bdi>» حرکت است و «<bdi>Nation</bdi>» جامعه" data-proof="fa">Weight contrast: “Animatio” is the motion, “Nation” the community</span></p>
       </div>
     </section>
 
     <!-- 03 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">03</span><h2>The logo in motion</h2></div>
+      <div class="ch-side"><span class="no">03</span><h2 data-fa="لوگو در حرکت" data-proof="fa">The logo in motion</h2></div>
       <div class="ch-body">
-        <p>Three cuts of the same animation, all timed at 24 frames per second. Press play and watch the frame counter: every key lands on a whole frame, the way it would in After Effects.</p>
+        <p data-fa="سه نسخه از یک انیمیشن، همه با ۲۴ فریم در ثانیه. پخش را بزنید و شمارندهٔ فریم را ببینید: هر کلید دقیقاً روی یک فریم کامل می‌نشیند، همان‌طور که در <bdi>After Effects</bdi> می‌نشیند." data-proof="fa">Three cuts of the same animation, all timed at 24 frames per second. Press play and watch the frame counter: every key lands on a whole frame, the way it would in After Effects.</p>
         <div class="panel rv" style="padding:16px">
           <div class="logo-stage" id="stage" aria-label="Animated AnimatioNation logo" role="img">
             <div class="gr"></div>
@@ -161,9 +162,9 @@
             <div class="sub">Independent 2D animation lab</div>
           </div>
           <div class="stage-ui">
-            <div class="seg" role="group" aria-label="Choose a cut"><button type="button" data-cut="intro" aria-pressed="true">Intro · 3 s</button><button type="button" data-cut="sting" aria-pressed="false">Sting · 2 s</button><button type="button" data-cut="loop" aria-pressed="false">Idle loop</button></div>
-            <span class="fc" aria-live="off">frame <b id="fno">000</b> / <span id="ftot">072</span> · 24 fps</span>
-            <button class="btn ghost" type="button" id="replay" data-cursor="Play" style="padding:12px 18px">Replay</button>
+            <div class="seg" role="group" aria-label="Choose a cut"><button type="button" data-cut="intro" aria-pressed="true" data-fa="معرفی · ۳ ثانیه" data-proof="fa">Intro · 3 s</button><button type="button" data-cut="sting" aria-pressed="false" data-fa="امضا · ۲ ثانیه" data-proof="fa">Sting · 2 s</button><button type="button" data-cut="loop" aria-pressed="false" data-fa="لوپ انتظار" data-proof="fa">Idle loop</button></div>
+            <span class="fc" aria-live="off"><span data-fa="فریم" data-proof="fa">frame</span> <bdi dir="ltr"><b id="fno">000</b> / <span id="ftot">072</span></bdi> <span data-fa="· ۲۴ فریم در ثانیه" data-proof="fa">· 24 fps</span></span>
+            <button class="btn ghost" type="button" id="replay" data-cursor="Play" style="padding:12px 18px" data-fa="پخش دوباره" data-proof="fa">Replay</button>
           </div>
         </div>
       </div>
@@ -171,43 +172,43 @@
 
     <!-- 04 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">04</span><h2>Motion principles</h2></div>
+      <div class="ch-side"><span class="no">04</span><h2 data-fa="اصول حرکت" data-proof="fa">Motion principles</h2></div>
       <div class="ch-body">
-        <p>Four rules, written down so everyone who animates for the lab moves the brand the same way. Each one is live: try it.</p>
+        <p data-fa="چهار قاعده، نوشته‌شده تا هر کسی که برای آزمایشگاه انیمیت می‌کند برند را یک‌جور حرکت دهد. هر کدام زنده است: امتحانش کنید." data-proof="fa">Four rules, written down so everyone who animates for the lab moves the brand the same way. Each one is live: try it.</p>
         <div class="grid2" style="margin-top:32px">
           <div class="demo rv">
             <div class="demo-box" id="sq"><div class="floor"></div><div class="dball"></div></div>
-            <h3 class="h4" style="font-size:20px">1 · Squash, but keep the volume</h3>
-            <label class="mono mute" for="sqr">Squash amount: <b class="sig" id="sqv">0.30</b></label>
+            <h3 class="h4" style="font-size:20px" data-fa="۱ · فشرده کن، ولی حجم را نگه دار" data-proof="fa">1 · Squash, but keep the volume</h3>
+            <label class="mono mute" for="sqr"><span data-fa="میزان فشردگی:" data-proof="fa">Squash amount:</span> <b class="sig" id="sqv">0.30</b></label>
             <input class="rng" id="sqr" type="range" min="0" max="0.6" step="0.01" value="0.3">
-            <p class="mute" style="margin:0;font-size:15px">Width × height always equals 1, so the ball feels like rubber, not like it is shrinking.</p>
+            <p class="mute" style="margin:0;font-size:15px" data-fa="عرض × ارتفاع همیشه برابر ۱ است، پس توپ حس لاستیک می‌دهد، نه حس کوچک شدن." data-proof="fa">Width × height always equals 1, so the ball feels like rubber, not like it is shrinking.</p>
           </div>
           <div class="demo rv" style="--d:.06s">
-            <div class="demo-box twos" id="twos"><div class="lane"><b>On ones · 24 drawings/s</b><i class="dot t1"></i></div><div class="lane"><b>On twos · 12 drawings/s</b><i class="dot t2"></i></div></div>
-            <h3 class="h4" style="font-size:20px">2 · We animate on twos</h3>
-            <p class="mute" style="margin:0;font-size:15px">The house style holds each drawing for two frames. It is half the drawings and gives the slightly crunchy, handmade feel of frame-by-frame work. UI motion stays on ones.</p>
+            <div class="demo-box twos" id="twos"><div class="lane"><b data-fa="تک‌فریمی · ۲۴ طرح در ثانیه" data-proof="fa">On ones · 24 drawings/s</b><i class="dot t1"></i></div><div class="lane"><b data-fa="دوفریمی · ۱۲ طرح در ثانیه" data-proof="fa">On twos · 12 drawings/s</b><i class="dot t2"></i></div></div>
+            <h3 class="h4" style="font-size:20px" data-fa="۲ · ما دوفریمی انیمیت می‌کنیم" data-proof="fa">2 · We animate on twos</h3>
+            <p class="mute" style="margin:0;font-size:15px" data-fa="سبک ما هر طرح را دو فریم نگه می‌دارد. نصف طرح‌ها لازم است و همان حس کمی زبر و دست‌ساز کار فریم‌به‌فریم را می‌دهد. حرکت رابط کاربری تک‌فریمی می‌ماند." data-proof="fa">The house style holds each drawing for two frames. It is half the drawings and gives the slightly crunchy, handmade feel of frame-by-frame work. UI motion stays on ones.</p>
           </div>
           <div class="demo rv">
             <div class="demo-box" id="ant"><div class="floor"></div><div class="dball"></div></div>
-            <h3 class="h4" style="font-size:20px">3 · Always anticipate</h3>
-            <div class="seg"><button type="button" data-ant="1" aria-pressed="true">With anticipation</button><button type="button" data-ant="0" aria-pressed="false">Without</button></div>
-            <p class="mute" style="margin:0;font-size:15px">A small dip before every jump tells the eye where to look. Without it, the move feels like a glitch.</p>
+            <h3 class="h4" style="font-size:20px" data-fa="۳ · همیشه پیش‌حرکت" data-proof="fa">3 · Always anticipate</h3>
+            <div class="seg"><button type="button" data-ant="1" aria-pressed="true" data-fa="با پیش‌حرکت" data-proof="fa">With anticipation</button><button type="button" data-ant="0" aria-pressed="false" data-fa="بدون آن" data-proof="fa">Without</button></div>
+            <p class="mute" style="margin:0;font-size:15px" data-fa="یک فرورفتگی کوچک پیش از هر پرش به چشم می‌گوید کجا را نگاه کند. بدون آن، حرکت شبیه خطا به نظر می‌رسد." data-proof="fa">A small dip before every jump tells the eye where to look. Without it, the move feels like a glitch.</p>
           </div>
           <div class="demo rv" style="--d:.06s">
             <div class="demo-box" id="follow" data-cursor="Move"></div>
-            <h3 class="h4" style="font-size:20px">4 · Things follow through</h3>
-            <p class="mute" style="margin:0;font-size:15px">Move your pointer (or finger) in the box. Each dot follows the one before it with a little lag: overlapping action, the reason tails and scarves feel alive.</p>
+            <h3 class="h4" style="font-size:20px" data-fa="۴ · دنباله‌روی حرکت" data-proof="fa">4 · Things follow through</h3>
+            <p class="mute" style="margin:0;font-size:15px" data-fa="نشانگر (یا انگشتتان) را در کادر حرکت دهید. هر نقطه با کمی تأخیر دنبال نقطهٔ قبلی می‌رود: حرکت هم‌پوشان، همان چیزی که دُم و شال‌گردن را زنده نشان می‌دهد." data-proof="fa">Move your pointer (or finger) in the box. Each dot follows the one before it with a little lag: overlapping action, the reason tails and scarves feel alive.</p>
           </div>
         </div>
 
-        <h3>Timing tokens</h3>
+        <h3 data-fa="توکن‌های زمان‌بندی" data-proof="fa">Timing tokens</h3>
         <table class="tok rv">
-          <thead><tr><th>Token</th><th>Frames @ 24</th><th>ms</th><th>Use</th></tr></thead>
+          <thead><tr><th data-fa="توکن" data-proof="fa">Token</th><th data-fa="فریم در ۲۴" data-proof="fa">Frames @ 24</th><th data-fa="میلی‌ثانیه" data-proof="fa">ms</th><th data-fa="کاربرد" data-proof="fa">Use</th></tr></thead>
           <tbody>
-            <tr><td><code>--an-blink</code></td><td>2f</td><td>83</td><td>Hover feedback, eye blinks</td></tr>
-            <tr><td><code>--an-snap</code></td><td>6f</td><td>250</td><td>UI state changes, small pops</td></tr>
-            <tr><td><code>--an-move</code></td><td>12f</td><td>500</td><td>Card and title moves</td></tr>
-            <tr><td><code>--an-drop</code></td><td>24f</td><td>1000</td><td>Logo intro, scene changes</td></tr>
+            <tr><td><code>--an-blink</code></td><td>2f</td><td>83</td><td data-fa="بازخورد هاور، پلک زدن" data-proof="fa">Hover feedback, eye blinks</td></tr>
+            <tr><td><code>--an-snap</code></td><td>6f</td><td>250</td><td data-fa="تغییر حالت رابط کاربری، پرش‌های کوچک" data-proof="fa">UI state changes, small pops</td></tr>
+            <tr><td><code>--an-move</code></td><td>12f</td><td>500</td><td data-fa="جابه‌جایی کارت و عنوان" data-proof="fa">Card and title moves</td></tr>
+            <tr><td><code>--an-drop</code></td><td>24f</td><td>1000</td><td data-fa="ورود لوگو، تغییر صحنه" data-proof="fa">Logo intro, scene changes</td></tr>
           </tbody>
         </table>
       </div>
@@ -215,9 +216,9 @@
 
     <!-- 05 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">05</span><h2>The easing tool</h2></div>
+      <div class="ch-side"><span class="no">05</span><h2 data-fa="ابزار منحنی شتاب" data-proof="fa">The easing tool</h2></div>
       <div class="ch-body">
-        <p>Animators think in spacing charts; developers think in cubic-bézier curves. This little tool is the bridge: drag the two handles and you get both, the curve as CSS and the 24 frames as an animator’s spacing chart.</p>
+        <p data-fa="انیماتورها با نمودار فاصله‌گذاری فکر می‌کنند و برنامه‌نویس‌ها با منحنی <bdi>cubic-bézier</bdi>. این ابزار کوچک پلی میان این دو است: دو دستگیره را بکشید تا هر دو را بگیرید، منحنی را به‌صورت <bdi>CSS</bdi> و ۲۴ فریم را به‌صورت نمودار فاصله‌گذاری انیماتور." data-proof="fa">Animators think in spacing charts; developers think in cubic-bézier curves. This little tool is the bridge: drag the two handles and you get both, the curve as CSS and the 24 frames as an animator’s spacing chart.</p>
         <div class="ease-wrap rv" style="margin-top:32px">
           <canvas class="ease-cv" id="cv" width="800" height="800" aria-label="Cubic-bézier editor. Drag the two handles." data-cursor="Drag"></canvas>
           <div class="ease-side">
@@ -230,11 +231,11 @@
             </div>
             <div class="track" id="trk"><span class="pk"></span></div>
             <div>
-              <p class="mono mute" style="margin:0 0 8px">Spacing chart · 24 frames</p>
+              <p class="mono mute" style="margin:0 0 8px" data-fa="نمودار فاصله‌گذاری · ۲۴ فریم" data-proof="fa">Spacing chart · 24 frames</p>
               <div class="chart" id="chart" aria-hidden="true"></div>
             </div>
-            <div class="copy"><code id="css">cubic-bezier(.55, 0, 1, .45)</code><button type="button" id="cp">Copy</button></div>
-            <button class="btn" type="button" id="run" data-cursor="Play" style="align-self:flex-start">Play the curve</button>
+            <div class="copy"><code id="css">cubic-bezier(.55, 0, 1, .45)</code><button type="button" id="cp" data-fa="کپی" data-proof="fa">Copy</button></div>
+            <button class="btn" type="button" id="run" data-cursor="Play" style="align-self:flex-start" data-fa="پخش منحنی" data-proof="fa">Play the curve</button>
           </div>
         </div>
       </div>
@@ -242,28 +243,28 @@
 
     <!-- 06 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">06</span><h2>Colour &amp; type</h2></div>
+      <div class="ch-side"><span class="no">06</span><h2 data-fa="رنگ و تایپ" data-proof="fa">Colour &amp; type</h2></div>
       <div class="ch-body">
-        <p>One loud colour and ink. Saffron is warm and Persian, it reads at every size, and it makes a feed instantly recognisable.</p>
+        <p data-fa="یک رنگ پرصدا و جوهر. زعفرانی گرم و ایرانی است، در هر اندازه‌ای خوانده می‌شود و فید را بلافاصله شناختنی می‌کند." data-proof="fa">One loud colour and ink. Saffron is warm and Persian, it reads at every size, and it makes a feed instantly recognisable.</p>
         <div class="grid4" style="margin-top:32px">
-          <div class="sw rv"><div class="c" style="background:#e9a93a;color:#0d0d0c">Saffron</div><div class="m">#E9A93A · brand</div></div>
-          <div class="sw rv" style="--d:.05s"><div class="c" style="background:#0d0d0c;color:#f2efe8">Ink</div><div class="m">#0D0D0C · lines, type</div></div>
-          <div class="sw rv" style="--d:.1s"><div class="c" style="background:#f2efe8;color:#0d0d0c">Paper</div><div class="m">#F2EFE8 · backgrounds</div></div>
-          <div class="sw rv" style="--d:.15s"><div class="c" style="background:#e0482b;color:#f2efe8">Vermilion</div><div class="m">#E0482B · accent only</div></div>
+          <div class="sw rv"><div class="c" style="background:#e9a93a;color:#0d0d0c" data-fa="زعفرانی" data-proof="fa">Saffron</div><div class="m" data-fa="<bdi>#E9A93A</bdi> · برند" data-proof="fa">#E9A93A · brand</div></div>
+          <div class="sw rv" style="--d:.05s"><div class="c" style="background:#0d0d0c;color:#f2efe8" data-fa="جوهر" data-proof="fa">Ink</div><div class="m" data-fa="<bdi>#0D0D0C</bdi> · خط و متن" data-proof="fa">#0D0D0C · lines, type</div></div>
+          <div class="sw rv" style="--d:.1s"><div class="c" style="background:#f2efe8;color:#0d0d0c" data-fa="کاغذ" data-proof="fa">Paper</div><div class="m" data-fa="<bdi>#F2EFE8</bdi> · پس‌زمینه" data-proof="fa">#F2EFE8 · backgrounds</div></div>
+          <div class="sw rv" style="--d:.15s"><div class="c" style="background:#e0482b;color:#f2efe8" data-fa="شنگرف" data-proof="fa">Vermilion</div><div class="m" data-fa="<bdi>#E0482B</bdi> · فقط برای تأکید" data-proof="fa">#E0482B · accent only</div></div>
         </div>
         <div class="grid2" style="margin-top:var(--gap)">
-          <div class="panel rv" style="margin:0"><p class="mono mute" style="margin:0">Display · Bricolage Grotesque</p><p style="margin:14px 0 0;font:700 64px/.9 var(--display);letter-spacing:-.05em">Frame 24<br><span style="font-weight:300">on twos</span></p></div>
-          <div class="panel rv" style="margin:0;--d:.06s" dir="rtl"><p class="mono mute" style="margin:0" dir="ltr">Persian · Vazirmatn</p><p lang="fa" style="margin:14px 0 0;font:900 56px/1.1 var(--fa)" data-proof="fa">قاب به قاب<br><span style="font-weight:300" data-proof="fa">با دست کشیده</span></p></div>
+          <div class="panel rv" style="margin:0"><p class="mono mute" style="margin:0" data-fa="نمایشی · <bdi>Bricolage Grotesque</bdi>" data-proof="fa">Display · Bricolage Grotesque</p><p style="margin:14px 0 0;font:700 64px/.9 var(--display);letter-spacing:-.05em">Frame 24<br><span style="font-weight:300">on twos</span></p></div>
+          <div class="panel rv" style="margin:0;--d:.06s" dir="rtl"><p class="mono mute" style="margin:0" data-fa="فارسی · <bdi>Vazirmatn</bdi>" data-proof="fa">Persian · Vazirmatn</p><p lang="fa" style="margin:14px 0 0;font:900 56px/1.1 var(--fa)" data-proof="fa">قاب به قاب<br><span style="font-weight:300" data-proof="fa">با دست کشیده</span></p></div>
         </div>
       </div>
     </section>
 
     <!-- 07 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">07</span><h2>Applications</h2></div>
+      <div class="ch-side"><span class="no">07</span><h2 data-fa="کاربردها" data-proof="fa">Applications</h2></div>
       <div class="ch-body">
-        <p>The system in the places people actually meet it: a profile picture, a weekly feed and the end of every film.</p>
-        <h3>Avatar, tested at real sizes</h3>
+        <p data-fa="سیستم در جاهایی که مردم واقعاً با آن روبه‌رو می‌شوند: عکس پروفایل، فید هفتگی و پایان هر فیلم." data-proof="fa">The system in the places people actually meet it: a profile picture, a weekly feed and the end of every film.</p>
+        <h3 data-fa="آواتار، آزموده در اندازه‌های واقعی" data-proof="fa">Avatar, tested at real sizes</h3>
         <div class="avatars rv">
           <div class="av" style="width:128px;height:128px"><i></i></div>
           <div class="av" style="width:64px;height:64px"><i></i></div>
@@ -271,26 +272,26 @@
           <div class="av" style="width:32px;height:32px"><i></i></div>
           <span class="mono mute">128 · 64 · 40 · 32 px</span>
         </div>
-        <h3>Instagram templates</h3>
+        <h3 data-fa="قالب‌های اینستاگرام" data-proof="fa">Instagram templates</h3>
         <div class="grid3">
           <div class="ig a rv"><img src="../assets/v4/gen/animationation-key-art_v01.jpg" alt="" style="object-position:8% 50%;opacity:.95"><div class="bar"><span class="k">New short</span><span class="mini"></span></div><h4 style="background:var(--sig);padding:8px 10px;border-radius:10px;align-self:flex-start">The stork<br>who ran late</h4></div>
           <div class="ig b rv" style="--d:.06s"><div class="bar"><span class="k">Behind the frames</span><span class="mini" style="color:var(--sig)"></span></div><div class="sheet"><span>01</span><span>03</span><span>05</span><span>07</span></div><h4>12 drawings,<br><span style="font-weight:300">one second</span></h4></div>
           <div class="ig c rv" style="--d:.12s"><div class="bar"><span class="k">Character sheet</span><span class="mini"></span></div><img src="../assets/v4/gen/animationation-key-art_v01.jpg" alt="" style="object-position:38% 60%;mix-blend-mode:multiply;opacity:.9"><h4>Meet Anar,<br><span style="font-weight:300">the pomegranate</span></h4></div>
         </div>
-        <p class="panel-cap"><span>Post titles and characters are samples to show the templates</span></p>
-        <blockquote class="quote rv">Every post is one frame of a longer animation. The feed itself moves.</blockquote>
+        <p class="panel-cap"><span data-fa="عنوان پست‌ها و شخصیت‌ها نمونه‌اند و فقط قالب‌ها را نشان می‌دهند" data-proof="fa">Post titles and characters are samples to show the templates</span></p>
+        <blockquote class="quote rv" data-fa="هر پست یک فریم از انیمیشنی بلندتر است. خودِ فید حرکت می‌کند." data-proof="fa">Every post is one frame of a longer animation. The feed itself moves.</blockquote>
       </div>
     </section>
   </div>
 
   <a class="next wrap" href="ketabak.html" data-cursor="Next">
-    <span class="kicker">Next project</span>
-    <span class="d2" style="display:block">Ketabak app →</span>
+    <span class="kicker" data-fa="پروژهٔ بعدی" data-proof="fa">Next project</span>
+    <span class="d2" style="display:block" data-fa="اپ کتابک ←" data-proof="fa">Ketabak app →</span>
   </a>
-  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html">← All work</a></footer>
+  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html" data-fa="→ همهٔ کارها" data-proof="fa">← All work</a></footer>
 </main>
 
-<script src="../assets/v4/v4.js?v=202612120330" defer></script>
+<script src="../assets/v4/v4.js?v=202612120450" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -481,7 +482,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let pkA;
   function runCurve() { if (pkA) pkA.cancel(); const w = trk.clientWidth - 64; pkA = pk.animate([{ transform: "translateX(0)" }, { transform: `translateX(${w}px)` }], { duration: 1000, easing: css.textContent, fill: "forwards" }); }
   document.getElementById("run").addEventListener("click", runCurve);
-  document.getElementById("cp").addEventListener("click", (e) => { navigator.clipboard && navigator.clipboard.writeText(css.textContent); e.target.textContent = "Copied"; setTimeout(() => e.target.textContent = "Copy", 1200); });
+  document.getElementById("cp").addEventListener("click", (e) => { navigator.clipboard && navigator.clipboard.writeText(css.textContent); e.target.textContent = document.documentElement.lang === "fa" ? "کپی شد" : "Copied"; setTimeout(() => e.target.textContent = document.documentElement.lang === "fa" ? "کپی" : "Copy", 1200); });
   draw();
 });
 </script>

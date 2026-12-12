@@ -43,12 +43,14 @@
 
   /* ---------- language ---------- */
   // only pages with a language toggle are translated; elsewhere data-fa belongs to demos
-  const i18n = $("[data-lang-toggle]") ? $$("[data-fa]") : [];
-  i18n.forEach((el) => { el.dataset.en = el.innerHTML; });
+  // elements that already carry their own data-en are demo content with their own switch (Jonbesh)
+  const i18n = $("[data-lang-toggle]") ? $$("[data-fa]").filter((el) => el.dataset.en === undefined) : [];
+  const enHTML = new WeakMap(); // English kept in memory, so no data-en attribute clashes with demos
+  i18n.forEach((el) => enHTML.set(el, el.innerHTML));
   function setLang(lang) {
     root.lang = lang; root.dir = lang === "fa" ? "rtl" : "ltr";
     i18n.forEach((el) => {
-      const html = lang === "fa" ? el.dataset.fa : el.dataset.en;
+      const html = lang === "fa" ? el.dataset.fa : enHTML.get(el);
       if (el.classList.contains("split")) { el.dataset.raw = html; split(el); }
       else el.innerHTML = html;
     });

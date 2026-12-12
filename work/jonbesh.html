@@ -9,8 +9,8 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/v4/v4.css?v=202612120330">
-<link rel="stylesheet" href="../assets/v4/scenes.css?v=202612120330">
+<link rel="stylesheet" href="../assets/v4/v4.css?v=202612120450">
+<link rel="stylesheet" href="../assets/v4/scenes.css?v=202612120450">
 <style>
   .lib-bar { position: sticky; top: 84px; z-index: 30; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 14px; margin-bottom: 28px; border-radius: 18px; background: color-mix(in srgb, var(--ink-2) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); }
   .lib { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
@@ -156,128 +156,130 @@
 
   .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
   @media (max-width: 860px) { .why { grid-template-columns: 1fr; } }
+  html[lang="fa"] .mi-h .fa { display: none; } /* the Persian name is already the title */
 </style>
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-fa="رفتن به محتوا" data-proof="fa">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <header class="hdr">
   <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home">
+    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home" data-fa-label="روژین توحیدی، صفحهٔ اصلی">
       <svg viewBox="0 0 1024 1024" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"><path d="M250 800 A50 50 0 0 1 205 712 A58 58 0 0 1 158 607 A64 64 0 0 1 138 482 A62 62 0 0 1 158 365 A82 82 0 0 1 268 248 A82 82 0 0 1 415 186 A55 55 0 0 1 515 150 A105 105 0 0 1 705 186 A64 64 0 0 1 800 268 A56 56 0 0 1 848 365 A62 62 0 0 1 870 482 A64 64 0 0 1 860 607 A60 60 0 0 1 805 712 A50 50 0 0 1 768 800"/><path d="M352 398 V520 C352 610 425 672 510 672 C595 672 665 610 665 520 V440"/><circle cx="430" cy="490" r="62"/><circle cx="585" cy="490" r="62"/><path d="M255 912 C262 810 330 740 432 715 M578 715 C690 738 760 806 766 912"/></svg>
       <span>Rojin Tohidi</span>
     </a>
-    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span>Work</span></a><a href="../index.html#lab"><span>Lab</span></a><a href="../index.html#about"><span>About</span></a><a href="../index.html#contact"><span>Contact</span></a></nav>
-    <button class="hdr-btn menu-btn" type="button" aria-expanded="false">Menu</button>
+    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span data-fa="کارها" data-proof="fa">Work</span></a><a href="../index.html#lab"><span data-fa="آزمایشگاه" data-proof="fa">Lab</span></a><a href="../index.html#about"><span data-fa="درباره" data-proof="fa">About</span></a><a href="../index.html#contact"><span data-fa="تماس" data-proof="fa">Contact</span></a></nav>
+    <button class="hdr-btn" type="button" data-lang-toggle>فا</button>
+    <button class="hdr-btn menu-btn" type="button" aria-expanded="false" data-fa="منو" data-proof="fa">Menu</button>
   </div>
 </header>
 
 <main id="main">
   <section class="cs-hero wrap" style="min-height:76svh">
-    <div class="tags"><span class="tag">Interaction design</span><span class="tag">Live code</span><span class="tag">LTR + RTL</span><span class="tag">Self-initiated · 2026</span></div>
-    <h1 class="d2 split">Jonbesh: <em>twelve</em> small moves</h1>
-    <p class="lead rv" data-proof="fa">Jonbesh (جنبش, “movement”) is my library of UI micro-interactions. Each one is real code you can touch, with the timing spec a developer needs. Every one works in both English and Persian, because right-to-left is not just a mirrored layout.</p>
+    <div class="tags"><span class="tag" data-fa="طراحی تعامل" data-proof="fa">Interaction design</span><span class="tag" data-fa="کد زنده" data-proof="fa">Live code</span><span class="tag" data-fa="چپ‌به‌راست + راست‌به‌چپ" data-proof="fa">LTR + RTL</span><span class="tag" data-fa="پروژهٔ شخصی · ۲۰۲۶" data-proof="fa">Self-initiated · 2026</span></div>
+    <h1 class="d2 split" data-fa="جنبش: <em>دوازده</em> حرکت کوچک" data-proof="fa">Jonbesh: <em>twelve</em> small moves</h1>
+    <p class="lead rv" data-proof="fa" data-fa="جنبش کتابخانهٔ ریزتعامل‌های رابط کاربری من است. هر کدام کد واقعی است که می‌توانید لمسش کنید، همراه با مشخصات زمان‌بندی که برنامه‌نویس لازم دارد. همه به انگلیسی و فارسی کار می‌کنند، چون راست‌به‌چپ فقط یک چیدمان آینه‌ای نیست." data-proof="fa">Jonbesh (جنبش, “movement”) is my library of UI micro-interactions. Each one is real code you can touch, with the timing spec a developer needs. Every one works in both English and Persian, because right-to-left is not just a mirrored layout.</p>
     <dl class="cs-meta rv">
-      <div><dt>Type</dt><dd>Personal library · Self-initiated · 2026</dd></div>
-      <div><dt>Built with</dt><dd>HTML, CSS, vanilla JS</dd></div>
-      <div><dt>Weight</dt><dd>0 dependencies</dd></div>
-      <div><dt>Accessibility</dt><dd>Keyboard, ARIA, reduced motion</dd></div>
+      <div><dt data-fa="نوع" data-proof="fa">Type</dt><dd data-fa="کتابخانهٔ شخصی · پروژهٔ شخصی · ۲۰۲۶" data-proof="fa">Personal library · Self-initiated · 2026</dd></div>
+      <div><dt data-fa="ساخته‌شده با" data-proof="fa">Built with</dt><dd data-fa="<bdi>HTML</bdi>، <bdi>CSS</bdi> و <bdi>JavaScript</bdi> خالص" data-proof="fa">HTML, CSS, vanilla JS</dd></div>
+      <div><dt data-fa="حجم" data-proof="fa">Weight</dt><dd data-fa="بدون هیچ وابستگی" data-proof="fa">0 dependencies</dd></div>
+      <div><dt data-fa="دسترس‌پذیری" data-proof="fa">Accessibility</dt><dd data-fa="صفحه‌کلید، <bdi>ARIA</bdi>، کاهش حرکت" data-proof="fa">Keyboard, ARIA, reduced motion</dd></div>
     </dl>
-    <p class="disclaimer rv"><b>Self-initiated.</b> Drafted with AI assistance under my art direction.</p>
+    <p class="disclaimer rv" data-fa="<b>پروژهٔ شخصی.</b><span>پیش‌نویس با کمک هوش مصنوعی و زیر هدایت هنری من ساخته شد.</span>"><b>Self-initiated.</b> Drafted with AI assistance under my art direction.</p>
   </section>
 
   <div class="wrap">
     <section class="ch" style="grid-template-columns:1fr;padding-top:60px">
       <div class="ch-body">
         <div class="lib-bar">
-          <span class="kicker">12 interactions</span>
-          <div class="seg" role="group" aria-label="Text direction"><button type="button" data-dir="ltr" aria-pressed="true">LTR · English</button><button type="button" data-dir="rtl" aria-pressed="false" data-proof="fa">RTL · فارسی</button></div>
-          <div class="seg" role="group" aria-label="Speed"><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="0.25" aria-pressed="false">¼× slow-mo</button></div>
+          <span class="kicker" data-fa="۱۲ ریزتعامل" data-proof="fa">12 interactions</span>
+          <div class="seg" role="group" aria-label="Text direction"><button type="button" data-dir="ltr" aria-pressed="true" data-fa="چپ‌به‌راست · انگلیسی" data-proof="fa">LTR · English</button><button type="button" data-dir="rtl" aria-pressed="false" data-proof="fa" data-fa="راست‌به‌چپ · فارسی" data-proof="fa">RTL · فارسی</button></div>
+          <div class="seg" role="group" aria-label="Speed"><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="0.25" aria-pressed="false" data-fa="حرکت آهسته ¼×" data-proof="fa">¼× slow-mo</button></div>
         </div>
 
         <div class="lib">
           <!-- 01 -->
           <article class="mi rv"><div class="mi-stage"><div class="demo-ui" dir="ltr"><button class="tg" role="switch" aria-checked="false" aria-label="Notifications" data-cursor="Tap"></button></div></div>
-            <div class="mi-body"><div class="mi-h"><h3>01 · Toggle</h3><span class="fa" data-proof="fa">کلید</span></div><p>The knob stretches while pressed, then springs across. Uses logical properties, so it slides the right way in RTL.</p>
+            <div class="mi-body"><div class="mi-h"><h3 data-fa="۰۱ · کلید" data-proof="fa">01 · Toggle</h3><span class="fa" data-proof="fa">کلید</span></div><p data-fa="دستگیره هنگام فشار کشیده می‌شود و بعد با جهش به آن سو می‌رود. از ویژگی‌های منطقی <bdi>CSS</bdi> استفاده می‌کند، پس در راست‌به‌چپ به سمت درست می‌لغزد." data-proof="fa">The knob stretches while pressed, then springs across. Uses logical properties, so it slides the right way in RTL.</p>
               <div class="spec-row"><span><b>450ms</b></span><span>cubic-bezier(.34, 1.56, .64, 1)</span><span>inset-inline-start</span></div></div></article>
           <!-- 02 -->
           <article class="mi rv" style="--d:.05s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><button class="like" aria-pressed="false" aria-label="Like" data-cursor="Tap"><span class="ring"></span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></button><div class="count" aria-live="polite"><span data-n>128</span></div></div></div>
-            <div class="mi-body"><div class="mi-h"><h3>02 · Like burst</h3><span class="fa" data-proof="fa">پسندیدن</span></div><p>Anticipation (shrink), overshoot (grow), then a ring and 8 particles. The counter rolls, it doesn’t jump.</p>
-              <div class="spec-row"><span><b>500ms</b></span><span>scale 1 → .7 → 1.25 → 1</span><span>8 particles · 45°</span></div></div></article>
+            <div class="mi-body"><div class="mi-h"><h3 data-fa="۰۲ · پسندیدن" data-proof="fa">02 · Like burst</h3><span class="fa" data-proof="fa">پسندیدن</span></div><p data-fa="پیش‌حرکت (جمع شدن)، فراتر رفتن (بزرگ شدن)، سپس یک حلقه و ۸ ذره. شمارنده می‌چرخد، نمی‌پرد." data-proof="fa">Anticipation (shrink), overshoot (grow), then a ring and 8 particles. The counter rolls, it doesn’t jump.</p>
+              <div class="spec-row"><span><b>500ms</b></span><span>scale 1 → .7 → 1.25 → 1</span><span data-fa="۸ ذره · <bdi>45°</bdi>" data-proof="fa">8 particles · 45°</span></div></div></article>
           <!-- 03 -->
           <article class="mi rv" style="--d:.1s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><button class="sub" data-cursor="Tap"><span class="lbl" data-en="Send message" data-fa="ارسال پیام" data-proof="fa">Send message</span><svg class="spin" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="none" stroke="#0d0d0c" stroke-width="3" stroke-dasharray="44 20" stroke-linecap="round"/></svg><svg class="chk" viewBox="0 0 28 28"><path d="M7 14.5l4.5 4.5L21 9.5" fill="none" stroke="#0d0d0c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-            <div class="mi-body"><div class="mi-h"><h3>03 · Submit states</h3><span class="fa" data-proof="fa">دکمهٔ ارسال</span></div><p>Idle → loading → success in one shape. The button never jumps, and the check is drawn, not faded in.</p>
+            <div class="mi-body"><div class="mi-h"><h3 data-fa="۰۳ · دکمهٔ ارسال" data-proof="fa">03 · Submit states</h3><span class="fa" data-proof="fa">دکمهٔ ارسال</span></div><p data-fa="آماده ← در حال بارگذاری ← موفق، همه در یک شکل. دکمه هیچ‌وقت جابه‌جا نمی‌شود و تیک کشیده می‌شود، نه این‌که محو ظاهر شود." data-proof="fa">Idle → loading → success in one shape. The button never jumps, and the check is drawn, not faded in.</p>
               <div class="spec-row"><span><b>450ms</b> morph</span><span><b>400ms</b> draw</span><span>aria-busy</span></div></div></article>
           <!-- 04 -->
           <article class="mi rv"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="ptr" data-cursor="Drag ↓"><svg class="ind" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" stroke-dasharray="63" stroke-dashoffset="63"/></svg><div class="lst"><i></i><i></i><i></i><i></i></div></div></div></div>
-            <div class="mi-body"><div class="mi-h"><h3>04 · Pull to refresh</h3><span class="fa" data-proof="fa">کشیدن برای تازه‌سازی</span></div><p>Drag the list down. Resistance grows as you pull (rubber-banding) and the ring fills to show when releasing will refresh.</p>
-              <div class="spec-row"><span>resistance <b>0.45</b></span><span>trigger <b>70px</b></span><span>pointer events</span></div></div></article>
+            <div class="mi-body"><div class="mi-h"><h3 data-fa="۰۴ · کشیدن برای تازه‌سازی" data-proof="fa">04 · Pull to refresh</h3><span class="fa" data-proof="fa">کشیدن برای تازه‌سازی</span></div><p data-fa="فهرست را پایین بکشید. هرچه بیشتر بکشید مقاومت بیشتر می‌شود (کش‌سانی) و حلقه پر می‌شود تا نشان دهد رها کردن کی تازه‌سازی می‌کند." data-proof="fa">Drag the list down. Resistance grows as you pull (rubber-banding) and the ring fills to show when releasing will refresh.</p>
+              <div class="spec-row"><span data-fa="مقاومت <b>0.45</b>" data-proof="fa">resistance <b>0.45</b></span><span>trigger <b>70px</b></span><span>pointer events</span></div></div></article>
           <!-- 05 -->
           <article class="mi rv" style="--d:.05s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="tabs" role="tablist" aria-label="Demo tabs"><span class="pill"></span>
               <button role="tab" aria-selected="true" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></button>
               <button role="tab" aria-selected="false" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
               <button role="tab" aria-selected="false" aria-label="Saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
               <button role="tab" aria-selected="false" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></div></div></div>
-            <div class="mi-body"><div class="mi-h"><h3>05 · Tab bar</h3><span class="fa" data-proof="fa">نوار زبانه</span></div><p>One pill travels between tabs instead of each tab fading. In RTL, the first tab is on the right and the pill starts there.</p>
+            <div class="mi-body"><div class="mi-h"><h3 data-fa="۰۵ · نوار زبانه" data-proof="fa">05 · Tab bar</h3><span class="fa" data-proof="fa">نوار زبانه</span></div><p data-fa="به جای محو شدن تک‌تک زبانه‌ها، یک قرص میان زبانه‌ها جابه‌جا می‌شود. در راست‌به‌چپ، زبانهٔ اول سمت راست است و قرص از همان‌جا شروع می‌کند." data-proof="fa">One pill travels between tabs instead of each tab fading. In RTL, the first tab is on the right and the pill starts there.</p>
               <div class="spec-row"><span><b>500ms</b></span><span>spring</span><span>role=tablist · arrow keys</span></div></div></article>
           <!-- 06 -->
           <article class="mi rv" style="--d:.1s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="segc" role="group" aria-label="Period"><span class="hl"></span><button aria-pressed="true" data-en="Day" data-fa="روز" data-proof="fa">Day</button><button aria-pressed="false" data-en="Week" data-fa="هفته" data-proof="fa">Week</button><button aria-pressed="false" data-en="Month" data-fa="ماه" data-proof="fa">Month</button><button aria-pressed="false" data-en="Year" data-fa="سال" data-proof="fa">Year</button></div></div></div>
-            <div class="mi-body"><div class="mi-h"><h3>06 · Segmented control</h3><span class="fa" data-proof="fa">انتخاب‌گر</span></div><p>The highlight measures the real width of each label, so it works with Persian words of different lengths.</p>
+            <div class="mi-body"><div class="mi-h"><h3 data-fa="۰۶ · انتخاب‌گر" data-proof="fa">06 · Segmented control</h3><span class="fa" data-proof="fa">انتخاب‌گر</span></div><p data-fa="پس‌زمینهٔ انتخاب، عرض واقعی هر برچسب را اندازه می‌گیرد، پس با کلمه‌های فارسی با طول‌های متفاوت هم درست کار می‌کند." data-proof="fa">The highlight measures the real width of each label, so it works with Persian words of different lengths.</p>
               <div class="spec-row"><span><b>450ms</b></span><span>expo-out</span><span>measures offsetLeft</span></div></div></article>
           <!-- 07 -->
           <article class="mi rv"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="sld" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-label="Volume" data-cursor="Drag"><div class="trk"><span class="fill"></span></div><span class="th"></span><span class="bub">40</span></div></div></div>
-            <div class="mi-body"><div class="mi-h"><h3>07 · Slider + bubble</h3><span class="fa" data-proof="fa">لغزنده</span></div><p>Drag or use arrow keys. In RTL the track fills from the right, the arrow keys flip and the numbers become Persian digits.</p>
+            <div class="mi-body"><div class="mi-h"><h3 data-fa="۰۷ · لغزنده" data-proof="fa">07 · Slider + bubble</h3><span class="fa" data-proof="fa">لغزنده</span></div><p data-fa="بکشید یا از کلیدهای جهت استفاده کنید. در راست‌به‌چپ، نوار از راست پر می‌شود، کلیدهای جهت برعکس می‌شوند و عددها فارسی می‌شوند." data-proof="fa">Drag or use arrow keys. In RTL the track fills from the right, the arrow keys flip and the numbers become Persian digits.</p>
               <div class="spec-row"><span>bubble <b>350ms</b></span><span>thumb ×1.25</span><span>role=slider</span></div></div></article>
           <!-- 08 -->
           <article class="mi rv" style="--d:.05s"><div class="mi-stage"><div class="demo-ui cks" dir="ltr">
               <label class="ck"><input type="checkbox"><span class="bx"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx" data-en="Sketch the storyboard" data-fa="کشیدن استوری‌بورد" data-proof="fa">Sketch the storyboard</span></label>
               <label class="ck"><input type="checkbox" checked><span class="bx"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx" data-en="Time it on twos" data-fa="زمان‌بندی روی دوها" data-proof="fa">Time it on twos</span></label>
               <label class="ck"><input type="checkbox"><span class="bx"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx" data-en="Export the loop" data-fa="خروجی گرفتن" data-proof="fa">Export the loop</span></label></div></div>
-            <div class="mi-body"><div class="mi-h"><h3>08 · Checklist</h3><span class="fa" data-proof="fa">فهرست کارها</span></div><p>The tick is drawn as a stroke and the strike-through grows in the reading direction: left-to-right, or right-to-left.</p>
+            <div class="mi-body"><div class="mi-h"><h3 data-fa="۰۸ · فهرست کارها" data-proof="fa">08 · Checklist</h3><span class="fa" data-proof="fa">فهرست کارها</span></div><p data-fa="تیک به‌صورت یک خط کشیده می‌شود و خط‌خوردگی در جهت خواندن رشد می‌کند: چپ‌به‌راست یا راست‌به‌چپ." data-proof="fa">The tick is drawn as a stroke and the strike-through grows in the reading direction: left-to-right, or right-to-left.</p>
               <div class="spec-row"><span><b>350ms</b> draw</span><span>stroke-dashoffset</span><span>native input</span></div></div></article>
           <!-- 09 -->
           <article class="mi rv" style="--d:.1s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="skc sk" data-cursor="Tap"><div class="ph" style="display:contents"><span class="av"></span><span class="ln"><i style="width:70%"></i><i style="width:45%"></i></span></div><div class="real"><span class="av">R</span><span class="ln"><b data-en="Rojin Tohidi" data-fa="روژین توحیدی">Rojin Tohidi</b><small data-en="posted a new loop" data-fa="یک حلقهٔ تازه گذاشت" data-proof="fa">posted a new loop</small></span></div></div></div></div>
-            <div class="mi-body"><div class="mi-h"><h3>09 · Skeleton → content</h3><span class="fa" data-proof="fa">اسکلت بارگذاری</span></div><p>The shimmer runs in the reading direction. Content arrives with a short stagger instead of a hard swap. Tap to reload.</p>
+            <div class="mi-body"><div class="mi-h"><h3 data-fa="۰۹ · اسکلت بارگذاری" data-proof="fa">09 · Skeleton → content</h3><span class="fa" data-proof="fa">اسکلت بارگذاری</span></div><p data-fa="درخشش در جهت خواندن حرکت می‌کند. محتوا با کمی فاصلهٔ زمانی از راه می‌رسد، نه با جایگزینی ناگهانی. برای بارگذاری دوباره بزنید." data-proof="fa">The shimmer runs in the reading direction. Content arrives with a short stagger instead of a hard swap. Tap to reload.</p>
               <div class="spec-row"><span>shimmer <b>1.3s</b></span><span>stagger <b>60ms</b></span><span>fade-up 6px</span></div></div></article>
           <!-- 10 -->
           <article class="mi rv"><div class="mi-stage"><div class="demo-ui" dir="ltr" style="position:absolute;inset:0"><button class="btn ghost" id="toastBtn" style="position:absolute;top:24px;left:50%;transform:translateX(-50%);padding:12px 18px" data-cursor="Tap"><span data-en="Save draft" data-fa="ذخیرهٔ پیش‌نویس" data-proof="fa">Save draft</span></button><div class="toasts" aria-live="polite"></div></div></div>
-            <div class="mi-body"><div class="mi-h"><h3>10 · Toast stack</h3><span class="fa" data-proof="fa">اعلان</span></div><p>Press it several times. New toasts push older ones back into a stack (scaled and dimmed), and each leaves after 3 seconds.</p>
-              <div class="spec-row"><span>in <b>500ms</b> spring</span><span>out <b>300ms</b></span><span>max 3 visible</span></div></div></article>
+            <div class="mi-body"><div class="mi-h"><h3 data-fa="۱۰ · اعلان" data-proof="fa">10 · Toast stack</h3><span class="fa" data-proof="fa">اعلان</span></div><p data-fa="چند بار بزنید. اعلان‌های تازه قبلی‌ها را به عقب و درون یک پشته می‌رانند (کوچک‌تر و کم‌رنگ‌تر) و هر کدام بعد از ۳ ثانیه می‌رود." data-proof="fa">Press it several times. New toasts push older ones back into a stack (scaled and dimmed), and each leaves after 3 seconds.</p>
+              <div class="spec-row"><span>in <b>500ms</b> spring</span><span>out <b>300ms</b></span><span data-fa="حداکثر ۳ اعلان" data-proof="fa">max 3 visible</span></div></div></article>
           <!-- 11 -->
           <article class="mi rv" style="--d:.05s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="otp" role="group" aria-label="One-time code"><input inputmode="numeric" maxlength="1" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"></div><p class="otp-h" data-en="Try 2024 (correct) or any other code" data-fa="۲۰۲۴ را امتحان کنید" data-proof="fa">Try 2024 (correct) or any other code</p></div></div>
-            <div class="mi-body"><div class="mi-h"><h3>11 · Code input</h3><span class="fa" data-proof="fa">کد تأیید</span></div><p>Focus jumps forward as you type and back on delete. A wrong code shakes, like a head saying no. Digits stay LTR even in Persian.</p>
-              <div class="spec-row"><span>shake <b>420ms</b></span><span>±9px · 4 beats</span><span>Persian digits accepted</span></div></div></article>
+            <div class="mi-body"><div class="mi-h"><h3 data-fa="۱۱ · کد تأیید" data-proof="fa">11 · Code input</h3><span class="fa" data-proof="fa">کد تأیید</span></div><p data-fa="با تایپ، تمرکز جلو می‌رود و با پاک کردن برمی‌گردد. کد اشتباه می‌لرزد، مثل سری که می‌گوید نه. ارقام حتی در فارسی چپ‌به‌راست می‌مانند." data-proof="fa">Focus jumps forward as you type and back on delete. A wrong code shakes, like a head saying no. Digits stay LTR even in Persian.</p>
+              <div class="spec-row"><span>shake <b>420ms</b></span><span>±9px · 4 beats</span><span data-fa="ارقام فارسی هم پذیرفته می‌شود" data-proof="fa">Persian digits accepted</span></div></div></article>
           <!-- 12 -->
           <article class="mi rv" style="--d:.1s"><div class="mi-stage"><div class="demo-ui" dir="ltr"><div class="cpy"><span>npm i jonbesh</span><button aria-label="Copy" data-cursor="Copy"><svg class="i1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><svg class="i2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span class="tip" data-en="Copied!" data-fa="کپی شد!" data-proof="fa">Copied!</span></div></div></div>
-            <div class="mi-body"><div class="mi-h"><h3>12 · Copy feedback</h3><span class="fa" data-proof="fa">کپی</span></div><p>The icon rotates into a check and a tooltip confirms. It reverts after 1.6 s, so the button is ready again. (The package name is a joke, for now.)</p>
-              <div class="spec-row"><span><b>350ms</b> swap</span><span>rotate ±45°</span><span>reverts 1.6s</span></div></div></article>
+            <div class="mi-body"><div class="mi-h"><h3 data-fa="۱۲ · کپی" data-proof="fa">12 · Copy feedback</h3><span class="fa" data-proof="fa">کپی</span></div><p data-fa="آیکون می‌چرخد و تیک می‌شود و یک راهنما تأیید می‌کند. بعد از ۱٫۶ ثانیه برمی‌گردد تا دکمه دوباره آماده باشد. (نام بسته فعلاً شوخی است.)" data-proof="fa">The icon rotates into a check and a tooltip confirms. It reverts after 1.6 s, so the button is ready again. (The package name is a joke, for now.)</p>
+              <div class="spec-row"><span><b>350ms</b> swap</span><span>rotate ±45°</span><span data-fa="بازگشت پس از ۱٫۶ ثانیه" data-proof="fa">reverts 1.6s</span></div></div></article>
         </div>
       </div>
     </section>
 
     <section class="ch">
-      <div class="ch-side"><span class="no">→</span><h2>The rules behind it</h2></div>
+      <div class="ch-side"><span class="no">→</span><h2 data-fa="قاعده‌های پشت آن" data-proof="fa">The rules behind it</h2></div>
       <div class="ch-body">
-        <p>Three rules I follow whenever I add motion to an interface.</p>
+        <p data-fa="سه قاعده‌ای که هر بار به رابطی حرکت اضافه می‌کنم، رعایت می‌کنم." data-proof="fa">Three rules I follow whenever I add motion to an interface.</p>
         <div class="why" style="margin-top:28px">
-          <div class="note rv"><span class="k">1 · Purpose</span><h4>Motion explains a change</h4><p>Every animation answers “what just happened?” If it doesn’t, it’s decoration and gets cut.</p></div>
-          <div class="note rv" style="--d:.06s"><span class="k">2 · Direction</span><h4>RTL is not a mirror</h4><p>Progress, sliders and shimmer follow the reading direction. Phone numbers, codes and media controls don’t flip.</p></div>
-          <div class="note rv" style="--d:.12s"><span class="k">3 · Respect</span><h4>Reduced motion is a mode</h4><p>With “reduce motion” on, every state change still happens, just without the travel. Nothing gets lost.</p></div>
+          <div class="note rv"><span class="k" data-fa="۱ · هدف" data-proof="fa">1 · Purpose</span><h4 data-fa="حرکت یک تغییر را توضیح می‌دهد" data-proof="fa">Motion explains a change</h4><p data-fa="هر انیمیشن به این پرسش پاسخ می‌دهد: «همین الان چه شد؟» اگر پاسخ ندهد، تزئین است و حذف می‌شود." data-proof="fa">Every animation answers “what just happened?” If it doesn’t, it’s decoration and gets cut.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k" data-fa="۲ · جهت" data-proof="fa">2 · Direction</span><h4 data-fa="راست‌به‌چپ آینه نیست" data-proof="fa">RTL is not a mirror</h4><p data-fa="پیشرفت، لغزنده و درخشش جهت خواندن را دنبال می‌کنند. شمارهٔ تلفن، کدها و کنترل‌های پخش برعکس نمی‌شوند." data-proof="fa">Progress, sliders and shimmer follow the reading direction. Phone numbers, codes and media controls don’t flip.</p></div>
+          <div class="note rv" style="--d:.12s"><span class="k" data-fa="۳ · احترام" data-proof="fa">3 · Respect</span><h4 data-fa="کاهش حرکت یک حالت است" data-proof="fa">Reduced motion is a mode</h4><p data-fa="وقتی «کاهش حرکت» روشن است، همهٔ تغییر حالت‌ها هنوز رخ می‌دهند، فقط بدون جابه‌جایی. چیزی از دست نمی‌رود." data-proof="fa">With “reduce motion” on, every state change still happens, just without the travel. Nothing gets lost.</p></div>
         </div>
       </div>
     </section>
   </div>
 
   <a class="next wrap" href="snapp-calm-ride.html" data-cursor="Next">
-    <span class="kicker">Next project</span>
-    <span class="d2" style="display:block">Snapp Calm Ride →</span>
+    <span class="kicker" data-fa="پروژهٔ بعدی" data-proof="fa">Next project</span>
+    <span class="d2" style="display:block" data-fa="سفر آرام اسنپ ←" data-proof="fa">Snapp Calm Ride →</span>
   </a>
-  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html">← All work</a></footer>
+  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html" data-fa="→ همهٔ کارها" data-proof="fa">← All work</a></footer>
 </main>
 
-<script src="../assets/v4/v4.js?v=202612120330" defer></script>
+<script src="../assets/v4/v4.js?v=202612120450" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -289,10 +291,12 @@ document.addEventListener("DOMContentLoaded", () => {
   function setDir(d) {
     dir = d;
     $$(".demo-ui").forEach((el) => el.setAttribute("dir", d));
-    $$("[data-en][data-fa]").forEach((el) => { el.textContent = d === "rtl" ? el.dataset.fa : el.dataset.en; });
+    $$(".lib [data-en][data-fa]").forEach((el) => { el.textContent = d === "rtl" ? el.dataset.fa : el.dataset.en; }); // demo labels only, not the page text
     document.dispatchEvent(new Event("jb:dir"));
   }
   $$("[data-dir]").forEach((b) => b.addEventListener("click", () => { $$("[data-dir]").forEach((x) => x.setAttribute("aria-pressed", x === b)); setDir(b.dataset.dir); }));
+  // on the Persian site the demos open in their right-to-left version
+  if (document.documentElement.lang === "fa") setTimeout(() => $("[data-dir=\"rtl\"]").click(), 0); // after every demo has set up
   $$("[data-speed]").forEach((b) => b.addEventListener("click", () => {
     $$("[data-speed]").forEach((x) => x.setAttribute("aria-pressed", x === b));
     const k = +b.dataset.speed;

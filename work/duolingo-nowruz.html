@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/v4/v4.css?v=202612120330">
+<link rel="stylesheet" href="../assets/v4/v4.css?v=202612120450">
 <style>
   :root { --n-g: #58cc02; --n-gd: #2f7a00; --n-sky: #1cb0f6; --n-sun: #ffc800; --n-red: #ff4b4b; --n-plum: #ce82ff; --n-ink: #1f2d16; }
 
@@ -150,53 +150,54 @@
   /* Persian runs get their direction from their own text, so digits and punctuation land on the right side */
   .sc .t, .sc5 .e b, .sc3 .wc b, .st .in, .fr .th, .pill b, .day .fa-w, .quiz button, .sl .w, .sl.cover b { unicode-bidi: plaintext; }
 </style>
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-fa="رفتن به محتوا" data-proof="fa">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <header class="hdr">
   <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home">
+    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home" data-fa-label="روژین توحیدی، صفحهٔ اصلی">
       <svg viewBox="0 0 1024 1024" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"><path d="M250 800 A50 50 0 0 1 205 712 A58 58 0 0 1 158 607 A64 64 0 0 1 138 482 A62 62 0 0 1 158 365 A82 82 0 0 1 268 248 A82 82 0 0 1 415 186 A55 55 0 0 1 515 150 A105 105 0 0 1 705 186 A64 64 0 0 1 800 268 A56 56 0 0 1 848 365 A62 62 0 0 1 870 482 A64 64 0 0 1 860 607 A60 60 0 0 1 805 712 A50 50 0 0 1 768 800"/><path d="M352 398 V520 C352 610 425 672 510 672 C595 672 665 610 665 520 V440"/><circle cx="430" cy="490" r="62"/><circle cx="585" cy="490" r="62"/><path d="M255 912 C262 810 330 740 432 715 M578 715 C690 738 760 806 766 912"/></svg>
       <span>Rojin Tohidi</span>
     </a>
-    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span>Work</span></a><a href="../index.html#lab"><span>Lab</span></a><a href="../index.html#about"><span>About</span></a><a href="../index.html#contact"><span>Contact</span></a></nav>
-    <button class="hdr-btn menu-btn" type="button" aria-expanded="false">Menu</button>
+    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span data-fa="کارها" data-proof="fa">Work</span></a><a href="../index.html#lab"><span data-fa="آزمایشگاه" data-proof="fa">Lab</span></a><a href="../index.html#about"><span data-fa="درباره" data-proof="fa">About</span></a><a href="../index.html#contact"><span data-fa="تماس" data-proof="fa">Contact</span></a></nav>
+    <button class="hdr-btn" type="button" data-lang-toggle>فا</button>
+    <button class="hdr-btn menu-btn" type="button" aria-expanded="false" data-fa="منو" data-proof="fa">Menu</button>
   </div>
 </header>
 
 <main id="main">
   <section class="cs-hero wrap">
-    <div class="tags"><span class="tag">Social campaign</span><span class="tag">Motion · Reels</span><span class="tag">Self-initiated · 2026</span><span class="tag concept">Unsolicited concept · not affiliated with Duolingo</span></div>
-    <h1 class="d2 split">Seven words before <em>Haft-Sin</em></h1>
-    <p class="lead rv" data-proof="fa">The Nowruz Haft-Sin is named after seven items whose names start with the letter س (sin). Families choose their seven from a longer list, which makes the table a ready-made vocabulary lesson. This concept turns the seven days before Nowruz into seven Persian words, one a day, for heritage learners and curious friends.</p>
+    <div class="tags"><span class="tag" data-fa="کمپین اجتماعی" data-proof="fa">Social campaign</span><span class="tag" data-fa="موشن · ریلز" data-proof="fa">Motion · Reels</span><span class="tag" data-fa="پروژهٔ شخصی · ۲۰۲۶" data-proof="fa">Self-initiated · 2026</span><span class="tag concept" data-fa="کانسپت سفارش‌نشده · بدون وابستگی به دولینگو" data-proof="fa">Unsolicited concept · not affiliated with Duolingo</span></div>
+    <h1 class="d2 split" data-fa="هفت واژه تا <em>هفت‌سین</em>" data-proof="fa">Seven words before <em>Haft-Sin</em></h1>
+    <p class="lead rv" data-proof="fa" data-fa="هفت‌سین نوروز به نام هفت چیزی است که نامشان با حرف «س» شروع می‌شود. هر خانواده هفت‌تای خودش را از فهرستی بلندتر انتخاب می‌کند، و همین سفره را به درس واژه‌ای آماده تبدیل می‌کند. این کانسپت هفت روز پیش از نوروز را به هفت واژهٔ فارسی تبدیل می‌کند، روزی یک واژه، برای فارسی‌آموزانِ ایرانی‌تبار و دوستان کنجکاوشان." data-proof="fa">The Nowruz Haft-Sin is named after seven items whose names start with the letter س (sin). Families choose their seven from a longer list, which makes the table a ready-made vocabulary lesson. This concept turns the seven days before Nowruz into seven Persian words, one a day, for heritage learners and curious friends.</p>
     <dl class="cs-meta rv">
-      <div><dt>Role</dt><dd>Concept, copy, art direction, motion</dd></div>
-      <div><dt>Channels</dt><dd>Instagram feed, Reels, Stories</dd></div>
-      <div><dt>Window</dt><dd>14 days · 14–27 March 2027</dd></div>
-      <div><dt>Deliverables</dt><dd>Key visual, carousel, 2 Reels, stickers, calendar</dd></div>
+      <div><dt data-fa="نقش" data-proof="fa">Role</dt><dd data-fa="کانسپت، متن، هدایت هنری، موشن" data-proof="fa">Concept, copy, art direction, motion</dd></div>
+      <div><dt data-fa="کانال‌ها" data-proof="fa">Channels</dt><dd data-fa="فید اینستاگرام، ریلز، استوری" data-proof="fa">Instagram feed, Reels, Stories</dd></div>
+      <div><dt data-fa="بازهٔ زمانی" data-proof="fa">Window</dt><dd data-fa="۱۴ روز · ۱۴ تا ۲۷ مارس ۲۰۲۷" data-proof="fa">14 days · 14–27 March 2027</dd></div>
+      <div><dt data-fa="خروجی‌ها" data-proof="fa">Deliverables</dt><dd data-fa="تصویر کلیدی، کاروسل، ۲ ریلز، استیکر، تقویم" data-proof="fa">Key visual, carousel, 2 Reels, stickers, calendar</dd></div>
     </dl>
-    <p class="disclaimer rv"><b>Concept.</b> I have no affiliation with Duolingo. No Duolingo logo, mascot or characters appear here; the goldfish is an original character. The key visual was generated with Nano Banana from my brief, and the type on it is live HTML.</p>
-    <p class="disclaimer rv" style="margin-top:12px"><b>Self-initiated.</b> Drafted with AI assistance under my art direction.</p>
+    <p class="disclaimer rv" data-fa="<b>کانسپت.</b><span>هیچ وابستگی‌ای به دولینگو ندارم. هیچ لوگو، نماد یا شخصیتی از دولینگو این‌جا نیامده؛ ماهی قرمز شخصیتی اصیل است. تصویر کلیدی با <bdi>Nano Banana</bdi> و بر اساس بریف من ساخته شده و نوشته‌های رویش <bdi>HTML</bdi> زنده است.</span>" data-proof="fa"><b>Concept.</b> I have no affiliation with Duolingo. No Duolingo logo, mascot or characters appear here; the goldfish is an original character. The key visual was generated with Nano Banana from my brief, and the type on it is live HTML.</p>
+    <p class="disclaimer rv" style="margin-top:12px" data-fa="<b>پروژهٔ شخصی.</b><span>پیش‌نویس با کمک هوش مصنوعی و زیر هدایت هنری من ساخته شد.</span>"><b>Self-initiated.</b> Drafted with AI assistance under my art direction.</p>
   </section>
 
   <div class="wrap">
     <section class="ch">
-      <div class="ch-side"><span class="no">01</span><h2>Insight</h2></div>
+      <div class="ch-side"><span class="no">01</span><h2 data-fa="بینش" data-proof="fa">Insight</h2></div>
       <div class="ch-body">
-        <p>Many people in the Iranian diaspora celebrate Nowruz but grew up speaking little Persian. The holiday is the one moment each year when the language feels close, and when their friends ask “what’s on the table?”</p>
+        <p data-fa="بسیاری از ایرانیان خارج از کشور نوروز را جشن می‌گیرند اما با فارسیِ اندک بزرگ شده‌اند. این جشن تنها لحظهٔ سال است که زبان نزدیک به نظر می‌رسد، و دوستانشان می‌پرسند «روی سفره چیه؟»" data-proof="fa">Many people in the Iranian diaspora celebrate Nowruz but grew up speaking little Persian. The holiday is the one moment each year when the language feels close, and when their friends ask “what’s on the table?”</p>
         <div class="grid3" style="margin-top:32px">
-          <div class="note rv"><span class="k">Audience</span><h4>Heritage learners</h4><p>Understand some Persian, can’t read the script, a little embarrassed about it.</p></div>
-          <div class="note rv" style="--d:.06s"><span class="k">Tension</span><h4>“I should know this”</h4><p>The table is set every year, but the names of the items are the parents’ job.</p></div>
-          <div class="note rv" style="--d:.12s"><span class="k">Idea</span><h4>The table is the syllabus</h4><p>Seven sin-words in seven days. By Nowruz you can name the whole table, out loud.</p></div>
+          <div class="note rv"><span class="k" data-fa="مخاطب" data-proof="fa">Audience</span><h4 data-fa="فارسی‌آموزان ایرانی‌تبار" data-proof="fa">Heritage learners</h4><p data-fa="کمی فارسی می‌فهمند، خط را نمی‌توانند بخوانند و کمی از این بابت خجالت می‌کشند." data-proof="fa">Understand some Persian, can’t read the script, a little embarrassed about it.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k" data-fa="تنش" data-proof="fa">Tension</span><h4 data-fa="«باید این را بلد باشم»" data-proof="fa">“I should know this”</h4><p data-fa="سفره هر سال چیده می‌شود، اما نام چیزهای رویش کار پدر و مادرهاست." data-proof="fa">The table is set every year, but the names of the items are the parents’ job.</p></div>
+          <div class="note rv" style="--d:.12s"><span class="k" data-fa="ایده" data-proof="fa">Idea</span><h4 data-fa="سفره همان سرفصل درس است" data-proof="fa">The table is the syllabus</h4><p data-fa="هفت واژهٔ «س»دار در هفت روز. تا نوروز می‌توانید نام همهٔ سفره را بلند بگویید." data-proof="fa">Seven sin-words in seven days. By Nowruz you can name the whole table, out loud.</p></div>
         </div>
       </div>
     </section>
 
     <section class="ch">
-      <div class="ch-side"><span class="no">02</span><h2>Key visual</h2></div>
+      <div class="ch-side"><span class="no">02</span><h2 data-fa="تصویر کلیدی" data-proof="fa">Key visual</h2></div>
       <div class="ch-body">
         <div class="kv-wrap">
           <div class="kv mask-img" id="kv" data-proof="fa">
@@ -207,21 +208,21 @@
             <span class="pill" style="left:74.5%;top:36.5%;width:20.5%;height:8.5%;--r:8deg"><b data-a="سنبل" data-proof="fa">سنبل</b><small data-b="sonbol · hyacinth">sonbol · hyacinth</small></span>
           </div>
           <div>
-            <h3 style="margin-top:0">One image, many languages</h3>
-            <p>The pills in the generated image are left blank on purpose. The words are set live on top, so one key visual can carry Persian with English, German or French, and every version stays sharp.</p>
+            <h3 style="margin-top:0" data-fa="یک تصویر، چند زبان" data-proof="fa">One image, many languages</h3>
+            <p data-fa="قرص‌های تصویر ساخته‌شده عمداً خالی مانده‌اند. کلمه‌ها به‌صورت زنده رویشان نوشته می‌شوند، پس یک تصویر کلیدی می‌تواند فارسی را همراه انگلیسی، آلمانی یا فرانسوی نشان دهد و همهٔ نسخه‌ها واضح بمانند." data-proof="fa">The pills in the generated image are left blank on purpose. The words are set live on top, so one key visual can carry Persian with English, German or French, and every version stays sharp.</p>
             <div class="seg" role="group" aria-label="Language of the key visual">
-              <button type="button" aria-pressed="true" data-kv="en">FA + EN</button><button type="button" aria-pressed="false" data-kv="de">FA + DE</button><button type="button" aria-pressed="false" data-kv="fr">FA + FR</button>
+              <button type="button" aria-pressed="true" data-kv="en" data-fa="فارسی + انگلیسی" data-proof="fa">FA + EN</button><button type="button" aria-pressed="false" data-kv="de" data-fa="فارسی + آلمانی" data-proof="fa">FA + DE</button><button type="button" aria-pressed="false" data-kv="fr" data-fa="فارسی + فرانسوی" data-proof="fa">FA + FR</button>
             </div>
-            <p class="panel-cap"><span>Generated with Nano Banana · type is HTML · Drafted with AI assistance under my art direction</span></p>
+            <p class="panel-cap"><span data-fa="ساخته‌شده با <bdi>Nano Banana</bdi> · نوشته‌ها <bdi>HTML</bdi> هستند · پیش‌نویس با کمک هوش مصنوعی و زیر هدایت هنری من" data-proof="fa">Generated with Nano Banana · type is HTML · Drafted with AI assistance under my art direction</span></p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="ch">
-      <div class="ch-side"><span class="no">03</span><h2>Carousel</h2></div>
+      <div class="ch-side"><span class="no">03</span><h2 data-fa="کاروسل" data-proof="fa">Carousel</h2></div>
       <div class="ch-body">
-        <p>Seven slides at 4:5. One word per slide, each with a transliteration, a meaning and a “say it” guide, and a quiz near the end, because a question earns saves and comments. Drag or use the arrows.</p>
+        <p data-fa="هفت اسلاید با نسبت ۴:۵. در هر اسلاید یک واژه، با آوانویسی، معنی و راهنمای تلفظ، و یک آزمونک نزدیک پایان، چون پرسش ذخیره و نظر می‌گیرد. بکشید یا از فلش‌ها استفاده کنید." data-proof="fa">Seven slides at 4:5. One word per slide, each with a transliteration, a meaning and a “say it” guide, and a quiz near the end, because a question earns saves and comments. Drag or use the arrows.</p>
         <div class="car-wrap rv" style="margin-top:28px">
           <div class="car" id="car" data-cursor="Drag" data-proof="fa">
             <div class="sl cover" style="background:var(--n-g)"><img src="../assets/v4/gen/nowruz-key-visual_v01.jpg" alt="" draggable="false"><span class="pill" style="left:9%;top:7.5%;width:26.5%;height:11%;--r:-9deg"><b data-proof="fa">سبزه</b></span><span class="pill" style="left:63%;top:6.5%;width:30%;height:13%;--r:10deg"><b data-proof="fa">سیب</b></span><span class="pill" style="left:6%;top:38.5%;width:24.5%;height:10%;--r:-8deg"><b data-proof="fa">سکه</b></span><span class="pill" style="left:74.5%;top:36.5%;width:20.5%;height:8.5%;--r:8deg"><b data-proof="fa">سنبل</b></span><div class="ov"><b data-proof="fa">هفت کلمه تا هفت‌سین</b><span>7 words before Haft-Sin · swipe →</span></div></div>
@@ -240,11 +241,11 @@
     </section>
 
     <section class="ch">
-      <div class="ch-side"><span class="no">04</span><h2>Reels</h2></div>
+      <div class="ch-side"><span class="no">04</span><h2 data-fa="ریلز" data-proof="fa">Reels</h2></div>
       <div class="ch-body">
-        <p>Two Reels: one built for rewatching, one built for sharing. Reel A is animated below as an animatic, the rough timing pass before final animation.</p>
+        <p data-fa="دو ریلز: یکی برای دوباره دیدن، یکی برای اشتراک‌گذاری. ریلز A این پایین به‌صورت انیماتیک متحرک شده، یعنی گذر زمان‌بندی خام پیش از انیمیشن نهایی." data-proof="fa">Two Reels: one built for rewatching, one built for sharing. Reel A is animated below as an animatic, the rough timing pass before final animation.</p>
 
-        <div class="sb-h"><h3>Reel A · “Can you say all seven?”</h3><span class="kicker">11 s · kinetic type · loops</span></div>
+        <div class="sb-h"><h3 data-fa="ریلز A · «می‌توانی هر هفت‌تا را بگویی؟»" data-proof="fa">Reel A · “Can you say all seven?”</h3><span class="kicker" data-fa="۱۱ ثانیه · تایپوگرافی متحرک · لوپ" data-proof="fa">11 s · kinetic type · loops</span></div>
         <div class="anim-wrap rv">
           <div>
             <div class="reel" id="reel" data-cursor="Play" data-proof="fa">
@@ -257,33 +258,33 @@
               <div class="sc sc4" data-d="1.8"><div><div class="q pop">Now you.<br>Say all seven.</div><div class="mic"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
               <div class="sc sc5" data-d="1.8"><div class="e"><b class="pop" data-proof="fa">نوروز مبارک</b><span>7-day Persian lesson pack</span><small>Concept · end card</small></div></div>
             </div>
-            <div class="anim-ctl"><button class="btn ghost" type="button" id="rplay" style="padding:10px 16px">❚❚ Pause</button><span class="tc" id="rtc">00:00 · f000</span></div>
+            <div class="anim-ctl"><button class="btn ghost" type="button" id="rplay" style="padding:10px 16px" data-fa="❚❚ توقف" data-proof="fa">❚❚ Pause</button><span class="tc" id="rtc">00:00 · f000</span></div>
           </div>
           <div class="shot-list" id="shots">
-            <div data-k="0"><span class="mono">01</span><span class="mono">0–2.2s</span><span><b>Hook.</b> Key visual, slow push in. “7 days to Nowruz” pops in on a spring.</span></div>
-            <div data-k="1"><span class="mono">02</span><span class="mono">2.2–3.8s</span><span><b>The rule.</b> A giant س lands. One line of English explains it.</span></div>
-            <div data-k="2"><span class="mono">03</span><span class="mono">3.8–7.4s</span><span><b>Seven cards.</b> One word every 12 frames, alternating tilt, so it’s fast enough to rewatch.</span></div>
-            <div data-k="3"><span class="mono">04</span><span class="mono">7.4–9.2s</span><span><b>The challenge.</b> Mic waveform asks viewers to stitch their attempt.</span></div>
-            <div data-k="4"><span class="mono">05</span><span class="mono">9.2–11s</span><span><b>End card.</b> Greeting and pack name. The loop restarts on the hook.</span></div>
+            <div data-k="0"><span class="mono">01</span><span class="mono">0–2.2s</span><span data-fa="<b>قلاب.</b> تصویر کلیدی، زوم آهسته به جلو. «۷ روز تا نوروز» با حرکتی فنری ظاهر می‌شود." data-proof="fa"><b>Hook.</b> Key visual, slow push in. “7 days to Nowruz” pops in on a spring.</span></div>
+            <div data-k="1"><span class="mono">02</span><span class="mono">2.2–3.8s</span><span data-fa="<b>قاعده.</b> یک «س» بزرگ فرود می‌آید. یک خط انگلیسی توضیحش می‌دهد." data-proof="fa"><b>The rule.</b> A giant س lands. One line of English explains it.</span></div>
+            <div data-k="2"><span class="mono">03</span><span class="mono">3.8–7.4s</span><span data-fa="<b>هفت کارت.</b> هر ۱۲ فریم یک واژه، با کج‌شدگی یک‌درمیان، آن‌قدر سریع که دوباره دیدنش بیارزد." data-proof="fa"><b>Seven cards.</b> One word every 12 frames, alternating tilt, so it’s fast enough to rewatch.</span></div>
+            <div data-k="3"><span class="mono">04</span><span class="mono">7.4–9.2s</span><span data-fa="<b>چالش.</b> موج صدای میکروفون از بیننده می‌خواهد تلاشش را استیچ کند." data-proof="fa"><b>The challenge.</b> Mic waveform asks viewers to stitch their attempt.</span></div>
+            <div data-k="4"><span class="mono">05</span><span class="mono">9.2–11s</span><span data-fa="<b>کارت پایانی.</b> تبریک و نام بسته. لوپ از قلاب دوباره شروع می‌شود." data-proof="fa"><b>End card.</b> Greeting and pack name. The loop restarts on the hook.</span></div>
           </div>
         </div>
 
-        <div class="sb-h"><h3>Reel B · “Grandma’s Haft-Sin quiz”</h3><span class="kicker">20 s · live action · storyboard</span></div>
+        <div class="sb-h"><h3 data-fa="ریلز B · «آزمونک هفت‌سین مادربزرگ»" data-proof="fa">Reel B · “Grandma’s Haft-Sin quiz”</h3><span class="kicker" data-fa="۲۰ ثانیه · فیلم زنده · استوری‌بورد" data-proof="fa">20 s · live action · storyboard</span></div>
         <div class="sb rv">
-          <div class="fr"><div class="th" data-t="01 · 2s">👵</div><p><b>POV, handheld</b>Grandma points at the table: “Ok, what’s this?”</p></div>
-          <div class="fr"><div class="th" data-t="02 · 3s" style="background:#ffd9d9" data-proof="fa">سیب</div><p><b>Close-up, apple</b>You: “Sib!” Word pops on screen. +1 counter.</p></div>
-          <div class="fr"><div class="th" data-t="03 · 4s" style="background:#e2f6d0" data-proof="fa">سبزه</div><p><b>Quick cuts</b>Sabzeh, sekkeh, sonbol. Counter climbs to 4.</p></div>
-          <div class="fr"><div class="th" data-t="04 · 3s" style="background:#e6dcff">?</div><p><b>The stumble</b>Long pause at sumac. Grandma raises an eyebrow. Freeze frame.</p></div>
-          <div class="fr"><div class="th" data-t="05 · 4s" style="background:#fff1c2" data-proof="fa">سماق</div><p><b>Recovery</b>“Somāq!” Confetti. Grandma hands over a crisp bill of eidi.</p></div>
-          <div class="fr"><div class="th" data-t="06 · 4s" style="background:#d6f0ff" data-proof="fa">۷/۷</div><p><b>End card</b>“Your turn, before Nowruz.” Stitch prompt.</p></div>
+          <div class="fr"><div class="th" data-t="01 · 2s">👵</div><p data-fa="<b>نمای اول‌شخص، دوربین روی دست</b>مادربزرگ به سفره اشاره می‌کند: «خب، این چیه؟»" data-proof="fa"><b>POV, handheld</b>Grandma points at the table: “Ok, what’s this?”</p></div>
+          <div class="fr"><div class="th" data-t="02 · 3s" style="background:#ffd9d9" data-proof="fa">سیب</div><p data-fa="<b>نمای نزدیک، سیب</b>شما: «سیب!» واژه روی صفحه می‌پرد. شمارنده +۱." data-proof="fa"><b>Close-up, apple</b>You: “Sib!” Word pops on screen. +1 counter.</p></div>
+          <div class="fr"><div class="th" data-t="03 · 4s" style="background:#e2f6d0" data-proof="fa">سبزه</div><p data-fa="<b>برش‌های سریع</b>سبزه، سکه، سنبل. شمارنده به ۴ می‌رسد." data-proof="fa"><b>Quick cuts</b>Sabzeh, sekkeh, sonbol. Counter climbs to 4.</p></div>
+          <div class="fr"><div class="th" data-t="04 · 3s" style="background:#e6dcff">?</div><p data-fa="<b>گیر کردن</b>مکثی طولانی روی سماق. مادربزرگ ابرو بالا می‌اندازد. فریز." data-proof="fa"><b>The stumble</b>Long pause at sumac. Grandma raises an eyebrow. Freeze frame.</p></div>
+          <div class="fr"><div class="th" data-t="05 · 4s" style="background:#fff1c2" data-proof="fa">سماق</div><p data-fa="<b>جبران</b>«سماق!» کاغذرنگی. مادربزرگ یک اسکناس نو عیدی می‌دهد." data-proof="fa"><b>Recovery</b>“Somāq!” Confetti. Grandma hands over a crisp bill of eidi.</p></div>
+          <div class="fr"><div class="th" data-t="06 · 4s" style="background:#d6f0ff" data-proof="fa">۷/۷</div><p data-fa="<b>کارت پایانی</b>«نوبت توست، پیش از نوروز.» دعوت به استیچ." data-proof="fa"><b>End card</b>“Your turn, before Nowruz.” Stitch prompt.</p></div>
         </div>
       </div>
     </section>
 
     <section class="ch">
-      <div class="ch-side"><span class="no">05</span><h2>Sticker set</h2></div>
+      <div class="ch-side"><span class="no">05</span><h2 data-fa="مجموعهٔ استیکر" data-proof="fa">Sticker set</h2></div>
       <div class="ch-body">
-        <p>Eight Instagram Story stickers with thick white die-cut borders so they read on any photo. Hover them.</p>
+        <p data-fa="هشت استیکر استوری اینستاگرام با حاشیهٔ سفید و ضخیم برش‌خورده تا روی هر عکسی خوانا باشند. نشانگر را رویشان ببرید." data-proof="fa">Eight Instagram Story stickers with thick white die-cut borders so they read on any photo. Hover them.</p>
         <div class="stk rv" style="margin-top:28px">
           <div class="st" style="--r:-6deg"><div class="in" style="background:var(--n-g)" data-proof="fa">سال نو<br>مبارک</div></div>
           <div class="st" style="--r:5deg;--h:8deg"><svg viewBox="0 0 120 120"><path class="o" d="M60 20 C85 20 102 40 102 62 C102 84 85 100 60 100 C42 100 30 92 24 82 L8 96 L10 60 L8 28 L24 42 C30 30 42 20 60 20Z" fill="#ff9600"/><circle cx="74" cy="52" r="9" fill="#fff"/><circle cx="76" cy="52" r="5" fill="#1f2d16"/><path d="M84 72 Q76 80 68 74" stroke="#1f2d16" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
@@ -298,55 +299,56 @@
     </section>
 
     <section class="ch">
-      <div class="ch-side"><span class="no">06</span><h2>14-day calendar</h2></div>
+      <div class="ch-side"><span class="no">06</span><h2 data-fa="تقویم ۱۴ روزه" data-proof="fa">14-day calendar</h2></div>
       <div class="ch-body">
-        <p>One word a day for the seven days before Nowruz (21 March 2027 in Iran), then a week of greetings and visiting phrases. Every day has one hero post and one Story.</p>
-        <div class="phase" style="margin-top:24px"><span style="--c:var(--sig)">Seven words</span><span style="--c:var(--n-g)">Nowruz</span><span style="--c:#666">Visiting week</span></div>
+        <p data-fa="روزی یک واژه برای هفت روز پیش از نوروز (۲۱ مارس ۲۰۲۷ در ایران)، سپس یک هفته تبریک و جمله‌های دیدوبازدید. هر روز یک پست اصلی و یک استوری دارد." data-proof="fa">One word a day for the seven days before Nowruz (21 March 2027 in Iran), then a week of greetings and visiting phrases. Every day has one hero post and one Story.</p>
+        <div class="phase" style="margin-top:24px"><span style="--c:var(--sig)" data-fa="هفت واژه" data-proof="fa">Seven words</span><span style="--c:var(--n-g)" data-fa="نوروز" data-proof="fa">Nowruz</span><span style="--c:#666" data-fa="هفتهٔ دیدوبازدید" data-proof="fa">Visiting week</span></div>
         <div class="cal rv" id="cal" data-proof="fa"></div>
       </div>
     </section>
 
     <section class="ch">
-      <div class="ch-side"><span class="no">07</span><h2>Tone of voice</h2></div>
+      <div class="ch-side"><span class="no">07</span><h2 data-fa="لحن" data-proof="fa">Tone of voice</h2></div>
       <div class="ch-body">
-        <p>Warm, a little cheeky, never guilt-tripping. The audience already feels bad about their Persian; the campaign should feel like an aunt who’s proud of you for trying.</p>
+        <p data-fa="گرم، کمی شیطون، هرگز سرزنش‌گر. مخاطب از فارسی‌اش همین حالا هم ناراحت است؛ کمپین باید حس خاله‌ای را بدهد که به تلاش تو افتخار می‌کند." data-proof="fa">Warm, a little cheeky, never guilt-tripping. The audience already feels bad about their Persian; the campaign should feel like an aunt who’s proud of you for trying.</p>
         <div class="tone" style="margin-top:28px">
-          <div class="col rv" style="border-color:rgba(88,204,2,.4)"><h4><i style="background:var(--n-g);color:#fff">✓</i>Do</h4><ul>
-            <li><q>Your khaleh will cry. Happy tears.</q><span>Family, affection, Persian words left untranslated where the context is clear.</span></li>
-            <li><q>Four down, three to go. Sumac is the tricky one.</q><span>Progress plus a small, honest warning.</span></li>
-            <li><q>Say it badly. Say it anyway.</q><span>Permission to be imperfect.</span></li></ul></div>
-          <div class="col rv" style="--d:.06s;border-color:rgba(224,72,43,.4)"><h4><i style="background:var(--ver);color:#fff">✕</i>Don’t</h4><ul>
-            <li><q>Still can’t speak your own language?</q><span>Shame is the reason they stopped. Never use it.</span></li>
-            <li><q>Persian New Year, Iranian Christmas!</q><span>Nowruz isn’t a version of anything else; it’s also celebrated well beyond Iran.</span></li>
-            <li><q>Don’t break your streak or else…</q><span>Holiday guilt jokes fall flat. Keep the streak a celebration.</span></li></ul></div>
+          <div class="col rv" style="border-color:rgba(88,204,2,.4)"><h4 data-fa="<i style=&quot;background:var(--n-g);color:#fff&quot;>✓</i>بگو" data-proof="fa"><i style="background:var(--n-g);color:#fff">✓</i>Do</h4><ul>
+            <li><q>Your khaleh will cry. Happy tears.</q><span data-fa="خانواده، محبت، و واژه‌های فارسیِ بی‌ترجمه وقتی بافت روشن است." data-proof="fa">Family, affection, Persian words left untranslated where the context is clear.</span></li>
+            <li><q>Four down, three to go. Sumac is the tricky one.</q><span data-fa="پیشرفت، به‌اضافهٔ یک هشدار کوچک و صادقانه." data-proof="fa">Progress plus a small, honest warning.</span></li>
+            <li><q>Say it badly. Say it anyway.</q><span data-fa="اجازهٔ کامل نبودن." data-proof="fa">Permission to be imperfect.</span></li></ul></div>
+          <div class="col rv" style="--d:.06s;border-color:rgba(224,72,43,.4)"><h4 data-fa="<i style=&quot;background:var(--ver);color:#fff&quot;>✕</i>نگو" data-proof="fa"><i style="background:var(--ver);color:#fff">✕</i>Don’t</h4><ul>
+            <li><q>Still can’t speak your own language?</q><span data-fa="شرمندگی دلیل کنار گذاشتن زبان بوده. هرگز از آن استفاده نکن." data-proof="fa">Shame is the reason they stopped. Never use it.</span></li>
+            <li><q>Persian New Year, Iranian Christmas!</q><span data-fa="نوروز نسخه‌ای از جشن دیگری نیست؛ فراتر از ایران هم جشن گرفته می‌شود." data-proof="fa">Nowruz isn’t a version of anything else; it’s also celebrated well beyond Iran.</span></li>
+            <li><q>Don’t break your streak or else…</q><span data-fa="شوخی‌های عذاب وجدانِ تعطیلات جواب نمی‌دهد. زنجیرهٔ روزها را جشن نگه دار." data-proof="fa">Holiday guilt jokes fall flat. Keep the streak a celebration.</span></li></ul></div>
         </div>
       </div>
     </section>
 
     <section class="ch">
-      <div class="ch-side"><span class="no">08</span><h2>How to judge it</h2></div>
+      <div class="ch-side"><span class="no">08</span><h2 data-fa="چطور بسنجیمش" data-proof="fa">How to judge it</h2></div>
       <div class="ch-body">
-        <p>Targets I would agree with the team before launch. These are not results; this campaign hasn’t run.</p>
+        <p data-fa="هدف‌هایی که پیش از انتشار با تیم توافق می‌کنم. این‌ها نتیجه نیستند؛ این کمپین اجرا نشده است." data-proof="fa">Targets I would agree with the team before launch. These are not results; this campaign hasn’t run.</p>
         <div class="grid3" style="margin-top:28px">
-          <div class="note rv"><span class="k">Attention</span><h4>Saves per reach</h4><p>The carousel should be saved, not just liked: it’s a reference for the table.</p></div>
-          <div class="note rv" style="--d:.06s"><span class="k">Participation</span><h4>Stitches of Reel A</h4><p>People saying the seven words on camera is the campaign working.</p></div>
-          <div class="note rv" style="--d:.12s"><span class="k">Action</span><h4>Lesson-pack starts</h4><p>Starts from the bio link between 14 and 20 March, and how many reach day 7.</p></div>
+          <div class="note rv"><span class="k" data-fa="توجه" data-proof="fa">Attention</span><h4 data-fa="ذخیره به ازای دسترسی" data-proof="fa">Saves per reach</h4><p data-fa="کاروسل باید ذخیره شود، نه فقط لایک: مرجعی برای چیدن سفره است." data-proof="fa">The carousel should be saved, not just liked: it’s a reference for the table.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k" data-fa="مشارکت" data-proof="fa">Participation</span><h4 data-fa="استیچ‌های ریلز A" data-proof="fa">Stitches of Reel A</h4><p data-fa="این‌که مردم هفت واژه را جلوی دوربین بگویند یعنی کمپین کار می‌کند." data-proof="fa">People saying the seven words on camera is the campaign working.</p></div>
+          <div class="note rv" style="--d:.12s"><span class="k" data-fa="اقدام" data-proof="fa">Action</span><h4 data-fa="شروع بستهٔ درس" data-proof="fa">Lesson-pack starts</h4><p data-fa="شروع‌ها از لینک بایو بین ۱۴ و ۲۰ مارس، و این‌که چند نفر به روز هفتم می‌رسند." data-proof="fa">Starts from the bio link between 14 and 20 March, and how many reach day 7.</p></div>
         </div>
       </div>
     </section>
   </div>
 
   <a class="next wrap" href="animationation.html" data-cursor="Next">
-    <span class="kicker">Next project</span>
-    <span class="d2" style="display:block">AnimatioNation →</span>
+    <span class="kicker" data-fa="پروژهٔ بعدی" data-proof="fa">Next project</span>
+    <span class="d2" style="display:block" data-fa="<bdi>AnimatioNation</bdi> ←" data-proof="fa">AnimatioNation →</span>
   </a>
-  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html">← All work</a></footer>
+  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html" data-fa="→ همهٔ کارها" data-proof="fa">← All work</a></footer>
 </main>
 
-<script src="../assets/v4/v4.js?v=202612120330" defer></script>
+<script src="../assets/v4/v4.js?v=202612120450" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const isFa = () => document.documentElement.lang === "fa";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* key visual languages */
@@ -393,13 +395,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const s = t / 1000; tc.textContent = `00:${String(Math.floor(s)).padStart(2, "0")} · f${String(Math.floor(s * 24)).padStart(3, "0")}`;
     raf = requestAnimationFrame(tick);
   }
-  const play = () => { paused = false; t0 = performance.now() - pAt; curS = -1; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); btn.textContent = "❚❚ Pause"; reel.dataset.cursor = "Pause"; };
-  const pause = () => { paused = true; pAt = (performance.now() - t0) % total; cancelAnimationFrame(raf); btn.textContent = "▶ Play"; reel.dataset.cursor = "Play"; };
+  const play = () => { paused = false; t0 = performance.now() - pAt; curS = -1; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); btn.textContent = isFa() ? "❚❚ توقف" : "❚❚ Pause"; reel.dataset.cursor = "Pause"; };
+  const pause = () => { paused = true; pAt = (performance.now() - t0) % total; cancelAnimationFrame(raf); btn.textContent = isFa() ? "▶ پخش" : "▶ Play"; reel.dataset.cursor = "Play"; };
   const toggle = () => (paused ? play() : pause());
   btn.addEventListener("click", toggle); reel.addEventListener("click", toggle);
   shots.forEach((s, k) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { pAt = durs.slice(0, k).reduce((a, b) => a + b, 0) + 1; play(); }); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !paused) play(); else if (!visible) { cancelAnimationFrame(raf); } }).observe(reel);
-  if (reduce) { paused = true; setScene(4); btn.textContent = "▶ Play"; }
+  if (reduce) { paused = true; setScene(4); btn.textContent = isFa() ? "▶ پخش" : "▶ Play"; }
+  document.addEventListener("rt:lang", () => { btn.textContent = paused ? (isFa() ? "▶ پخش" : "▶ Play") : (isFa() ? "❚❚ توقف" : "❚❚ Pause"); });
 
   /* calendar */
   const days = [
@@ -409,11 +412,18 @@ document.addEventListener("DOMContentLoaded", () => {
     ["خوش آمدید", "Welcoming guests", ["Carousel"]], ["چای؟", "Offering tea", ["Story"]], ["شیرینی", "Sweets vocabulary", ["Reel"]], ["۷/۷", "Recap + best stitches", ["Carousel", "Story"]],
   ];
   const cls = { Reel: "reel-t", "Reel A": "reel-t", "Reel B": "reel-t", Carousel: "car-t", Story: "sty-t" };
-  $("#cal").innerHTML = days.map(([w, t, f], i) => {
+  const faT = ["کلمهٔ ۱: <bdi>sabzeh</bdi>", "کلمهٔ ۲: <bdi>sib</bdi>", "کلمهٔ ۳: <bdi>sekkeh</bdi>", "کلمهٔ ۴: <bdi>sonbol</bdi>", "کلمهٔ ۵: <bdi>sir</bdi>", "کلمهٔ ۶: <bdi>somāq</bdi>", "کلمهٔ ۷: <bdi>serkeh</bdi>",
+    "نوروز: کل سفره", "جمله‌های دیدوبازدید", "عیدی خواستن", "خوشامدگویی به مهمان", "تعارف چای", "واژه‌های شیرینی", "مرور + بهترین استیچ‌ها"];
+  const faF = { Reel: "ریلز", "Reel A": "ریلز A", "Reel B": "ریلز B", Carousel: "کاروسل", Story: "استوری", Sticker: "استیکر", Live: "لایو" };
+  const faN = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const drawCal = () => { const fa = isFa(); $("#cal").innerHTML = days.map(([w, t, f], i) => {
     const d = 14 + i, ph = i < 7 ? "" : i === 7 ? " nz" : "";
     const col = i < 7 ? "" : i === 7 ? "" : "color:var(--paper-2)";
-    return `<div class="day${ph}"><div class="dt"><span>Mar ${d}</span><span>Day ${i + 1}</span></div><span class="fa-w" style="${col}">${w}</span><b>${t}</b><div class="fmt">${f.map((x) => `<span class="${cls[x] || ""}">${x}</span>`).join("")}</div></div>`;
-  }).join("");
+    const date = fa ? `${faN(d)} مارس` : `Mar ${d}`, day = fa ? `روز ${faN(i + 1)}` : `Day ${i + 1}`;
+    return `<div class="day${ph}"><div class="dt"><span>${date}</span><span>${day}</span></div><span class="fa-w" style="${col}">${w}</span><b>${fa ? faT[i] : t}</b><div class="fmt">${f.map((x) => `<span class="${cls[x] || ""}">${fa ? faF[x] : x}</span>`).join("")}</div></div>`;
+  }).join(""); };
+  drawCal();
+  document.addEventListener("rt:lang", drawCal);
 });
 </script>
 </body>

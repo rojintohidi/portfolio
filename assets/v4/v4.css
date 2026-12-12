@@ -22,7 +22,7 @@
   --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Instrument Serif", "Times New Roman", serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --mono: "JetBrains Mono", Vazirmatn, ui-monospace, "SF Mono", Menlo, monospace;
   --fa: "Vazirmatn", "Inter", system-ui, sans-serif;
 
   --wrap: 1440px;
@@ -370,6 +370,7 @@ html[dir="rtl"] .tl li { padding: 0 36px 34px 0; }
 .next .kicker { justify-content: center; }
 .next .d2 { margin-top: 20px; transition: color .4s, letter-spacing .6s var(--out); }
 .next:hover .d2 { color: var(--sig); letter-spacing: -.03em; }
+@media (max-width: 400px) { .next .d2 { font-size: 36px; overflow-wrap: anywhere; } }
 
 /* code-ish spec block */
 .spec { font: 400 13px/1.7 var(--mono); color: var(--paper-2); background: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; overflow-x: auto; white-space: pre; }

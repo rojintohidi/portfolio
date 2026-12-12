@@ -9,14 +9,14 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/v4/v4.css?v=202612120330">
-<link rel="stylesheet" href="../assets/v4/scenes.css?v=202612120330">
+<link rel="stylesheet" href="../assets/v4/v4.css?v=202612120450">
+<link rel="stylesheet" href="../assets/v4/scenes.css?v=202612120450">
 <style>
   :root { --k-coral: #ff6b5b; --k-sun: #ffc93c; --k-teal: #1ba39c; --k-navy: #22223b; --k-cream: #fff6e9; --k-sky: #dff3f1; }
 
   /* ---------- prototype (scoped .kt) ---------- */
   .proto { display: grid; grid-template-columns: minmax(0, 1fr) 340px minmax(0, 1fr); gap: 32px; align-items: center; }
-  @media (max-width: 1000px) { .proto { grid-template-columns: 1fr; } .proto-notes { display: none; } }
+  @media (max-width: 1199px) { .proto { grid-template-columns: 1fr; } .proto-notes { display: none; } }
   .proto .phone { width: 340px; }
   .proto-nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 22px; }
   .proto-nav button { padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line-2); font: 500 12px/1 var(--mono); color: var(--paper-2); }
@@ -137,75 +137,76 @@
   .mascot-sheet { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--gap); align-items: center; }
   @media (max-width: 860px) { .mascot-sheet { grid-template-columns: 1fr; } }
 </style>
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-fa="رفتن به محتوا" data-proof="fa">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <header class="hdr">
   <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home">
+    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home" data-fa-label="روژین توحیدی، صفحهٔ اصلی">
       <svg viewBox="0 0 1024 1024" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"><path d="M250 800 A50 50 0 0 1 205 712 A58 58 0 0 1 158 607 A64 64 0 0 1 138 482 A62 62 0 0 1 158 365 A82 82 0 0 1 268 248 A82 82 0 0 1 415 186 A55 55 0 0 1 515 150 A105 105 0 0 1 705 186 A64 64 0 0 1 800 268 A56 56 0 0 1 848 365 A62 62 0 0 1 870 482 A64 64 0 0 1 860 607 A60 60 0 0 1 805 712 A50 50 0 0 1 768 800"/><path d="M352 398 V520 C352 610 425 672 510 672 C595 672 665 610 665 520 V440"/><circle cx="430" cy="490" r="62"/><circle cx="585" cy="490" r="62"/><path d="M255 912 C262 810 330 740 432 715 M578 715 C690 738 760 806 766 912"/></svg>
       <span>Rojin Tohidi</span>
     </a>
-    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span>Work</span></a><a href="../index.html#lab"><span>Lab</span></a><a href="../index.html#about"><span>About</span></a><a href="../index.html#contact"><span>Contact</span></a></nav>
-    <button class="hdr-btn menu-btn" type="button" aria-expanded="false">Menu</button>
+    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span data-fa="کارها" data-proof="fa">Work</span></a><a href="../index.html#lab"><span data-fa="آزمایشگاه" data-proof="fa">Lab</span></a><a href="../index.html#about"><span data-fa="درباره" data-proof="fa">About</span></a><a href="../index.html#contact"><span data-fa="تماس" data-proof="fa">Contact</span></a></nav>
+    <button class="hdr-btn" type="button" data-lang-toggle>فا</button>
+    <button class="hdr-btn menu-btn" type="button" aria-expanded="false" data-fa="منو" data-proof="fa">Menu</button>
   </div>
 </header>
 
 <main id="main">
   <section class="cs-hero wrap">
-    <div class="tags"><span class="tag">Mobile app · UI/UX</span><span class="tag">Self-initiated · 2026</span><span class="tag concept">Invented brand</span><span class="tag">Persian · RTL</span></div>
-    <h1 class="d2 split">Stories kids can <em>hear</em> and follow</h1>
-    <p class="lead rv" data-proof="fa">Ketabak (کتابک, “little book”) is a concept for a Persian audiobook and read-along app for children aged 4 to 8. Narration highlights each word as it is read, so listening turns into early reading.</p>
+    <div class="tags"><span class="tag" data-fa="اپ موبایل · رابط و تجربهٔ کاربری" data-proof="fa">Mobile app · UI/UX</span><span class="tag" data-fa="پروژهٔ شخصی · ۲۰۲۶" data-proof="fa">Self-initiated · 2026</span><span class="tag concept" data-fa="برند خیالی" data-proof="fa">Invented brand</span><span class="tag" data-fa="فارسی · راست‌به‌چپ" data-proof="fa">Persian · RTL</span></div>
+    <h1 class="d2 split" data-fa="قصه‌هایی که بچه‌ها <em>می‌شنوند</em> و دنبال می‌کنند" data-proof="fa">Stories kids can <em>hear</em> and follow</h1>
+    <p class="lead rv" data-proof="fa" data-fa="کتابک کانسپت یک اپ کتاب صوتی و همخوانی فارسی برای کودکان ۴ تا ۸ ساله است. راوی هر کلمه را هنگام خواندن پررنگ می‌کند تا شنیدن به خواندنِ نخستین تبدیل شود." data-proof="fa">Ketabak (کتابک, “little book”) is a concept for a Persian audiobook and read-along app for children aged 4 to 8. Narration highlights each word as it is read, so listening turns into early reading.</p>
     <dl class="cs-meta rv">
-      <div><dt>Role</dt><dd>UX research plan, flows, UI, prototype</dd></div>
-      <div><dt>Platform</dt><dd>iOS &amp; Android, phone first</dd></div>
-      <div><dt>Built with</dt><dd>HTML, CSS, JavaScript, Nano Banana</dd></div>
-      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt data-fa="نقش" data-proof="fa">Role</dt><dd data-fa="برنامهٔ پژوهش تجربهٔ کاربری، جریان کاربر، رابط کاربری، نمونهٔ اولیه" data-proof="fa">UX research plan, flows, UI, prototype</dd></div>
+      <div><dt data-fa="پلتفرم" data-proof="fa">Platform</dt><dd data-fa="<bdi>iOS</bdi> و <bdi>Android</bdi>، اول برای گوشی" data-proof="fa">iOS &amp; Android, phone first</dd></div>
+      <div><dt data-fa="ساخته‌شده با" data-proof="fa">Built with</dt><dd>HTML, CSS, JavaScript, Nano Banana</dd></div>
+      <div><dt data-fa="سال" data-proof="fa">Year</dt><dd>2026</dd></div>
     </dl>
-    <p class="disclaimer rv"><b>Concept project.</b> Ketabak is an invented brand made for this portfolio. The personas are assumptions to validate, not research findings, and the prototype uses sample data.</p>
-    <p class="disclaimer rv" style="margin-top:12px"><b>Self-initiated.</b> Drafted with AI assistance under my art direction.</p>
+    <p class="disclaimer rv" data-fa="<b>پروژهٔ کانسپت.</b><span>کتابک برندی خیالی است که برای همین پورتفولیو ساخته شده. پرسوناها فرض‌هایی برای آزمودن‌اند، نه یافتهٔ پژوهش، و نمونهٔ اولیه از دادهٔ نمونه استفاده می‌کند.</span>" data-proof="fa"><b>Concept project.</b> Ketabak is an invented brand made for this portfolio. The personas are assumptions to validate, not research findings, and the prototype uses sample data.</p>
+    <p class="disclaimer rv" style="margin-top:12px" data-fa="<b>پروژهٔ شخصی.</b><span>پیش‌نویس با کمک هوش مصنوعی و زیر هدایت هنری من ساخته شد.</span>"><b>Self-initiated.</b> Drafted with AI assistance under my art direction.</p>
   </section>
 
   <div class="wrap">
     <!-- 01 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">01</span><h2>The problem</h2></div>
+      <div class="ch-side"><span class="no">01</span><h2 data-fa="مسئله" data-proof="fa">The problem</h2></div>
       <div class="ch-body">
-        <p>Most children’s audio in Persian lives in messaging channels and long YouTube videos: no structure, no read-along text and no way for parents to see what their child is listening to.</p>
+        <p data-fa="بیشتر محتوای صوتی فارسی برای کودکان در کانال‌های پیام‌رسان و ویدیوهای طولانی یوتیوب پراکنده است: بی‌ساختار، بدون متن همخوانی و بدون راهی برای این‌که والدین ببینند کودکشان چه می‌شنود." data-proof="fa">Most children’s audio in Persian lives in messaging channels and long YouTube videos: no structure, no read-along text and no way for parents to see what their child is listening to.</p>
         <div class="grid3" style="margin-top:32px">
-          <div class="note rv"><span class="k">Kids</span><h4>Can’t read the menus</h4><p>A 5-year-old can’t navigate by text. Every action needs an icon, a colour and a sound.</p></div>
-          <div class="note rv" style="--d:.06s"><span class="k">Parents</span><h4>Want calm, not a feed</h4><p>No autoplay rabbit holes, no ads, a clear end to each story and a sleep timer.</p></div>
-          <div class="note rv" style="--d:.12s"><span class="k">Opportunity</span><h4>Listening → reading</h4><p>Showing the words while they’re spoken connects the sound of Persian to its script.</p></div>
+          <div class="note rv"><span class="k" data-fa="کودکان" data-proof="fa">Kids</span><h4 data-fa="منوها را نمی‌توانند بخوانند" data-proof="fa">Can’t read the menus</h4><p data-fa="کودک پنج‌ساله با متن جست‌وجو نمی‌کند. هر کاری به یک آیکون، یک رنگ و یک صدا نیاز دارد." data-proof="fa">A 5-year-old can’t navigate by text. Every action needs an icon, a colour and a sound.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k" data-fa="والدین" data-proof="fa">Parents</span><h4 data-fa="آرامش می‌خواهند، نه فید" data-proof="fa">Want calm, not a feed</h4><p data-fa="بدون پخش خودکار بی‌پایان، بدون تبلیغ، با پایانی روشن برای هر قصه و زمان‌سنج خواب." data-proof="fa">No autoplay rabbit holes, no ads, a clear end to each story and a sleep timer.</p></div>
+          <div class="note rv" style="--d:.12s"><span class="k" data-fa="فرصت" data-proof="fa">Opportunity</span><h4 data-fa="شنیدن ← خواندن" data-proof="fa">Listening → reading</h4><p data-fa="نشان دادن کلمه‌ها هم‌زمان با گفتنشان، صدای فارسی را به خط آن پیوند می‌دهد." data-proof="fa">Showing the words while they’re spoken connects the sound of Persian to its script.</p></div>
         </div>
-        <h3>How might we…</h3>
+        <h3 data-fa="چطور می‌توانیم…" data-proof="fa">How might we…</h3>
         <ul>
-          <li>…let a child who can’t read yet choose and play a story alone?</li>
-          <li>…make finishing a story feel rewarding, without pushing endless screen time?</li>
-          <li>…keep the parent in control without making the app feel like a locked box?</li>
+          <li data-fa="…کاری کنیم کودکی که هنوز خواندن بلد نیست، خودش قصه را انتخاب و پخش کند؟" data-proof="fa">…let a child who can’t read yet choose and play a story alone?</li>
+          <li data-fa="…تمام کردن قصه را خوشایند کنیم، بی‌آن‌که زمان بی‌پایان جلوی صفحه را تشویق کنیم؟" data-proof="fa">…make finishing a story feel rewarding, without pushing endless screen time?</li>
+          <li data-fa="…کنترل را دست والدین نگه داریم، بی‌آن‌که اپ شبیه جعبه‌ای قفل‌شده شود؟" data-proof="fa">…keep the parent in control without making the app feel like a locked box?</li>
         </ul>
       </div>
     </section>
 
     <!-- 02 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">02</span><h2>Who it’s for</h2></div>
+      <div class="ch-side"><span class="no">02</span><h2 data-fa="برای چه کسی است" data-proof="fa">Who it’s for</h2></div>
       <div class="ch-body">
-        <p>Two proto-personas, written as assumptions. A real project would test them with five to eight families before any UI work.</p>
+        <p data-fa="دو پرسونای اولیه که به‌صورت فرض نوشته شده‌اند. در یک پروژهٔ واقعی، پیش از هر کار رابط کاربری، این فرض‌ها با پنج تا هشت خانواده آزموده می‌شوند." data-proof="fa">Two proto-personas, written as assumptions. A real project would test them with five to eight families before any UI work.</p>
         <div class="grid2" style="margin-top:32px">
-          <div class="note persona rv"><div class="av" style="background:var(--k-sun)" data-proof="fa">ن</div><div><span class="k">Child · 5</span><h4>Nila</h4><p>Knows a few letters. Loves animals and hearing the same story many times. Uses her mother’s phone after dinner.</p></div></div>
-          <div class="note persona rv" style="--d:.06s"><div class="av" style="background:#ffb3a7" data-proof="fa">م</div><div><span class="k">Parent · 34</span><h4>Maryam</h4><p>Works full time. Wants 20 calm minutes before bed and to know the content is age-appropriate.</p></div></div>
+          <div class="note persona rv"><div class="av" style="background:var(--k-sun)" data-proof="fa">ن</div><div><span class="k" data-fa="کودک · ۵ ساله" data-proof="fa">Child · 5</span><h4 data-fa="نیلا" data-proof="fa">Nila</h4><p data-fa="چند حرف را می‌شناسد. عاشق حیوان‌هاست و دوست دارد یک قصه را بارها بشنود. بعد از شام با گوشی مادرش کار می‌کند." data-proof="fa">Knows a few letters. Loves animals and hearing the same story many times. Uses her mother’s phone after dinner.</p></div></div>
+          <div class="note persona rv" style="--d:.06s"><div class="av" style="background:#ffb3a7" data-proof="fa">م</div><div><span class="k" data-fa="والد · ۳۴ ساله" data-proof="fa">Parent · 34</span><h4 data-fa="مریم" data-proof="fa">Maryam</h4><p data-fa="تمام‌وقت کار می‌کند. پیش از خواب ۲۰ دقیقهٔ آرام می‌خواهد و می‌خواهد مطمئن باشد محتوا مناسب سن کودک است." data-proof="fa">Works full time. Wants 20 calm minutes before bed and to know the content is age-appropriate.</p></div></div>
         </div>
       </div>
     </section>
 
     <!-- 03 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">03</span><h2>User flow</h2></div>
+      <div class="ch-side"><span class="no">03</span><h2 data-fa="جریان کاربر" data-proof="fa">User flow</h2></div>
       <div class="ch-body">
-        <p>Two paths share one app: a child path with no text-only steps, and a parent path behind a simple gate. The flow is drawn right-to-left, the way it reads in Persian.</p>
+        <p data-fa="دو مسیر در یک اپ: مسیر کودک بدون هیچ مرحلهٔ فقط‌متنی، و مسیر والدین پشت یک دروازهٔ ساده. جریان از راست به چپ کشیده شده، همان‌طور که در فارسی خوانده می‌شود." data-proof="fa">Two paths share one app: a child path with no text-only steps, and a parent path behind a simple gate. The flow is drawn right-to-left, the way it reads in Persian.</p>
         <div class="panel rv">
           <svg class="flow draw" viewBox="0 0 900 330" role="img" aria-label="User flow, right to left: open app, home shelf, book, player with read-along, finish and reward. A parent gate branches off home to a dashboard.">
             <g fill="none" stroke="#e9a93a" stroke-width="2"><path d="M790 90 H700"/><path d="M590 90 H500"/><path d="M390 90 H300"/><path d="M190 90 H120"/><path d="M645 120 V210 H560"/><path d="M450 240 H360"/></g>
@@ -228,26 +229,26 @@
 
     <!-- 04 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">04</span><h2>Wireframes</h2></div>
+      <div class="ch-side"><span class="no">04</span><h2 data-fa="وایرفریم‌ها" data-proof="fa">Wireframes</h2></div>
       <div class="ch-body">
-        <p>Grey boxes first. The key decision: the home screen is a shelf of big covers, not a list, because children pick books by the picture.</p>
+        <p data-fa="اول جعبه‌های خاکستری. تصمیم اصلی: صفحهٔ خانه قفسه‌ای از جلدهای بزرگ است، نه فهرست، چون کودکان کتاب را از روی تصویر انتخاب می‌کنند." data-proof="fa">Grey boxes first. The key decision: the home screen is a shelf of big covers, not a list, because children pick books by the picture.</p>
         <div class="wires" style="margin-top:32px">
-          <div class="rv"><div class="wf"><i class="t"></i><i class="t s"></i><i class="blk"></i><div class="g"><i></i><i></i><i></i><i></i></div><i class="nav"></i></div><p class="panel-cap"><span>Home · shelf</span><span>2-column covers</span></p></div>
-          <div class="rv" style="--d:.06s"><div class="wf"><i class="t s" style="align-self:flex-start;width:20%"></i><i style="height:46%;width:62%;align-self:center;background:#b9b3a7"></i><i class="t" style="align-self:center"></i><i style="height:48px;margin-top:auto;background:#a59f92"></i></div><p class="panel-cap"><span>Book</span><span>One giant button</span></p></div>
-          <div class="rv" style="--d:.12s"><div class="wf"><i style="height:34%;background:#b9b3a7"></i><i style="height:22%;background:#f4f2ed"></i><i style="height:8px"></i><i style="width:56px;height:56px;border-radius:50%;align-self:center;background:#a59f92"></i></div><p class="panel-cap"><span>Player</span><span>Words above controls</span></p></div>
+          <div class="rv"><div class="wf"><i class="t"></i><i class="t s"></i><i class="blk"></i><div class="g"><i></i><i></i><i></i><i></i></div><i class="nav"></i></div><p class="panel-cap"><span data-fa="خانه · قفسه" data-proof="fa">Home · shelf</span><span data-fa="جلدها در دو ستون" data-proof="fa">2-column covers</span></p></div>
+          <div class="rv" style="--d:.06s"><div class="wf"><i class="t s" style="align-self:flex-start;width:20%"></i><i style="height:46%;width:62%;align-self:center;background:#b9b3a7"></i><i class="t" style="align-self:center"></i><i style="height:48px;margin-top:auto;background:#a59f92"></i></div><p class="panel-cap"><span data-fa="کتاب" data-proof="fa">Book</span><span data-fa="یک دکمهٔ بزرگ" data-proof="fa">One giant button</span></p></div>
+          <div class="rv" style="--d:.12s"><div class="wf"><i style="height:34%;background:#b9b3a7"></i><i style="height:22%;background:#f4f2ed"></i><i style="height:8px"></i><i style="width:56px;height:56px;border-radius:50%;align-self:center;background:#a59f92"></i></div><p class="panel-cap"><span data-fa="پخش‌کننده" data-proof="fa">Player</span><span data-fa="کلمه‌ها بالای کنترل‌ها" data-proof="fa">Words above controls</span></p></div>
         </div>
       </div>
     </section>
 
     <!-- 05 -->
     <section class="ch" id="prototype">
-      <div class="ch-side"><span class="no">05</span><h2>Live prototype</h2></div>
+      <div class="ch-side"><span class="no">05</span><h2 data-fa="نمونهٔ اولیهٔ زنده" data-proof="fa">Live prototype</h2></div>
       <div class="ch-body">
-        <p data-proof="fa">Tap through it. Everything inside the phone is built in HTML, CSS and JavaScript, fully right-to-left. Try playing a story to the end, or opening the parent area (the answer is ۷).</p>
+        <p data-proof="fa" data-fa="رویش بزنید و بگردید. همه‌چیزِ داخل گوشی با <bdi>HTML</bdi>، <bdi>CSS</bdi> و <bdi>JavaScript</bdi> و کاملاً راست‌به‌چپ ساخته شده. قصه‌ای را تا آخر پخش کنید یا بخش والدین را باز کنید (جواب ۷ است)." data-proof="fa">Tap through it. Everything inside the phone is built in HTML, CSS and JavaScript, fully right-to-left. Try playing a story to the end, or opening the parent area (the answer is ۷).</p>
         <div class="proto" style="margin-top:40px">
           <div class="proto-notes">
-            <div class="note" data-for="home"><span class="k">Home</span><h4>Pick by picture</h4><p>Big covers, a “continue” card and a streak that counts days, not minutes.</p></div>
-            <div class="note" data-for="book"><span class="k">Book</span><h4>One obvious action</h4><p>A single 56-px button. Chapters show what’s done.</p></div>
+            <div class="note" data-for="home"><span class="k" data-fa="خانه" data-proof="fa">Home</span><h4 data-fa="انتخاب از روی تصویر" data-proof="fa">Pick by picture</h4><p data-fa="جلدهای بزرگ، کارت «ادامه بده» و زنجیره‌ای که روزها را می‌شمارد، نه دقیقه‌ها را." data-proof="fa">Big covers, a “continue” card and a streak that counts days, not minutes.</p></div>
+            <div class="note" data-for="book"><span class="k" data-fa="کتاب" data-proof="fa">Book</span><h4 data-fa="یک کار آشکار" data-proof="fa">One obvious action</h4><p data-fa="تنها یک دکمهٔ ۵۶ پیکسلی. فصل‌ها نشان می‌دهند چه چیزی تمام شده." data-proof="fa">A single 56-px button. Chapters show what’s done.</p></div>
           </div>
           <div>
             <div class="phone" data-cursor="Tap"><div class="scr"><div class="kt" id="kt" data-proof="fa">
@@ -310,7 +311,7 @@
                   <div class="chart" id="chart"></div></div>
                 <div class="pd-card row"><div><b style="font:800 14px var(--fa)" data-proof="fa">سقف روزانه ۲۰ دقیقه</b><br><small style="color:#9a9ab0;font-size:11px" data-proof="fa">بعدش کتابک شب‌به‌خیر می‌گوید</small></div><button class="tg" role="switch" aria-checked="true" aria-label="سقف روزانه"></button></div>
                 <div class="pd-card row"><div><b style="font:800 14px var(--fa)" data-proof="fa">پخش خودکار قصهٔ بعدی</b><br><small style="color:#9a9ab0;font-size:11px" data-proof="fa">پیشنهاد ما: خاموش</small></div><button class="tg" role="switch" aria-checked="false" aria-label="پخش خودکار"></button></div>
-                <p class="proto-tag">Prototype · sample data only</p>
+                <p class="proto-tag" data-fa="نمونهٔ اولیه · فقط دادهٔ نمونه" data-proof="fa">Prototype · sample data only</p>
               </section>
 
               <nav class="tabs" aria-label="منوی اصلی">
@@ -324,12 +325,12 @@
               <div class="confetti" id="confetti"></div>
             </div></div></div>
             <div class="proto-nav" role="group" aria-label="Jump to screen">
-              <button data-jump="home" aria-current="true">Home</button><button data-jump="book">Book</button><button data-jump="player">Player</button><button data-jump="gate">Parent gate</button><button data-jump="parent">Dashboard</button>
+              <button data-jump="home" aria-current="true" data-fa="خانه" data-proof="fa">Home</button><button data-jump="book" data-fa="کتاب" data-proof="fa">Book</button><button data-jump="player" data-fa="پخش‌کننده" data-proof="fa">Player</button><button data-jump="gate" data-fa="دروازهٔ والدین" data-proof="fa">Parent gate</button><button data-jump="parent" data-fa="داشبورد" data-proof="fa">Dashboard</button>
             </div>
           </div>
           <div class="proto-notes">
-            <div class="note" data-for="player"><span class="k">Player</span><h4>Words light up</h4><p>Each word is highlighted as it’s read. Ketabak “talks” while the narration plays.</p></div>
-            <div class="note" data-for="gate parent"><span class="k">Parents</span><h4>A gate, not a wall</h4><p>A sum a 5-year-old can’t do yet. Inside: a daily cap and autoplay off by default.</p></div>
+            <div class="note" data-for="player"><span class="k" data-fa="پخش‌کننده" data-proof="fa">Player</span><h4 data-fa="کلمه‌ها روشن می‌شوند" data-proof="fa">Words light up</h4><p data-fa="هر کلمه هنگام خوانده شدن پررنگ می‌شود. کتابک هم‌زمان با روایت «حرف می‌زند»." data-proof="fa">Each word is highlighted as it’s read. Ketabak “talks” while the narration plays.</p></div>
+            <div class="note" data-for="gate parent"><span class="k" data-fa="والدین" data-proof="fa">Parents</span><h4 data-fa="دروازه، نه دیوار" data-proof="fa">A gate, not a wall</h4><p data-fa="جمعی که کودک پنج‌ساله هنوز از پسش برنمی‌آید. داخلش: سقف زمان روزانه و پخش خودکاری که به‌طور پیش‌فرض خاموش است." data-proof="fa">A sum a 5-year-old can’t do yet. Inside: a daily cap and autoplay off by default.</p></div>
           </div>
         </div>
       </div>
@@ -337,14 +338,14 @@
 
     <!-- 06 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">06</span><h2>Design system</h2></div>
+      <div class="ch-side"><span class="no">06</span><h2 data-fa="سیستم طراحی" data-proof="fa">Design system</h2></div>
       <div class="ch-body">
-        <p>Warm, high-contrast colours, chunky “pressable” buttons with a bottom shadow that collapses on tap, and one rounded family: Vazirmatn from 500 to 900.</p>
+        <p data-fa="رنگ‌های گرم و پرکنتراست، دکمه‌های تپل و «فشردنی» با سایه‌ای در پایین که با لمس جمع می‌شود، و یک خانوادهٔ قلم گرد: <bdi>Vazirmatn</bdi> از وزن ۵۰۰ تا ۹۰۰." data-proof="fa">Warm, high-contrast colours, chunky “pressable” buttons with a bottom shadow that collapses on tap, and one rounded family: Vazirmatn from 500 to 900.</p>
         <div class="grid4" style="margin-top:32px">
-          <div class="sw rv"><div class="c" style="background:var(--k-coral);color:#fff">Coral</div><div class="m">#FF6B5B · primary</div></div>
-          <div class="sw rv" style="--d:.05s"><div class="c" style="background:var(--k-sun);color:var(--k-navy)">Sun</div><div class="m">#FFC93C · play, highlight</div></div>
-          <div class="sw rv" style="--d:.1s"><div class="c" style="background:var(--k-teal);color:#fff">Teal</div><div class="m">#1BA39C · progress</div></div>
-          <div class="sw rv" style="--d:.15s"><div class="c" style="background:var(--k-navy);color:#fff">Navy</div><div class="m">#22223B · text 14.4:1 on cream</div></div>
+          <div class="sw rv"><div class="c" style="background:var(--k-coral);color:#fff" data-fa="مرجانی" data-proof="fa">Coral</div><div class="m" data-fa="<bdi>#FF6B5B</bdi> · رنگ اصلی" data-proof="fa">#FF6B5B · primary</div></div>
+          <div class="sw rv" style="--d:.05s"><div class="c" style="background:var(--k-sun);color:var(--k-navy)" data-fa="آفتابی" data-proof="fa">Sun</div><div class="m" data-fa="<bdi>#FFC93C</bdi> · پخش، پررنگ‌سازی" data-proof="fa">#FFC93C · play, highlight</div></div>
+          <div class="sw rv" style="--d:.1s"><div class="c" style="background:var(--k-teal);color:#fff" data-fa="فیروزه‌ای" data-proof="fa">Teal</div><div class="m" data-fa="<bdi>#1BA39C</bdi> · پیشرفت" data-proof="fa">#1BA39C · progress</div></div>
+          <div class="sw rv" style="--d:.15s"><div class="c" style="background:var(--k-navy);color:#fff" data-fa="سرمه‌ای" data-proof="fa">Navy</div><div class="m" data-fa="<bdi>#22223B</bdi> · متن، کنتراست ۱۴٫۴ به ۱ روی کرم" data-proof="fa">#22223B · text 14.4:1 on cream</div></div>
         </div>
         <div class="panel light rv">
           <div class="ds-btns">
@@ -354,12 +355,12 @@
             <span class="b" style="background:#fff0ee;color:var(--k-coral)" data-proof="fa">خانه</span>
           </div>
           <table class="tok" style="margin-top:24px;color:var(--ink)">
-            <thead><tr><th>Token</th><th>Value</th><th>Why</th></tr></thead>
+            <thead><tr><th data-fa="توکن" data-proof="fa">Token</th><th data-fa="مقدار" data-proof="fa">Value</th><th data-fa="چرا" data-proof="fa">Why</th></tr></thead>
             <tbody>
-              <tr><td><code>tap.min</code></td><td>56 × 56 px</td><td>Small fingers; above the 44 px guideline</td></tr>
-              <tr><td><code>radius.card</code></td><td>16–20 px</td><td>Soft, toy-like; matches the mascot</td></tr>
-              <tr><td><code>press.depth</code></td><td>5 px → 1 px</td><td>The button visibly “goes in”, no text needed</td></tr>
-              <tr><td><code>type.read</code></td><td>Vazirmatn 800 · 19/36</td><td>Generous line height for diacritics and highlight</td></tr>
+              <tr><td><code>tap.min</code></td><td>56 × 56 px</td><td data-fa="انگشتان کوچک؛ بیشتر از راهنمای ۴۴ پیکسلی" data-proof="fa">Small fingers; above the 44 px guideline</td></tr>
+              <tr><td><code>radius.card</code></td><td>16–20 px</td><td data-fa="نرم و اسباب‌بازی‌مانند؛ هماهنگ با نماد" data-proof="fa">Soft, toy-like; matches the mascot</td></tr>
+              <tr><td><code>press.depth</code></td><td>5 px → 1 px</td><td data-fa="دکمه آشکارا «فرو می‌رود»، بی‌نیاز از متن" data-proof="fa">The button visibly “goes in”, no text needed</td></tr>
+              <tr><td><code>type.read</code></td><td>Vazirmatn 800 · 19/36</td><td data-fa="فاصلهٔ سطر سخاوتمندانه برای اعراب و پررنگ‌سازی" data-proof="fa">Generous line height for diacritics and highlight</td></tr>
             </tbody>
           </table>
         </div>
@@ -368,44 +369,44 @@
 
     <!-- 07 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">07</span><h2>Meet Ketabak</h2></div>
+      <div class="ch-side"><span class="no">07</span><h2 data-fa="با کتابک آشنا شوید" data-proof="fa">Meet Ketabak</h2></div>
       <div class="ch-body">
-        <p>The mascot is a little owl whose body is an open book: the pages are its wings and the bookmark is its tail. It waves on the home screen, reads in the player and celebrates at the end of each story.</p>
+        <p data-fa="نماد اپ جغد کوچکی است که بدنش یک کتاب باز است: صفحه‌ها بال‌هایش‌اند و نشانک دمش. در صفحهٔ خانه دست تکان می‌دهد، در پخش‌کننده کتاب می‌خواند و در پایان هر قصه جشن می‌گیرد." data-proof="fa">The mascot is a little owl whose body is an open book: the pages are its wings and the bookmark is its tail. It waves on the home screen, reads in the player and celebrates at the end of each story.</p>
         <div class="mascot-sheet" style="margin-top:32px">
           <figure class="cs-cover mask-img" style="margin:0;background:#fff6e9"><img src="../assets/v4/gen/ketabak-mascot-sheet_v01.jpg" alt="Three poses of Ketabak, a coral owlet holding an open book: waving, reading aloud with music notes, and celebrating under a star." style="width:100%;display:block"></figure>
           <div class="grid2" style="grid-template-columns:1fr">
-            <div class="note rv"><span class="k">Pose 1 · Home</span><h4>Waving</h4><p>Greets the child by name. Never says anything that needs reading.</p></div>
-            <div class="note rv"><span class="k">Pose 2 · Player</span><h4>Reading aloud</h4><p>Bobs gently while narration plays and freezes on pause, so the state is visible.</p></div>
-            <div class="note rv"><span class="k">Pose 3 · Reward</span><h4>Celebrating</h4><p>Only at the end of a story, so finishing feels good, not scrolling.</p></div>
+            <div class="note rv"><span class="k" data-fa="حالت ۱ · خانه" data-proof="fa">Pose 1 · Home</span><h4 data-fa="دست تکان دادن" data-proof="fa">Waving</h4><p data-fa="کودک را به اسم صدا می‌زند. هیچ‌وقت چیزی نمی‌گوید که خواندن بخواهد." data-proof="fa">Greets the child by name. Never says anything that needs reading.</p></div>
+            <div class="note rv"><span class="k" data-fa="حالت ۲ · پخش‌کننده" data-proof="fa">Pose 2 · Player</span><h4 data-fa="بلندخوانی" data-proof="fa">Reading aloud</h4><p data-fa="هنگام روایت آرام تکان می‌خورد و با توقف بی‌حرکت می‌شود تا وضعیت دیده شود." data-proof="fa">Bobs gently while narration plays and freezes on pause, so the state is visible.</p></div>
+            <div class="note rv"><span class="k" data-fa="حالت ۳ · جایزه" data-proof="fa">Pose 3 · Reward</span><h4 data-fa="جشن گرفتن" data-proof="fa">Celebrating</h4><p data-fa="فقط در پایان قصه، تا تمام کردن خوشایند باشد، نه اسکرول کردن." data-proof="fa">Only at the end of a story, so finishing feels good, not scrolling.</p></div>
           </div>
         </div>
-        <p class="panel-cap"><span>Character sheet generated with Nano Banana · Drafted with AI assistance under my art direction</span><span>Next: redraw as vector for animation</span></p>
+        <p class="panel-cap"><span data-fa="برگهٔ شخصیت ساخته‌شده با <bdi>Nano Banana</bdi> · پیش‌نویس با کمک هوش مصنوعی و زیر هدایت هنری من" data-proof="fa">Character sheet generated with Nano Banana · Drafted with AI assistance under my art direction</span><span data-fa="گام بعد: بازطراحی برداری برای انیمیشن" data-proof="fa">Next: redraw as vector for animation</span></p>
       </div>
     </section>
 
     <!-- 08 -->
     <section class="ch">
-      <div class="ch-side"><span class="no">08</span><h2>What I’d test next</h2></div>
+      <div class="ch-side"><span class="no">08</span><h2 data-fa="آنچه بعد می‌آزمایم" data-proof="fa">What I’d test next</h2></div>
       <div class="ch-body">
-        <p>This is where the concept stops and research would begin. A first round of moderated tests with five children and their parents would check:</p>
+        <p data-fa="این‌جا کانسپت تمام می‌شود و پژوهش باید شروع شود. دور اول آزمون‌های هدایت‌شده با پنج کودک و والدینشان این‌ها را بررسی می‌کند:" data-proof="fa">This is where the concept stops and research would begin. A first round of moderated tests with five children and their parents would check:</p>
         <div class="grid2" style="margin-top:28px">
-          <div class="note rv"><span class="k">Task</span><h4>“Find the story with the crow.”</h4><p>Can a pre-reader pick a book by cover alone? Measure success without help.</p></div>
-          <div class="note rv" style="--d:.06s"><span class="k">Task</span><h4>“Make it stop.”</h4><p>Is pause obvious? Does the mascot freezing help, or confuse?</p></div>
-          <div class="note rv"><span class="k">Parent</span><h4>Does the gate annoy?</h4><p>Time to unlock and whether parents would rather use a long-press or Face ID.</p></div>
-          <div class="note rv" style="--d:.06s"><span class="k">Risk</span><h4>Streaks and pressure</h4><p>Does a streak motivate, or cause tears when it breaks? Consider “stars collected” instead.</p></div>
+          <div class="note rv"><span class="k" data-fa="تکلیف" data-proof="fa">Task</span><h4 data-fa="«قصهٔ کلاغ را پیدا کن.»" data-proof="fa">“Find the story with the crow.”</h4><p data-fa="آیا کودکی که هنوز نمی‌خواند، فقط از روی جلد کتاب را انتخاب می‌کند؟ موفقیت بدون کمک سنجیده می‌شود." data-proof="fa">Can a pre-reader pick a book by cover alone? Measure success without help.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k" data-fa="تکلیف" data-proof="fa">Task</span><h4 data-fa="«نگهش دار.»" data-proof="fa">“Make it stop.”</h4><p data-fa="آیا دکمهٔ توقف آشکار است؟ بی‌حرکت شدن نماد کمک می‌کند یا گیج می‌کند؟" data-proof="fa">Is pause obvious? Does the mascot freezing help, or confuse?</p></div>
+          <div class="note rv"><span class="k" data-fa="والدین" data-proof="fa">Parent</span><h4 data-fa="آیا دروازه آزاردهنده است؟" data-proof="fa">Does the gate annoy?</h4><p data-fa="زمان باز کردن، و این‌که والدین فشار طولانی یا <bdi>Face ID</bdi> را ترجیح می‌دهند یا نه." data-proof="fa">Time to unlock and whether parents would rather use a long-press or Face ID.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k" data-fa="ریسک" data-proof="fa">Risk</span><h4 data-fa="زنجیره و فشار" data-proof="fa">Streaks and pressure</h4><p data-fa="آیا زنجیرهٔ روزها انگیزه می‌دهد یا وقتی می‌شکند اشک درمی‌آورد؟ شاید «ستاره‌های جمع‌شده» بهتر باشد." data-proof="fa">Does a streak motivate, or cause tears when it breaks? Consider “stars collected” instead.</p></div>
         </div>
       </div>
     </section>
   </div>
 
   <a class="next wrap" href="jonbesh.html" data-cursor="Next">
-    <span class="kicker">Next project</span>
-    <span class="d2" style="display:block">Jonbesh →</span>
+    <span class="kicker" data-fa="پروژهٔ بعدی" data-proof="fa">Next project</span>
+    <span class="d2" style="display:block" data-fa="جنبش ←" data-proof="fa">Jonbesh →</span>
   </a>
-  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html">← All work</a></footer>
+  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html" data-fa="→ همهٔ کارها" data-proof="fa">← All work</a></footer>
 </main>
 
-<script src="../assets/v4/v4.js?v=202612120330" defer></script>
+<script src="../assets/v4/v4.js?v=202612120450" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const kt = document.getElementById("kt");

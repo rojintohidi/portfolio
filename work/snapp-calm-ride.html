@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/v4/v4.css?v=202612120330">
+<link rel="stylesheet" href="../assets/v4/v4.css?v=202612120450">
 <style>
   :root { --c-g: #00c46a; --c-gd: #0b3d2a; --c-ink: #10231a; --c-bg: #f4f7f5; --c-mute: #5d6f66; }
   .sev { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font: 600 12px/1 var(--mono); color: var(--ink); }
@@ -30,7 +30,7 @@
 
   /* ---------- prototype (scoped .cr) ---------- */
   .proto { display: grid; grid-template-columns: minmax(0,1fr) 340px minmax(0,1fr); gap: 32px; align-items: center; }
-  @media (max-width: 1000px) { .proto { grid-template-columns: 1fr; } .proto .side { display: none; } }
+  @media (max-width: 1199px) { .proto { grid-template-columns: 1fr; } .proto .side { display: none; } }
   .proto .phone { width: 340px; }
   .steps { display: flex; justify-content: center; gap: 6px; margin-top: 20px; flex-wrap: wrap; }
   .steps button { padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line-2); font: 500 12px/1 var(--mono); color: var(--paper-2); }
@@ -96,79 +96,80 @@
   .check li::before { content: "✓"; flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--c-g); color: #062014; display: grid; place-items: center; font: 700 13px/1 var(--sans); }
   .check b { display: block; font-weight: 600; } .check span { color: var(--mute); font-size: 14px; }
 </style>
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-fa="رفتن به محتوا" data-proof="fa">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <header class="hdr">
   <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home">
+    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home" data-fa-label="روژین توحیدی، صفحهٔ اصلی">
       <svg viewBox="0 0 1024 1024" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"><path d="M250 800 A50 50 0 0 1 205 712 A58 58 0 0 1 158 607 A64 64 0 0 1 138 482 A62 62 0 0 1 158 365 A82 82 0 0 1 268 248 A82 82 0 0 1 415 186 A55 55 0 0 1 515 150 A105 105 0 0 1 705 186 A64 64 0 0 1 800 268 A56 56 0 0 1 848 365 A62 62 0 0 1 870 482 A64 64 0 0 1 860 607 A60 60 0 0 1 805 712 A50 50 0 0 1 768 800"/><path d="M352 398 V520 C352 610 425 672 510 672 C595 672 665 610 665 520 V440"/><circle cx="430" cy="490" r="62"/><circle cx="585" cy="490" r="62"/><path d="M255 912 C262 810 330 740 432 715 M578 715 C690 738 760 806 766 912"/></svg>
       <span>Rojin Tohidi</span>
     </a>
-    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span>Work</span></a><a href="../index.html#lab"><span>Lab</span></a><a href="../index.html#about"><span>About</span></a><a href="../index.html#contact"><span>Contact</span></a></nav>
-    <button class="hdr-btn menu-btn" type="button" aria-expanded="false">Menu</button>
+    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span data-fa="کارها" data-proof="fa">Work</span></a><a href="../index.html#lab"><span data-fa="آزمایشگاه" data-proof="fa">Lab</span></a><a href="../index.html#about"><span data-fa="درباره" data-proof="fa">About</span></a><a href="../index.html#contact"><span data-fa="تماس" data-proof="fa">Contact</span></a></nav>
+    <button class="hdr-btn" type="button" data-lang-toggle>فا</button>
+    <button class="hdr-btn menu-btn" type="button" aria-expanded="false" data-fa="منو" data-proof="fa">Menu</button>
   </div>
 </header>
 
 <main id="main">
   <section class="cs-hero wrap">
-    <div class="tags"><span class="tag">UX redesign</span><span class="tag">Accessibility</span><span class="tag">Self-initiated · 2026</span><span class="tag concept">Unsolicited concept · not affiliated with Snapp</span></div>
-    <h1 class="d2 split">A ride that <em>waits</em> for you</h1>
-    <p class="lead rv">Ride-hailing apps are built for speed: tiny map pins, dense option cards and countdown timers. “Calm Ride” is a concept mode for Snapp that slows the booking down for older and first-time riders, so they can book on their own, with family one tap away.</p>
+    <div class="tags"><span class="tag" data-fa="بازطراحی تجربهٔ کاربری" data-proof="fa">UX redesign</span><span class="tag" data-fa="دسترس‌پذیری" data-proof="fa">Accessibility</span><span class="tag" data-fa="پروژهٔ شخصی · ۲۰۲۶" data-proof="fa">Self-initiated · 2026</span><span class="tag concept" data-fa="کانسپت سفارش‌نشده · بدون وابستگی به اسنپ" data-proof="fa">Unsolicited concept · not affiliated with Snapp</span></div>
+    <h1 class="d2 split" data-fa="سفری که <em>منتظر</em> شما می‌ماند" data-proof="fa">A ride that <em>waits</em> for you</h1>
+    <p class="lead rv" data-fa="اپ‌های تاکسی اینترنتی برای سرعت ساخته شده‌اند: پین‌های ریز روی نقشه، کارت‌های شلوغ گزینه‌ها و شمارش معکوس. «سفر آرام» حالتی مفهومی برای اسنپ است که رزرو را برای سالمندان و کاربران تازه‌کار آهسته می‌کند تا خودشان سفر بگیرند و خانواده فقط یک لمس فاصله داشته باشد." data-proof="fa">Ride-hailing apps are built for speed: tiny map pins, dense option cards and countdown timers. “Calm Ride” is a concept mode for Snapp that slows the booking down for older and first-time riders, so they can book on their own, with family one tap away.</p>
     <dl class="cs-meta rv">
-      <div><dt>Role</dt><dd>Heuristic review, UX, UI, prototype</dd></div>
-      <div><dt>Focus</dt><dd>Older adults, low digital confidence</dd></div>
-      <div><dt>Standard</dt><dd>WCAG 2.2 AA as the floor</dd></div>
-      <div><dt>Type</dt><dd>Self-initiated concept · 2026</dd></div>
+      <div><dt data-fa="نقش" data-proof="fa">Role</dt><dd data-fa="ارزیابی هیوریستیک، تجربهٔ کاربری، رابط کاربری، نمونهٔ اولیه" data-proof="fa">Heuristic review, UX, UI, prototype</dd></div>
+      <div><dt data-fa="تمرکز" data-proof="fa">Focus</dt><dd data-fa="سالمندان و کاربران کم‌اعتمادبه‌نفس در فضای دیجیتال" data-proof="fa">Older adults, low digital confidence</dd></div>
+      <div><dt data-fa="استاندارد" data-proof="fa">Standard</dt><dd data-fa="<bdi>WCAG 2.2 AA</bdi> به‌عنوان حداقل" data-proof="fa">WCAG 2.2 AA as the floor</dd></div>
+      <div><dt data-fa="نوع" data-proof="fa">Type</dt><dd data-fa="کانسپت شخصی · ۲۰۲۶" data-proof="fa">Self-initiated concept · 2026</dd></div>
     </dl>
-    <p class="disclaimer rv"><b>Concept.</b> I have no affiliation with Snapp and no access to its data or research. The review describes common patterns in ride-hailing booking flows, not a teardown of the live app, and no Snapp brand assets are used.</p>
-    <p class="disclaimer rv" style="margin-top:12px"><b>Self-initiated.</b> Drafted with AI assistance under my art direction.</p>
+    <p class="disclaimer rv" data-fa="<b>کانسپت.</b><span>هیچ وابستگی‌ای به اسنپ ندارم و به داده یا پژوهش آن دسترسی ندارم. این ارزیابی الگوهای رایج در مسیر رزرو تاکسی اینترنتی را توصیف می‌کند، نه کالبدشکافی اپ فعلی را، و از هیچ دارایی برند اسنپ استفاده نشده است.</span>" data-proof="fa"><b>Concept.</b> I have no affiliation with Snapp and no access to its data or research. The review describes common patterns in ride-hailing booking flows, not a teardown of the live app, and no Snapp brand assets are used.</p>
+    <p class="disclaimer rv" style="margin-top:12px" data-fa="<b>پروژهٔ شخصی.</b><span>پیش‌نویس با کمک هوش مصنوعی و زیر هدایت هنری من ساخته شد.</span>"><b>Self-initiated.</b> Drafted with AI assistance under my art direction.</p>
   </section>
 
   <div class="wrap">
     <figure class="cs-cover mask-img" style="margin:0"><img src="../assets/v4/gen/calm-ride-photo_v01.jpg" alt="An older woman in a patterned headscarf smiles at her phone in the back seat of a car on a tree-lined street." style="width:100%;display:block"></figure>
-    <p class="panel-cap"><span>Mood image for the persona “Mahin, 72”</span><span>Generated with Nano Banana · not a real person</span></p>
+    <p class="panel-cap"><span data-fa="تصویر حال‌وهوا برای پرسونای «مهین، ۷۲ ساله»" data-proof="fa">Mood image for the persona “Mahin, 72”</span><span data-fa="ساخته‌شده با <bdi>Nano Banana</bdi> · شخص واقعی نیست" data-proof="fa">Generated with Nano Banana · not a real person</span></p>
   </div>
 
   <div class="wrap">
     <section class="ch">
-      <div class="ch-side"><span class="no">01</span><h2>Heuristic review</h2></div>
+      <div class="ch-side"><span class="no">01</span><h2 data-fa="ارزیابی هیوریستیک" data-proof="fa">Heuristic review</h2></div>
       <div class="ch-body">
-        <p>I walked through a typical book-a-ride flow with an older rider in mind and rated each problem on the usual 1–4 severity scale, against Nielsen’s heuristics.</p>
+        <p data-fa="یک مسیر معمول رزرو سفر را با در نظر گرفتن یک مسافر سالمند مرور کردم و هر مشکل را بر اساس هیوریستیک‌های نیلسن، با مقیاس رایج شدت ۱ تا ۴ امتیاز دادم." data-proof="fa">I walked through a typical book-a-ride flow with an older rider in mind and rated each problem on the usual 1–4 severity scale, against Nielsen’s heuristics.</p>
         <table class="tok rv" style="margin-top:28px">
-          <thead><tr><th>#</th><th>Issue</th><th>Heuristic</th><th>Severity</th></tr></thead>
+          <thead><tr><th>#</th><th data-fa="مشکل" data-proof="fa">Issue</th><th data-fa="هیوریستیک" data-proof="fa">Heuristic</th><th data-fa="شدت" data-proof="fa">Severity</th></tr></thead>
           <tbody>
-            <tr><td class="mono">1</td><td>Pickup is set by dragging a small pin on a busy map</td><td>Error prevention</td><td><span class="sev s4">4</span></td></tr>
-            <tr><td class="mono">2</td><td>Driver “arriving” screen shows the plate in small type, mixed scripts</td><td>Recognition rather than recall</td><td><span class="sev s4">4</span></td></tr>
-            <tr><td class="mono">3</td><td>Several ride types and add-ons compete on one card</td><td>Aesthetic and minimalist design</td><td><span class="sev s3">3</span></td></tr>
-            <tr><td class="mono">4</td><td>Countdowns and auto-cancel create time pressure</td><td>User control and freedom</td><td><span class="sev s3">3</span></td></tr>
-            <tr><td class="mono">5</td><td>“Share trip” is buried in a menu after the ride starts</td><td>Visibility of system status</td><td><span class="sev s3">3</span></td></tr>
-            <tr><td class="mono">6</td><td>Icons without labels (call, chat, safety)</td><td>Match between system and the real world</td><td><span class="sev s2">2</span></td></tr>
+            <tr><td class="mono">1</td><td data-fa="مبدأ با کشیدن یک پین کوچک روی نقشه‌ای شلوغ تعیین می‌شود" data-proof="fa">Pickup is set by dragging a small pin on a busy map</td><td data-fa="پیشگیری از خطا" data-proof="fa">Error prevention</td><td><span class="sev s4">4</span></td></tr>
+            <tr><td class="mono">2</td><td data-fa="صفحهٔ «راننده در راه است» پلاک را با حروف ریز و خط‌های درهم نشان می‌دهد" data-proof="fa">Driver “arriving” screen shows the plate in small type, mixed scripts</td><td data-fa="بازشناسی به جای یادآوری" data-proof="fa">Recognition rather than recall</td><td><span class="sev s4">4</span></td></tr>
+            <tr><td class="mono">3</td><td data-fa="چند نوع سفر و گزینهٔ اضافه روی یک کارت با هم رقابت می‌کنند" data-proof="fa">Several ride types and add-ons compete on one card</td><td data-fa="طراحی زیبا و مینیمال" data-proof="fa">Aesthetic and minimalist design</td><td><span class="sev s3">3</span></td></tr>
+            <tr><td class="mono">4</td><td data-fa="شمارش معکوس و لغو خودکار فشار زمانی می‌سازد" data-proof="fa">Countdowns and auto-cancel create time pressure</td><td data-fa="کنترل و آزادی کاربر" data-proof="fa">User control and freedom</td><td><span class="sev s3">3</span></td></tr>
+            <tr><td class="mono">5</td><td data-fa="«اشتراک سفر» بعد از شروع سفر در یک منو پنهان است" data-proof="fa">“Share trip” is buried in a menu after the ride starts</td><td data-fa="نمایان بودن وضعیت سیستم" data-proof="fa">Visibility of system status</td><td><span class="sev s3">3</span></td></tr>
+            <tr><td class="mono">6</td><td data-fa="آیکون‌های بدون برچسب (تماس، پیام، ایمنی)" data-proof="fa">Icons without labels (call, chat, safety)</td><td data-fa="تطابق سیستم با دنیای واقعی" data-proof="fa">Match between system and the real world</td><td><span class="sev s2">2</span></td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section class="ch">
-      <div class="ch-side"><span class="no">02</span><h2>Four principles</h2></div>
+      <div class="ch-side"><span class="no">02</span><h2 data-fa="چهار اصل" data-proof="fa">Four principles</h2></div>
       <div class="ch-body">
-        <p>Everything in Calm Ride follows from four words.</p>
+        <p data-fa="همه‌چیز در سفر آرام از چهار کلمه می‌آید." data-proof="fa">Everything in Calm Ride follows from four words.</p>
         <div class="princ" style="margin-top:28px">
-          <div class="note rv"><b>Big</b><h4>Targets ≥ 56 px</h4><p>Text from 16 px up, and up to 200% without breaking.</p></div>
-          <div class="note rv" style="--d:.05s"><b>Slow</b><h4>No timers</h4><p>Nothing expires while you are reading. Ever.</p></div>
-          <div class="note rv" style="--d:.1s"><b>Sure</b><h4>Confirm out loud</h4><p>Every key step is read back by voice before it happens.</p></div>
-          <div class="note rv" style="--d:.15s"><b>Shared</b><h4>Family in the loop</h4><p>A trusted contact sees the trip live, by default.</p></div>
+          <div class="note rv"><b data-fa="بزرگ" data-proof="fa">Big</b><h4 data-fa="هدف لمسی ≥ ۵۶ پیکسل" data-proof="fa">Targets ≥ 56 px</h4><p data-fa="متن از ۱۶ پیکسل به بالا، و تا ۲۰۰٪ بزرگ‌نمایی بدون به‌هم‌ریختگی." data-proof="fa">Text from 16 px up, and up to 200% without breaking.</p></div>
+          <div class="note rv" style="--d:.05s"><b data-fa="آرام" data-proof="fa">Slow</b><h4 data-fa="بدون زمان‌سنج" data-proof="fa">No timers</h4><p data-fa="تا وقتی می‌خوانید، هیچ چیز منقضی نمی‌شود. هیچ‌وقت." data-proof="fa">Nothing expires while you are reading. Ever.</p></div>
+          <div class="note rv" style="--d:.1s"><b data-fa="مطمئن" data-proof="fa">Sure</b><h4 data-fa="تأیید با صدای بلند" data-proof="fa">Confirm out loud</h4><p data-fa="هر گام کلیدی پیش از انجام، با صدا بازخوانی می‌شود." data-proof="fa">Every key step is read back by voice before it happens.</p></div>
+          <div class="note rv" style="--d:.15s"><b data-fa="همراه" data-proof="fa">Shared</b><h4 data-fa="خانواده در جریان" data-proof="fa">Family in the loop</h4><p data-fa="یک مخاطب مورد اعتماد به‌طور پیش‌فرض سفر را زنده می‌بیند." data-proof="fa">A trusted contact sees the trip live, by default.</p></div>
         </div>
       </div>
     </section>
 
     <section class="ch">
-      <div class="ch-side"><span class="no">03</span><h2>Before → after</h2></div>
+      <div class="ch-side"><span class="no">03</span><h2 data-fa="پیش ← پس" data-proof="fa">Before → after</h2></div>
       <div class="ch-body">
-        <p>The “driver is coming” screen, where most anxiety happens. On the left, the typical pattern; on the right, Calm Ride.</p>
+        <p data-fa="صفحهٔ «راننده در راه است»، جایی که بیشترین نگرانی پیش می‌آید. سمت راست الگوی رایج است و سمت چپ سفر آرام." data-proof="fa">The “driver is coming” screen, where most anxiety happens. On the left, the typical pattern; on the right, Calm Ride.</p>
         <div class="ba rv" style="margin-top:32px">
           <div>
             <div class="mock">
@@ -181,7 +182,7 @@
                 <span class="tiny" style="text-align:center" data-proof="fa">لغو سفر</span>
               </div>
             </div>
-            <p class="panel-cap" style="justify-content:center"><span>Typical: small plate, unlabelled icons, a timer</span></p>
+            <p class="panel-cap" style="justify-content:center"><span data-fa="رایج: پلاک کوچک، آیکون‌های بی‌برچسب، زمان‌سنج" data-proof="fa">Typical: small plate, unlabelled icons, a timer</span></p>
           </div>
           <span class="arr" aria-hidden="true">→</span>
           <div>
@@ -191,21 +192,21 @@
               <div class="drv"><span class="ph" style="width:44px;height:44px" data-proof="fa">ع</span><div><b style="font-size:15px" data-proof="fa">علی · پژو ۲۰۶ سفید</b><span style="font-size:12px" data-proof="fa">جلوی داروخانه می‌ایستد</span></div></div>
               <div class="acts"><button style="height:46px;background:var(--c-g);font-size:13px" data-proof="fa">📞 تماس</button><button style="height:46px;background:#fff7e0;font-size:13px" data-proof="fa">👨‍👩‍👧 خانواده</button></div>
             </div></div></div>
-            <p class="panel-cap" style="justify-content:center"><span>Calm Ride: plate as it looks on the car, labelled actions</span></p>
+            <p class="panel-cap" style="justify-content:center"><span data-fa="سفر آرام: پلاک همان‌طور که روی ماشین دیده می‌شود، کارهای برچسب‌دار" data-proof="fa">Calm Ride: plate as it looks on the car, labelled actions</span></p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="ch">
-      <div class="ch-side"><span class="no">04</span><h2>Live prototype</h2></div>
+      <div class="ch-side"><span class="no">04</span><h2 data-fa="نمونهٔ اولیهٔ زنده" data-proof="fa">Live prototype</h2></div>
       <div class="ch-body">
-        <p data-proof="fa">Five steps, all in Persian. Try the microphone on step one: it simulates saying “خانهٔ دخترم” (my daughter’s house) and reads the choice back before booking.</p>
+        <p data-proof="fa" data-fa="پنج گام، همه به فارسی. در گام اول میکروفون را امتحان کنید: گفتن «خانهٔ دخترم» را شبیه‌سازی می‌کند و پیش از رزرو، انتخاب را بازخوانی می‌کند." data-proof="fa">Five steps, all in Persian. Try the microphone on step one: it simulates saying “خانهٔ دخترم” (my daughter’s house) and reads the choice back before booking.</p>
         <div class="proto" style="margin-top:40px">
           <div class="side" style="display:grid;gap:14px">
-            <div class="note" data-s="1"><span class="k">1 · Where to</span><h4>Places, not addresses</h4><p>Saved by family during setup. Voice works for everything else.</p></div>
-            <div class="note" data-s="2"><span class="k">2 · Pickup</span><h4>A landmark, in words</h4><p>“In front of the pharmacy”, so no pin dragging. The map is only there to reassure.</p></div>
-            <div class="note" data-s="3"><span class="k">3 · Price</span><h4>One price, one button</h4><p>The fare is shown big and fixed. Calm options are switched on by default.</p></div>
+            <div class="note" data-s="1"><span class="k" data-fa="۱ · مقصد" data-proof="fa">1 · Where to</span><h4 data-fa="مکان‌ها، نه نشانی‌ها" data-proof="fa">Places, not addresses</h4><p data-fa="خانواده هنگام راه‌اندازی ذخیره‌شان می‌کند. برای بقیه، صدا کافی است." data-proof="fa">Saved by family during setup. Voice works for everything else.</p></div>
+            <div class="note" data-s="2"><span class="k" data-fa="۲ · مبدأ" data-proof="fa">2 · Pickup</span><h4 data-fa="یک نشانه، با کلمه" data-proof="fa">A landmark, in words</h4><p data-fa="«جلوی داروخانه»، پس نیازی به کشیدن پین نیست. نقشه فقط برای اطمینان خاطر است." data-proof="fa">“In front of the pharmacy”, so no pin dragging. The map is only there to reassure.</p></div>
+            <div class="note" data-s="3"><span class="k" data-fa="۳ · کرایه" data-proof="fa">3 · Price</span><h4 data-fa="یک قیمت، یک دکمه" data-proof="fa">One price, one button</h4><p data-fa="کرایه بزرگ و ثابت نمایش داده می‌شود. گزینه‌های آرام به‌طور پیش‌فرض روشن‌اند." data-proof="fa">The fare is shown big and fixed. Calm options are switched on by default.</p></div>
           </div>
           <div>
             <div class="phone" data-cursor="Tap"><div class="scr"><div class="cr" id="cr" data-proof="fa">
@@ -264,55 +265,55 @@
                 <button class="ghost" id="no" data-proof="fa">نه، برگرد</button>
               </div></div>
             </div></div></div>
-            <div class="steps" role="group" aria-label="Jump to step"><button data-j="1" aria-current="true">1 · Where</button><button data-j="2">2 · Pickup</button><button data-j="3">3 · Price</button><button data-j="4">4 · Driver</button><button data-j="5">5 · Ride</button></div>
+            <div class="steps" role="group" aria-label="Jump to step"><button data-j="1" aria-current="true" data-fa="۱ · مقصد" data-proof="fa">1 · Where</button><button data-j="2" data-fa="۲ · مبدأ" data-proof="fa">2 · Pickup</button><button data-j="3" data-fa="۳ · کرایه" data-proof="fa">3 · Price</button><button data-j="4" data-fa="۴ · راننده" data-proof="fa">4 · Driver</button><button data-j="5" data-fa="۵ · سفر" data-proof="fa">5 · Ride</button></div>
           </div>
           <div class="side" style="display:grid;gap:14px">
-            <div class="note" data-s="4"><span class="k">4 · Driver</span><h4>The plate as it looks</h4><p>Drawn like a real Iranian plate, at 30 px, so it can be matched to the car at a glance.</p></div>
-            <div class="note" data-s="5"><span class="k">5 · Ride</span><h4>Two big answers</h4><p>“I’m fine” lets family relax; “Help” calls them and support at once.</p></div>
-            <div class="note" data-s="v"><span class="k">Voice</span><h4>Read back, then book</h4><p>The app repeats the trip and the price, and waits for a yes. No timer.</p></div>
+            <div class="note" data-s="4"><span class="k" data-fa="۴ · راننده" data-proof="fa">4 · Driver</span><h4 data-fa="پلاک همان‌طور که هست" data-proof="fa">The plate as it looks</h4><p data-fa="مثل پلاک واقعی ایرانی و در ۳۰ پیکسل کشیده شده تا با یک نگاه با ماشین تطبیق داده شود." data-proof="fa">Drawn like a real Iranian plate, at 30 px, so it can be matched to the car at a glance.</p></div>
+            <div class="note" data-s="5"><span class="k" data-fa="۵ · سفر" data-proof="fa">5 · Ride</span><h4 data-fa="دو پاسخ بزرگ" data-proof="fa">Two big answers</h4><p data-fa="«حالم خوب است» خیال خانواده را راحت می‌کند؛ «کمک» هم‌زمان با آن‌ها و پشتیبانی تماس می‌گیرد." data-proof="fa">“I’m fine” lets family relax; “Help” calls them and support at once.</p></div>
+            <div class="note" data-s="v"><span class="k" data-fa="صدا" data-proof="fa">Voice</span><h4 data-fa="اول بازخوانی، بعد رزرو" data-proof="fa">Read back, then book</h4><p data-fa="اپ سفر و کرایه را تکرار می‌کند و منتظر «بله» می‌ماند. بدون زمان‌سنج." data-proof="fa">The app repeats the trip and the price, and waits for a yes. No timer.</p></div>
           </div>
         </div>
       </div>
     </section>
 
     <section class="ch">
-      <div class="ch-side"><span class="no">05</span><h2>Accessibility checklist</h2></div>
+      <div class="ch-side"><span class="no">05</span><h2 data-fa="چک‌لیست دسترس‌پذیری" data-proof="fa">Accessibility checklist</h2></div>
       <div class="ch-body">
-        <p>What the mode guarantees, checked against WCAG 2.2.</p>
+        <p data-fa="آنچه این حالت تضمین می‌کند، سنجیده با <bdi>WCAG 2.2</bdi>." data-proof="fa">What the mode guarantees, checked against WCAG 2.2.</p>
         <ul class="check rv">
-          <li><div><b>Contrast ≥ 7:1 for body text</b><span>Ink #10231A on #F4F7F5 is 15.2:1 (AAA)</span></div></li>
-          <li><div><b>Targets ≥ 56 × 56 px</b><span>Beyond the 24 px minimum in 2.5.8</span></div></li>
-          <li><div><b>No time limits</b><span>2.2.1: nothing auto-cancels while the screen is open</span></div></li>
-          <li><div><b>Text resize to 200%</b><span>Layouts are a single column and grow downward</span></div></li>
-          <li><div><b>Every icon has a word</b><span>Emoji or icons are never the only label</span></div></li>
-          <li><div><b>Persian digits everywhere</b><span data-proof="fa">No mixing ۱۲ and 12 on one screen</span></div></li>
-          <li><div><b>Voice in and out</b><span>Speech for destinations; spoken confirmation</span></div></li>
-          <li><div><b>Undo before it’s final</b><span>Confirmation step with a clear “no, go back”</span></div></li>
+          <li><div><b data-fa="کنتراست متن اصلی ≥ ۷ به ۱" data-proof="fa">Contrast ≥ 7:1 for body text</b><span data-fa="جوهر <bdi>#10231A</bdi> روی <bdi>#F4F7F5</bdi> برابر ۱۵٫۲ به ۱ است (<bdi>AAA</bdi>)" data-proof="fa">Ink #10231A on #F4F7F5 is 15.2:1 (AAA)</span></div></li>
+          <li><div><b data-fa="هدف لمسی ≥ ۵۶ × ۵۶ پیکسل" data-proof="fa">Targets ≥ 56 × 56 px</b><span data-fa="فراتر از حداقل ۲۴ پیکسل در معیار ۲٫۵٫۸" data-proof="fa">Beyond the 24 px minimum in 2.5.8</span></div></li>
+          <li><div><b data-fa="بدون محدودیت زمانی" data-proof="fa">No time limits</b><span data-fa="معیار ۲٫۲٫۱: تا وقتی صفحه باز است، هیچ چیز خودکار لغو نمی‌شود" data-proof="fa">2.2.1: nothing auto-cancels while the screen is open</span></div></li>
+          <li><div><b data-fa="بزرگ‌نمایی متن تا ۲۰۰٪" data-proof="fa">Text resize to 200%</b><span data-fa="چیدمان‌ها تک‌ستونی‌اند و به سمت پایین رشد می‌کنند" data-proof="fa">Layouts are a single column and grow downward</span></div></li>
+          <li><div><b data-fa="هر آیکون یک کلمه دارد" data-proof="fa">Every icon has a word</b><span data-fa="ایموجی یا آیکون هیچ‌وقت تنها برچسب نیست" data-proof="fa">Emoji or icons are never the only label</span></div></li>
+          <li><div><b data-fa="ارقام فارسی همه‌جا" data-proof="fa">Persian digits everywhere</b><span data-proof="fa" data-fa="در یک صفحه ۱۲ و <bdi>12</bdi> با هم نمی‌آیند" data-proof="fa">No mixing ۱۲ and 12 on one screen</span></div></li>
+          <li><div><b data-fa="ورودی و خروجی صوتی" data-proof="fa">Voice in and out</b><span data-fa="گفتار برای مقصد؛ تأیید شنیداری" data-proof="fa">Speech for destinations; spoken confirmation</span></div></li>
+          <li><div><b data-fa="پیش از قطعی شدن، امکان بازگشت" data-proof="fa">Undo before it’s final</b><span data-fa="گام تأیید با گزینهٔ روشن «نه، برگرد»" data-proof="fa">Confirmation step with a clear “no, go back”</span></div></li>
         </ul>
       </div>
     </section>
 
     <section class="ch">
-      <div class="ch-side"><span class="no">06</span><h2>How I’d measure it</h2></div>
+      <div class="ch-side"><span class="no">06</span><h2 data-fa="چطور می‌سنجمش" data-proof="fa">How I’d measure it</h2></div>
       <div class="ch-body">
-        <p>If Snapp piloted this, the success signal would not be speed. It would be independence.</p>
+        <p data-fa="اگر اسنپ این حالت را آزمایشی اجرا کند، نشانهٔ موفقیت سرعت نیست؛ استقلال است." data-proof="fa">If Snapp piloted this, the success signal would not be speed. It would be independence.</p>
         <div class="grid3" style="margin-top:28px">
-          <div class="note rv"><span class="k">Primary</span><h4>Unassisted bookings</h4><p>The share of rides booked by the rider without a family member.</p></div>
-          <div class="note rv" style="--d:.06s"><span class="k">Guardrail</span><h4>Missed pickups</h4><p>Should go down when the pickup is a landmark, not a pin.</p></div>
-          <div class="note rv" style="--d:.12s"><span class="k">Qualitative</span><h4>Confidence rating</h4><p>A one-question survey after the ride: “How calm did you feel?”</p></div>
+          <div class="note rv"><span class="k" data-fa="اصلی" data-proof="fa">Primary</span><h4 data-fa="رزرو بدون کمک" data-proof="fa">Unassisted bookings</h4><p data-fa="سهم سفرهایی که مسافر بدون کمک یکی از اعضای خانواده رزرو می‌کند." data-proof="fa">The share of rides booked by the rider without a family member.</p></div>
+          <div class="note rv" style="--d:.06s"><span class="k" data-fa="کنترلی" data-proof="fa">Guardrail</span><h4 data-fa="سوار نشدن‌های از دست‌رفته" data-proof="fa">Missed pickups</h4><p data-fa="وقتی مبدأ یک نشانهٔ شهری است، نه یک پین، باید کمتر شود." data-proof="fa">Should go down when the pickup is a landmark, not a pin.</p></div>
+          <div class="note rv" style="--d:.12s"><span class="k" data-fa="کیفی" data-proof="fa">Qualitative</span><h4 data-fa="امتیاز اطمینان" data-proof="fa">Confidence rating</h4><p data-fa="یک نظرسنجی تک‌سؤالی پس از سفر: «چقدر احساس آرامش داشتید؟»" data-proof="fa">A one-question survey after the ride: “How calm did you feel?”</p></div>
         </div>
       </div>
     </section>
   </div>
 
   <a class="next wrap" href="duolingo-nowruz.html" data-cursor="Next">
-    <span class="kicker">Next project</span>
-    <span class="d2" style="display:block">Duolingo × Nowruz →</span>
+    <span class="kicker" data-fa="پروژهٔ بعدی" data-proof="fa">Next project</span>
+    <span class="d2" style="display:block" data-fa="دولینگو × نوروز ←" data-proof="fa">Duolingo × Nowruz →</span>
   </a>
-  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html">← All work</a></footer>
+  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html" data-fa="→ همهٔ کارها" data-proof="fa">← All work</a></footer>
 </main>
 
-<script src="../assets/v4/v4.js?v=202612120330" defer></script>
+<script src="../assets/v4/v4.js?v=202612120450" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const cr = document.getElementById("cr");
