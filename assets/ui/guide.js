@@ -116,9 +116,10 @@
       setTimeout(() => { if (!now) say(here ? project(here) : util(fine ? "hi" : "tap")); if (here) last = here; }, 900);
     };
     // on the home page the full figure in the hero does the greeting; the small one takes over once that is out of view
-    const stage = $(".me"); if (!stage) return hello();
-    new IntersectionObserver(([e]) => { away = e.intersectionRatio >= .4; if (away) hush(); el.classList.toggle("away", away); if (away) return;
-      const m = missed; missed = null; if (m && m.matches(":hover, :focus-visible")) about(m); else hello(); }, { threshold: [0, .4] }).observe(stage);
+    // the figure beside the email address speaks for herself too, so there is never more than one of her
+    const stages = [$(".me"), $("[data-me]")].filter(Boolean), on = new Map(); if (!stages.length) return hello();
+    const watch = new IntersectionObserver((es) => { es.forEach((e) => on.set(e.target, e.intersectionRatio >= .4)); away = [...on.values()].some(Boolean); if (away) hush(); el.classList.toggle("away", away); if (away) return;
+      const m = missed; missed = null; if (m && m.matches(":hover, :focus-visible")) about(m); else hello(); }, { threshold: [0, .4] }); stages.forEach((s) => watch.observe(s));
   };
   const soon = () => (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(start);
   if (document.readyState === "complete") soon(); else addEventListener("load", soon);

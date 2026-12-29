@@ -287,6 +287,29 @@
   }), { threshold: 0.2 });
   $$("video[data-auto]").forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; vio.observe(v); });
 
+  /* ---------- films: the page's own play button with the running time; the browser's controls take over once it plays ---------- */
+  const films = $$("video[data-film]");
+  films.forEach((v) => {
+    const w = document.createElement("div"), b = document.createElement("button"), [m, s] = v.dataset.film.split(":");
+    w.className = "vw"; v.parentNode.insertBefore(w, v); w.append(v, b); v.controls = false;
+    b.type = "button"; b.className = "vb"; b.innerHTML = `<i>${ico("M7 5l12 7-12 7z")}</i><span></span>`;
+    const label = () => { const f = root.lang === "fa", n = (x, d) => (+x).toLocaleString(f ? "fa-IR" : "en", { minimumIntegerDigits: d }); $("span", b).textContent = `${n(m, 1)}:${n(s, 2)}`; b.setAttribute("aria-label", `${f ? "پخش فیلم" : "Play film"}: ${v.getAttribute("aria-label") || ""}`); };
+    label(); document.addEventListener("rt:lang", label);
+    b.addEventListener("click", () => { v.controls = true; v.play().catch(() => {}); v.focus({ preventScroll: true }); });
+    v.addEventListener("play", () => { w.classList.add("on"); v.controls = true; films.forEach((o) => { if (o !== v) o.pause(); }); });
+    v.addEventListener("ended", () => { v.controls = false; w.classList.remove("on"); v.load(); });
+  });
+
+  /* ---------- moving between pages: the poster you picked grows into the next page's poster ---------- */
+  addEventListener("pageswap", (e) => {
+    if (!e.viewTransition || !e.activation || reduce()) return;
+    const to = new URL(e.activation.entry.url).pathname; if (!/\/(work\/[\w-]+|archive)\.html$/.test(to)) return;
+    const own = $(".cs-poster .poster"); if (own) own.style.viewTransitionName = "none";
+    const seen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+    const pick = $$("main a[href]").filter((a) => a.pathname === to).map((a) => $(".poster, .mn-p, .art", a)).find((el) => el && seen(el));
+    if (!pick) return; pick.style.viewTransitionName = "sheet"; e.viewTransition.finished.finally(() => { pick.style.viewTransitionName = ""; });
+  });
+
   const year = () => $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear().toLocaleString(root.lang === "fa" ? "fa-IR" : "en", { useGrouping: false }); });
   year(); document.addEventListener("rt:lang", year);
 })();
