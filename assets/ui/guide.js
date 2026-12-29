@@ -16,7 +16,7 @@
   el.innerHTML = '<div class="gd-b"><div class="gd-t"><b></b><p></p></div><button type="button" class="gd-x"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
     + '<button type="button" class="gd-btn"><span class="gd-fig"><i></i></span></button>';
   const bub = $(".gd-b", el), txt = $(".gd-t", el), nameEl = $("b", txt), line = $("p", txt), x = $(".gd-x", el), btn = $(".gd-btn", el), fig = $("i", el);
-  let pose = 0, now = null, tHide = 0, tHover = 0, tBlink = 0, last = "", off = keep.get("guide") === "off", away = false, missed = null;
+  let pose = 0, now = null, tHide = 0, tHover = 0, tBlink = 0, last = "", off = keep.get("guide") === "off", away = false, missed = null, ySay = 0, tScroll = 0;
 
   const slugOf = (href) => {
     const u = new URL(href, location); if (u.origin !== location.origin) return "";
@@ -41,7 +41,7 @@
   function hush() { clearTimeout(tHide); el.classList.remove("talk"); now = null; last = ""; tHide = setTimeout(() => { if (!now) setPose(0); }, 260); }
   function say(d, asked) {
     if (off || away) return;
-    clearTimeout(tHide); now = d; txt.setAttribute("aria-live", asked ? "polite" : "off"); // only speaks up to a screen reader when asked
+    clearTimeout(tHide); now = d; ySay = scrollY; txt.setAttribute("aria-live", asked ? "polite" : "off"); // only speaks up to a screen reader when asked
     render(); setPose(d.pose); el.classList.remove("tuck"); el.classList.add("talk");
     el.style.setProperty("--gp", d.plate || "var(--plate)"); el.style.setProperty("--go", d.on || "var(--on)");
     tHide = setTimeout(hush, 3600 + d.text[0].length * 50);
@@ -97,9 +97,12 @@
   /* small screens: she ducks while you scroll down and looks up again when you scroll back */
   let y0 = scrollY;
   addEventListener("scroll", () => {
+    tScroll = performance.now();
+    if (now && small() && Math.abs(scrollY - ySay) < 110) { y0 = scrollY; return; } // a small nudge while reading does not send her away
     const d = scrollY - y0; if (Math.abs(d) < 12) return; y0 = scrollY;
     if (!small() || off) { el.classList.remove("tuck"); return; }
-    if (d > 0) { if (now) hush(); el.classList.add("tuck"); } else el.classList.remove("tuck");
+    if (now) hush();
+    el.classList.toggle("tuck", d > 0);
   }, { passive: true });
 
   document.addEventListener("rt:lang", () => { label(); if (now) render(); });
@@ -111,8 +114,10 @@
     fig.style.backgroundImage = `url("${src}")`; frame(0); el.classList.toggle("off", off); label();
     document.body.append(el); document.body.classList.add("has-guide"); void el.offsetWidth; el.classList.remove("gone"); blink();
     const hello = () => {
-      const k = "guide:" + (here || "home"); if (off || away || once.get(k)) return; once.set(k, "1");
+      const k = "guide:" + (here || "home"); if (off || away || once.get(k)) return;
       if (here && small()) return; // on a phone she waits to be asked
+      if (small() && performance.now() - tScroll < 1300) { clearTimeout(tHover); tHover = setTimeout(hello, 500); return; } // and never pops up mid-scroll
+      once.set(k, "1");
       setTimeout(() => { if (!now) say(here ? project(here) : util(fine ? "hi" : "tap")); if (here) last = here; }, 900);
     };
     // on the home page the full figure in the hero does the greeting; the small one takes over once that is out of view
