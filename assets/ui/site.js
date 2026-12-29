@@ -1,5 +1,5 @@
 /* Rojin Tohidi, portfolio: shared behaviour. Language, theme, menu, posters, slide strips,
-   image viewer, films. No dependencies, and the visitor keeps their own cursor. */
+   image viewer, films. No dependencies. */
 (() => {
   const root = document.documentElement;
   root.classList.add("js");

@@ -16,7 +16,7 @@
   el.innerHTML = '<div class="gd-b"><div class="gd-t"><b></b><p></p></div><button type="button" class="gd-x"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
     + '<button type="button" class="gd-btn"><span class="gd-fig"><i></i></span></button>';
   const bub = $(".gd-b", el), txt = $(".gd-t", el), nameEl = $("b", txt), line = $("p", txt), x = $(".gd-x", el), btn = $(".gd-btn", el), fig = $("i", el);
-  let pose = 0, now = null, tHide = 0, tHover = 0, tBlink = 0, last = "", off = keep.get("guide") === "off";
+  let pose = 0, now = null, tHide = 0, tHover = 0, tBlink = 0, last = "", off = keep.get("guide") === "off", away = false, missed = null;
 
   const slugOf = (href) => {
     const u = new URL(href, location); if (u.origin !== location.origin) return "";
@@ -40,7 +40,7 @@
   }
   function hush() { clearTimeout(tHide); el.classList.remove("talk"); now = null; last = ""; tHide = setTimeout(() => { if (!now) setPose(0); }, 260); }
   function say(d, asked) {
-    if (off) return;
+    if (off || away) return;
     clearTimeout(tHide); now = d; txt.setAttribute("aria-live", asked ? "polite" : "off"); // only speaks up to a screen reader when asked
     render(); setPose(d.pose); el.classList.remove("tuck"); el.classList.add("talk");
     el.style.setProperty("--gp", d.plate || "var(--plate)"); el.style.setProperty("--go", d.on || "var(--on)");
@@ -59,6 +59,7 @@
   }
   function about(a) {
     const mail = a.protocol === "mailto:", s = mail ? "mail" : slugOf(a.href);
+    if (away) { missed = a; return; } // the hero figure is still on screen: catch up when it has gone
     if (!s || s === last && now) return;
     const r = a.getBoundingClientRect(), moved = !small() && dodge(r);
     if (!reduce()) { const g = btn.getBoundingClientRect(); fig.parentNode.style.setProperty("--lean", (r.left + r.width / 2 < g.left ? -2.5 : 1.5) + "deg"); }
@@ -109,9 +110,15 @@
     const im = new Image(); im.src = src; try { await im.decode(); } catch (e) { return; }
     fig.style.backgroundImage = `url("${src}")`; frame(0); el.classList.toggle("off", off); label();
     document.body.append(el); document.body.classList.add("has-guide"); void el.offsetWidth; el.classList.remove("gone"); blink();
-    const k = "guide:" + (here || "home"); if (off || once.get(k)) return; once.set(k, "1");
-    if (here && small()) return; // on a phone she waits to be asked
-    setTimeout(() => { if (!now) say(here ? project(here) : util(fine ? "hi" : "tap")); if (here) last = here; }, 900);
+    const hello = () => {
+      const k = "guide:" + (here || "home"); if (off || away || once.get(k)) return; once.set(k, "1");
+      if (here && small()) return; // on a phone she waits to be asked
+      setTimeout(() => { if (!now) say(here ? project(here) : util(fine ? "hi" : "tap")); if (here) last = here; }, 900);
+    };
+    // on the home page the full figure in the hero does the greeting; the small one takes over once that is out of view
+    const stage = $(".me"); if (!stage) return hello();
+    new IntersectionObserver(([e]) => { away = e.intersectionRatio >= .4; if (away) hush(); el.classList.toggle("away", away); if (away) return;
+      const m = missed; missed = null; if (m && m.matches(":hover, :focus-visible")) about(m); else hello(); }, { threshold: [0, .4] }).observe(stage);
   };
   const soon = () => (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(start);
   if (document.readyState === "complete") soon(); else addEventListener("load", soon);
