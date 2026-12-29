@@ -34,8 +34,8 @@
     });
     $$("[data-lang-toggle]").forEach((b) => { b.textContent = lang === "fa" ? "EN" : "فا"; b.setAttribute("aria-label", lang === "fa" ? "Switch to English" : "تغییر به فارسی"); });
     store.set("lang", lang);
-    latinLtr(lang === "fa");
     document.dispatchEvent(new CustomEvent("rt:lang", { detail: lang }));
+    latinLtr(lang === "fa"); // last, so it judges the text each part has just set
   }
   // On the Persian page, English-only text (names, code, artwork copy) still reads left to right,
   // so its punctuation, arrows and numbers stay where they belong. Layout boxes are not flipped:
@@ -254,21 +254,15 @@
   });
 
   /* ---------- rotating word in the hero ---------- */
-  $$(".rot").forEach((rot) => {
-    let i = 0;
-    const items = () => $$("span", rot);
-    const first = () => { const l = items(); l[0] && l[0].classList.add("on"); };
-    first();
-    document.addEventListener("rt:lang", () => { i = 0; first(); });
-    if (reduce()) return;
-    setInterval(() => {
-      const list = items(); if (list.length < 2) return;
-      const a = list[i % list.length]; i = (i + 1) % list.length; const b = list[i];
-      a.classList.remove("on"); a.classList.add("off");
-      b.classList.remove("off"); b.classList.add("on");
-      setTimeout(() => a.classList.remove("off"), 800);
-    }, 2400);
-  });
+  // the language switch replaces the whole line, so always look the words up fresh and keep the state on them
+  const showWord = () => $$(".rot").forEach((rot) => { const l = $$("span", rot); if (l[0] && !l.some((w) => w.classList.contains("on"))) l[0].classList.add("on"); });
+  showWord(); document.addEventListener("rt:lang", showWord);
+  if (!reduce()) setInterval(() => $$(".rot").forEach((rot) => {
+    const l = $$("span", rot), n = l.findIndex((w) => w.classList.contains("on")); if (l.length < 2 || n < 0) return;
+    const a = l[n], b = l[(n + 1) % l.length];
+    a.classList.remove("on"); a.classList.add("off"); b.classList.remove("off"); b.classList.add("on");
+    setTimeout(() => a.classList.remove("off"), 800);
+  }), 2400);
 
   /* ---------- Urmia clock ---------- */
   const clock = $("[data-clock]");
@@ -299,6 +293,8 @@
     v.addEventListener("play", () => { w.classList.add("on"); v.controls = true; films.forEach((o) => { if (o !== v) o.pause(); }); });
     v.addEventListener("ended", () => { v.controls = false; w.classList.remove("on"); v.load(); });
   });
+
+  if (films.length && root.lang === "fa") latinLtr(true); // judge the figures again now that their buttons are in
 
   /* ---------- moving between pages: the poster you picked grows into the next page's poster ---------- */
   addEventListener("pageswap", (e) => {
