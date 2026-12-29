@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running Stitch: a wordless animated short · Rojin Tohidi</title>
+<meta name="description" content="A wordless 2D animated short in three looping vertical parts, 200 seconds in all.">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v4/v4.css?v=202612291530">
+<link rel="stylesheet" href="../assets/v4/scenes.css?v=202612291530">
+<style>
+  .shot { display: block; width: 100%; height: auto; border-radius: var(--r); }
+  .ch-body .grid2, .ch-body .grid3, .ch-body .row5, .ch-body > .shot, .ch-body > .vid, .ch-body > .pair { margin-top: 32px; }
+  .row5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .grid2, .grid3, .row5 { align-items: start; }
+  .vid { display: block; width: 100%; max-width: 400px; height: auto; border-radius: var(--r); background: #0d0d0c; }
+  .vid.wide { max-width: none; }
+  .grid2.keep2 { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 860px) { .row5 { grid-template-columns: 1fr 1fr; } .grid3.keep2 { grid-template-columns: 1fr 1fr; } }
+  figure { margin: 0; } figcaption { margin-top: 10px; font: 500 12px/1.5 var(--mono); color: var(--mute); }
+  html[lang="fa"] figcaption { font-family: var(--fa); }
+</style>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-fa="رفتن به محتوا" data-proof="fa">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home" data-fa-label="روژین توحیدی، صفحهٔ اصلی">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"><path d="M250 800 A50 50 0 0 1 205 712 A58 58 0 0 1 158 607 A64 64 0 0 1 138 482 A62 62 0 0 1 158 365 A82 82 0 0 1 268 248 A82 82 0 0 1 415 186 A55 55 0 0 1 515 150 A105 105 0 0 1 705 186 A64 64 0 0 1 800 268 A56 56 0 0 1 848 365 A62 62 0 0 1 870 482 A64 64 0 0 1 860 607 A60 60 0 0 1 805 712 A50 50 0 0 1 768 800"/><path d="M352 398 V520 C352 610 425 672 510 672 C595 672 665 610 665 520 V440"/><circle cx="430" cy="490" r="62"/><circle cx="585" cy="490" r="62"/><path d="M255 912 C262 810 330 740 432 715 M578 715 C690 738 760 806 766 912"/></svg>
+      <span>Rojin Tohidi</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span data-fa="کارها" data-proof="fa">Work</span></a><a href="../index.html#lab"><span data-fa="آزمایشگاه" data-proof="fa">Lab</span></a><a href="../index.html#about"><span data-fa="درباره" data-proof="fa">About</span></a><a href="../index.html#contact"><span data-fa="تماس" data-proof="fa">Contact</span></a></nav>
+    <button class="hdr-btn" type="button" data-lang-toggle>فا</button>
+    <button class="hdr-btn menu-btn" type="button" aria-expanded="false" data-fa="منو" data-proof="fa">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cs-hero wrap">
+    <div class="tags"><span class="tag" data-fa="انیمیشن دوبعدی" data-proof="fa">2D animation</span><span class="tag" data-fa="پروژهٔ شخصی · ۲۰۲۶" data-proof="fa">Self-initiated · 2026</span><span class="tag" data-fa="بدون کلام" data-proof="fa">No words</span></div>
+    <h1 class="d2 split" data-fa="افتادن، نیمی از &lt;em&gt;کوک&lt;/em&gt; است" data-proof="fa">Falling is half of the <em>stitch</em></h1>
+    <p class="lead rv" data-fa="شخصیت بافتنی کوچکی به نام «هِم» می‌خواهد از یک تئاتر کاغذی بگذرد و برای نخ، پالتوی خودش را می‌شکافد. سه بخش عمودی، ۲۰۰ ثانیه، بدون کلام." data-proof="fa">A small knitted figure called Hem tries to cross a paper theatre, unravelling their own coat for thread. Three vertical parts, 200 seconds, no words.</p>
+    <dl class="cs-meta rv"><div><dt data-fa="نقش" data-proof="fa">Role</dt><dd data-fa="داستان، طراحی، کارگردانی" data-proof="fa">Story, design, direction</dd></div><div><dt data-fa="قالب" data-proof="fa">Format</dt><dd data-fa="۳ × ۶۷ ثانیه، ۹:۱۶، هرکدام لوپ کامل" data-proof="fa">3 × 67 s, 9:16, each a seamless loop</dd></div><div><dt data-fa="ساخته‌شده با" data-proof="fa">Made with</dt><dd data-fa="ترسیم و متحرک‌سازی با کد" data-proof="fa">Drawn and animated in code</dd></div><div><dt data-fa="سال" data-proof="fa">Year</dt><dd data-fa="۲۰۲۶" data-proof="fa">2026</dd></div></dl>
+    <p class="disclaimer rv" data-fa="<b>پروژهٔ شخصی.</b><span>پیش‌نویس با کمک هوش مصنوعی و زیر هدایت هنری من ساخته شد.</span>"><b>Self-initiated.</b> Drafted with AI assistance under my art direction.</p>
+  </section>
+  <div class="wrap">
+    <section class="ch">
+      <div class="ch-side"><span class="no">01</span><h2 data-fa="فیلم" data-proof="fa">The film</h2></div>
+      <div class="ch-body"><p data-fa="هر بخش روی فریم اول خودش تمام می‌شود و جداگانه لوپ می‌شود. پشت‌سرهم که پخش شوند، هر سه به هم وصل‌اند." data-proof="fa">Each part ends on its own first frame, so it can loop on its own. Played in order, the three also join up.</p><div class="grid3"><figure><video class="vid" controls playsinline preload="none" src="../assets/work/stitch/p1.mp4" poster="../assets/work/stitch/p1.jpg" aria-label="Part 1, Attempt" width="540" height="960"></video><figcaption data-fa="۱ · تلاش" data-proof="fa">1 · Attempt</figcaption></figure><figure><video class="vid" controls playsinline preload="none" src="../assets/work/stitch/p2.mp4" poster="../assets/work/stitch/p2.jpg" aria-label="Part 2, Collapse and mending" width="540" height="960"></video><figcaption data-fa="۲ · فروپاشی و ترمیم" data-proof="fa">2 · Collapse and mending</figcaption></figure><figure><video class="vid" controls playsinline preload="none" src="../assets/work/stitch/p3.mp4" poster="../assets/work/stitch/p3.jpg" aria-label="Part 3, Passage and loop" width="540" height="960"></video><figcaption data-fa="۳ · عبور و لوپ" data-proof="fa">3 · Passage and loop</figcaption></figure></div></div>
+    </section>
+    <section class="ch">
+      <div class="ch-side"><span class="no">02</span><h2 data-fa="ایده" data-proof="fa">The idea</h2></div>
+      <div class="ch-body"><p data-fa="کوک ساده از پارچه پایین می‌رود و دوباره بالا می‌آید. اتاق هم همین‌طور است: از پایین بیفتی، از بالا برمی‌گردی. هر افتادن چینی روی دیوار می‌گذارد و وقتی «هِم» شروع به دوختن می‌کند، همان چین‌ها پله می‌شوند." data-proof="fa">A running stitch goes down through the cloth and comes back up. The room works the same way: fall out of the bottom and you drop in from the top. Each fall leaves a crease in the wall, and once Hem starts sewing, the creases become the steps.</p><img class="shot rv" src="../assets/work/stitch/triptych.jpg" alt="The three covers side by side form one stage" width="1800" height="1066" loading="lazy"></div>
+    </section>
+    <section class="ch">
+      <div class="ch-side"><span class="no">03</span><h2 data-fa="فریم‌ها" data-proof="fa">Frames</h2></div>
+      <div class="ch-body"><p data-fa="حرکت «هِم» دوتایی است و دوربین نرم حرکت می‌کند. نقش‌ها روی سطح‌های بزرگ می‌مانند تا نخ قرمز و در طلایی همیشه به چشم بیایند." data-proof="fa">Hem moves on twos over a smooth camera. Pattern stays on the big surfaces so the red thread and the gold door always stand out.</p><div class="grid3 keep2"><img class="shot rv" src="../assets/work/stitch/s-1-03.jpg" alt="Storyboard frame 1-03" width="216" height="384" loading="lazy"><img class="shot rv" src="../assets/work/stitch/s-1-06.jpg" alt="Storyboard frame 1-06" width="216" height="384" loading="lazy"><img class="shot rv" src="../assets/work/stitch/s-1-09.jpg" alt="Storyboard frame 1-09" width="216" height="384" loading="lazy"><img class="shot rv" src="../assets/work/stitch/s-2-02.jpg" alt="Storyboard frame 2-02" width="216" height="384" loading="lazy"><img class="shot rv" src="../assets/work/stitch/s-2-05.jpg" alt="Storyboard frame 2-05" width="216" height="384" loading="lazy"><img class="shot rv" src="../assets/work/stitch/s-2-08.jpg" alt="Storyboard frame 2-08" width="216" height="384" loading="lazy"><img class="shot rv" src="../assets/work/stitch/s-3-02.jpg" alt="Storyboard frame 3-02" width="216" height="384" loading="lazy"><img class="shot rv" src="../assets/work/stitch/s-3-05.jpg" alt="Storyboard frame 3-05" width="216" height="384" loading="lazy"><img class="shot rv" src="../assets/work/stitch/s-3-08.jpg" alt="Storyboard frame 3-08" width="216" height="384" loading="lazy"></div></div>
+    </section>
+  </div>
+  <a class="next wrap" href="best-before.html" data-cursor="Next">
+    <span class="kicker" data-fa="پروژهٔ بعدی" data-proof="fa">Next project</span>
+    <span class="d2" style="display:block" data-fa="&lt;bdi&gt;Best Before&lt;/bdi&gt; ←" data-proof="fa">Best Before →</span>
+  </a>
+  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html" data-fa="→ همهٔ کارها" data-proof="fa">← All work</a></footer>
+</main>
+
+<script src="../assets/v4/v4.js?v=202612291530" defer></script>
+</body>
+</html>

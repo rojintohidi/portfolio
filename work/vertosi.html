@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertosi: long-form motion visuals · Rojin Tohidi</title>
+<meta name="description" content="Atmospheric motion graphics for long Persian YouTube essays on philosophy and self-discovery.">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v4/v4.css?v=202612291530">
+<link rel="stylesheet" href="../assets/v4/scenes.css?v=202612291530">
+<style>
+  .shot { display: block; width: 100%; height: auto; border-radius: var(--r); }
+  .ch-body .grid2, .ch-body .grid3, .ch-body .row5, .ch-body > .shot, .ch-body > .vid, .ch-body > .pair { margin-top: 32px; }
+  .row5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .grid2, .grid3, .row5 { align-items: start; }
+  .vid { display: block; width: 100%; max-width: 400px; height: auto; border-radius: var(--r); background: #0d0d0c; }
+  .vid.wide { max-width: none; }
+  .grid2.keep2 { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 860px) { .row5 { grid-template-columns: 1fr 1fr; } .grid3.keep2 { grid-template-columns: 1fr 1fr; } }
+  figure { margin: 0; } figcaption { margin-top: 10px; font: 500 12px/1.5 var(--mono); color: var(--mute); }
+  html[lang="fa"] figcaption { font-family: var(--fa); }
+</style>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl";}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-fa="رفتن به محتوا" data-proof="fa">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Rojin Tohidi, home" data-fa-label="روژین توحیدی، صفحهٔ اصلی">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"><path d="M250 800 A50 50 0 0 1 205 712 A58 58 0 0 1 158 607 A64 64 0 0 1 138 482 A62 62 0 0 1 158 365 A82 82 0 0 1 268 248 A82 82 0 0 1 415 186 A55 55 0 0 1 515 150 A105 105 0 0 1 705 186 A64 64 0 0 1 800 268 A56 56 0 0 1 848 365 A62 62 0 0 1 870 482 A64 64 0 0 1 860 607 A60 60 0 0 1 805 712 A50 50 0 0 1 768 800"/><path d="M352 398 V520 C352 610 425 672 510 672 C595 672 665 610 665 520 V440"/><circle cx="430" cy="490" r="62"/><circle cx="585" cy="490" r="62"/><path d="M255 912 C262 810 330 740 432 715 M578 715 C690 738 760 806 766 912"/></svg>
+      <span>Rojin Tohidi</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#work"><span data-fa="کارها" data-proof="fa">Work</span></a><a href="../index.html#lab"><span data-fa="آزمایشگاه" data-proof="fa">Lab</span></a><a href="../index.html#about"><span data-fa="درباره" data-proof="fa">About</span></a><a href="../index.html#contact"><span data-fa="تماس" data-proof="fa">Contact</span></a></nav>
+    <button class="hdr-btn" type="button" data-lang-toggle>فا</button>
+    <button class="hdr-btn menu-btn" type="button" aria-expanded="false" data-fa="منو" data-proof="fa">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cs-hero wrap">
+    <div class="tags"><span class="tag" data-fa="موشن گرافیک" data-proof="fa">Motion graphics</span><span class="tag" data-fa="&lt;bdi&gt;YouTube&lt;/bdi&gt;" data-proof="fa">YouTube</span><span class="tag" data-fa="فارسی" data-proof="fa">Persian</span></div>
+    <h1 class="d2 split" data-fa="تصویرهای آرام برای فکرهای &lt;em&gt;بلند&lt;/em&gt;" data-proof="fa">Quiet pictures for <em>long</em> thoughts</h1>
+    <p class="lead rv" data-fa="&lt;bdi&gt;Vertosi&lt;/bdi&gt; مجموعه‌ای از ویدیوهای بلند فارسی دربارهٔ فلسفهٔ رواقی، رابطه و خیال است. هویت بصری و موشن قسمت‌های ۱۳ تا ۱۸ دقیقه‌ای را ساختم." data-proof="fa">Vertosi is a series of Persian video essays on stoicism, relationships and imagination. I made the visual identity and the motion for episodes of 13 to 18 minutes.</p>
+    <dl class="cs-meta rv"><div><dt data-fa="نقش" data-proof="fa">Role</dt><dd data-fa="هویت بصری، طراحی موشن" data-proof="fa">Visual identity, motion design</dd></div><div><dt data-fa="قالب" data-proof="fa">Format</dt><dd data-fa="ویدیوی بلند ۱۶:۹" data-proof="fa">16:9 video essays</dd></div><div><dt data-fa="ساخته‌شده با" data-proof="fa">Made with</dt><dd data-fa="ترسیم و متحرک‌سازی با کد، با کمک هوش مصنوعی" data-proof="fa">Drawn and animated in code, with AI assistance</dd></div><div><dt data-fa="سال" data-proof="fa">Year</dt><dd data-fa="۲۰۲۶" data-proof="fa">2026</dd></div></dl>
+    
+  </section>
+  <div class="wrap">
+    <section class="ch">
+      <div class="ch-side"><span class="no">01</span><h2 data-fa="زبان بصری" data-proof="fa">The look</h2></div>
+      <div class="ch-body"><p data-fa="فضای نیلی، خط‌های نازک طلایی و عاجی و یک پیکر کوچک انسانی. جزئیات از نور می‌آید تا بیننده بتواند به گوش‌دادن ادامه دهد." data-proof="fa">Indigo space, thin gold and ivory lines, one small human figure. The detail comes from light, so the viewer can keep listening.</p><video class="vid wide" data-auto muted loop playsinline src="../assets/work/vertosi/clip.mp4" poster="../assets/work/vertosi/clip.jpg" aria-label="A silent excerpt: a figure in a night city, connected by light to one lit window" width="960" height="540"></video></div>
+    </section>
+    <section class="ch">
+      <div class="ch-side"><span class="no">02</span><h2 data-fa="صحنه‌ها" data-proof="fa">Scenes</h2></div>
+      <div class="ch-body"><p data-fa="هر ایده یک تصویر ساده دارد: خطی میان یک آدم و یک پنجره، سه نقطه برای سه فیلسوف، پیکری نشسته بالای ابرها." data-proof="fa">Each idea gets one plain image: a line between a person and a window, three points for three philosophers, a figure sitting above the clouds.</p><div class="grid3"><img class="shot rv" src="../assets/work/vertosi/dp-2.jpg" alt="A figure meditating above the clouds" width="1280" height="720" loading="lazy"><img class="shot rv" src="../assets/work/vertosi/ng-1.jpg" alt="A line figure facing a glowing window" width="1280" height="720" loading="lazy"><img class="shot rv" src="../assets/work/vertosi/st-1.jpg" alt="Three points of light for Epictetus, Seneca and Marcus Aurelius" width="1280" height="720" loading="lazy"></div></div>
+    </section>
+  </div>
+  <a class="next wrap" href="birthday-film.html" data-cursor="Next">
+    <span class="kicker" data-fa="پروژهٔ بعدی" data-proof="fa">Next project</span>
+    <span class="d2" style="display:block" data-fa="فیلم تولد ←" data-proof="fa">A birthday film →</span>
+  </a>
+  <footer class="wrap foot" style="margin-top:0;padding-bottom:32px"><span>© <span data-year>2026</span> Rojin Tohidi</span><a href="mailto:rojin.tohidi@gmail.com">rojin.tohidi@gmail.com</a><a href="../index.html" data-fa="→ همهٔ کارها" data-proof="fa">← All work</a></footer>
+</main>
+
+<script src="../assets/v4/v4.js?v=202612291530" defer></script>
+</body>
+</html>

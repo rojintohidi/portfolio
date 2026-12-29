@@ -218,7 +218,7 @@ html[dir="rtl"] .marq-track { animation-name: marqR; }
 .card-media > .scene { position: absolute; inset: 0; transition: transform 1.2s var(--out); }
 .card:hover .card-media > .scene { transform: scale(1.035); }
 .card-media .chips { position: absolute; inset: 16px 16px auto; display: flex; flex-wrap: wrap; gap: 6px; z-index: 2; }
-.card-media .chips .tag { background: rgba(13,13,12,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.card-media .chips .tag { color: #f2efe8; border-color: rgba(242,239,232,.3); background: rgba(13,13,12,.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .card-row { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
 .card-row .no { font: 500 12px/1 var(--mono); color: var(--mute); }
 .card h3 { font: 600 clamp(24px, 2.4vw, 36px)/1.05 var(--display); letter-spacing: -.03em; margin: 6px 0 0; }
@@ -289,15 +289,6 @@ html[dir="rtl"] .tl li { padding: 0 36px 34px 0; }
 .skills p { margin: 0; font-size: 15px; }
 @media (max-width: 960px) { .about { grid-template-columns: 1fr; } .about-pic { position: relative; top: 0; max-width: 420px; } .tl li { grid-template-columns: 1fr; gap: 4px; } }
 
-/* ---------- rates ---------- */
-.rates { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
-.rate { padding: 32px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--ink-2); display: flex; flex-direction: column; gap: 20px; }
-.rate dl { margin: 0; display: grid; gap: 0; }
-.rate dl div { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed var(--line); }
-.rate dd { margin: 0; font-family: var(--mono); }
-.rate .btn { align-self: flex-start; }
-.rate small { color: var(--mute); }
-@media (max-width: 860px) { .rates { grid-template-columns: 1fr; } }
 
 /* ---------- contact / footer ---------- */
 .contact { padding-block: clamp(100px, 14vw, 200px) 40px; text-align: center; overflow: hidden; }
@@ -421,3 +412,6 @@ html[data-theme="light"] .theme-btn .sun { display: none; }
 html[data-theme="light"] .theme-btn .moon { display: block; }
 .theme-btn:active svg { transform: rotate(-40deg) scale(.85); }
 html.theme-anim, html.theme-anim * { transition: background-color .45s var(--out), color .45s var(--out), border-color .45s var(--out) !important; }
+/* tags on card artwork sit on a dark chip in both themes */
+.card-media .chips .tag.real, html[data-theme="light"] .card-media .chips .tag.real { color: #7fe3db; border-color: #3fb5ac; }
+.card-media .chips .tag.concept, html[data-theme="light"] .card-media .chips .tag.concept { color: #f3bf5f; border-color: #e9a93a; }
